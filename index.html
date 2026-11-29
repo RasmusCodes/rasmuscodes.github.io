@@ -283,9 +283,17 @@
 <section class="wrap home-projects" aria-labelledby="projects-h">
   <div class="feed__head">
     <h2 id="projects-h" class="label">Recent projects</h2>
-    <a class="more" href="/projects/">All 35 projects <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+    <a class="more" href="/projects/">All 36 projects <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
   </div>
-  <div class="pgrid pgrid--home"><article class="pcard">
+  <div class="pgrid pgrid--home"><article class="pcard has-media">
+<div class="pcard__media"><img src="/media/kalman-pairs/cover.png" alt="" loading="lazy" decoding="async"></div>
+  <div class="pcard__top">
+    <span class="pstatus pstatus--done">Done</span>
+<span class="pcard__period">Nov 2026</span>  </div>
+  <h3 class="pcard__title"><a href="/projects/kalman-pairs/">Kalman filters for pairs trading: better hedge ratios, no better trades</a></h3>
+<p class="pcard__sub">A statistical-arbitrage laboratory built from the mathematics up - Kalman filter, smoother, likelihood, EM, cointegration and structural-break tests written from scratch - and a pre-registered test of whether dynamic hedge ratios beat static and rolling regression after costs.</p>  <dl class="pcard__facts">
+<div><dt>Kalman vs rolling OLS, pre-registered test (net Sharpe)</dt><dd>-0.28 vs +0.08</dd></div><div><dt>Lower hedged-return variance than rolling OLS</dt><dd>8%, in 80% of 480 pair-windows</dd></div>  </dl>
+<ul class="stack"><li>Python</li><li>JavaScript</li></ul><div class="pcard__links"><a href="https://github.com/RasmusCodes/kalman-pairs-trading" target="_blank" rel="noopener">Code on GitHub<span aria-hidden="true"> ↗</span></a><a href="https://github.com/RasmusCodes/kalman-pairs-trading/blob/main/reports/REPORT.md" target="_blank" rel="noopener">Research report<span aria-hidden="true"> ↗</span></a></div></article><article class="pcard">
 <div class="pcard__media pcard__media--fact"><span class="pcard__fact">Potentially attractive, small size only</span><span class="pcard__factlabel">Verdict (24 Nov close, triple-checked 25 Nov)</span></div>  <div class="pcard__top">
     <span class="pstatus pstatus--live">Building</span>
 <span class="pcard__period">Since Nov 2026</span>  </div>
@@ -323,15 +331,7 @@
   <h3 class="pcard__title"><a href="/projects/poker-ecosystem/">A poker research lab, from exact equity to exploiting an opponent model</a></h3>
 <p class="pcard__sub">Solvers that measure their own error, a Bayesian model of how opponents play, the strategy that exploits it, hand-history analysis, and an interactive lab that runs in the browser.</p>  <dl class="pcard__facts">
 <div><dt>River solves</dt><dd>0.1% of the pot in about 150 iterations</dd></div><div><dt>Browser engine vs Rust engine</dt><dd>26,612 parity checks, all equal</dd></div>  </dl>
-<ul class="stack"><li>Rust</li><li>Python</li><li>JavaScript</li></ul><div class="pcard__links"><a href="/apps/poker-ecosystem/">Open the lab</a><a href="https://github.com/RasmusCodes/poker-ecosystem" target="_blank" rel="noopener">Code on GitHub<span aria-hidden="true"> ↗</span></a></div></article><article class="pcard has-media">
-<div class="pcard__media"><img src="/media/cross-asset-rv/cover.png" alt="" loading="lazy" decoding="async"></div>
-  <div class="pcard__top">
-    <span class="pstatus pstatus--done">Done</span>
-<span class="pcard__period">Nov 2026</span>  </div>
-  <h3 class="pcard__title"><a href="/projects/cross-asset-rv/">A cross-asset relative-value scanner: which dislocations are real?</a></h3>
-<p class="pcard__sub">191 pricing relationships across ETFs, futures, ADRs, FX, sovereign and corporate bonds, commodities and funding markets, each checked for a convergence mechanism, synchronous prices, costs, borrow and multiple testing before anything is called executable.</p>  <dl class="pcard__facts">
-<div><dt>Relationships scanned</dt><dd>191 in 9 asset classes</dd></div><div><dt>Sharpe above 1: same-close vs next-close fills</dt><dd>73 vs 0</dd></div>  </dl>
-<ul class="stack"><li>Python</li><li>JavaScript</li></ul><div class="pcard__links"><a href="https://github.com/RasmusCodes/cross-asset-rv-scanner" target="_blank" rel="noopener">Code on GitHub<span aria-hidden="true"> ↗</span></a><a href="https://github.com/RasmusCodes/cross-asset-rv-scanner/blob/main/reports/REPORT.md" target="_blank" rel="noopener">Research report<span aria-hidden="true"> ↗</span></a></div></article></div>
+<ul class="stack"><li>Rust</li><li>Python</li><li>JavaScript</li></ul><div class="pcard__links"><a href="/apps/poker-ecosystem/">Open the lab</a><a href="https://github.com/RasmusCodes/poker-ecosystem" target="_blank" rel="noopener">Code on GitHub<span aria-hidden="true"> ↗</span></a></div></article></div>
 </section>
 </main>
 <footer class="site-footer">
