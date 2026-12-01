@@ -1,5 +1,77 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Rasmus Suonio</title><link>https://rasmuscodes.github.io/</link><description>Company research that states the call, the price and the evidence; the trading bots, simulators and data tools I build; a portfolio shown by weight; and essays.</description><language>en</language><atom:link href="https://rasmuscodes.github.io/feed.xml" rel="self" type="application/rss+xml"/><item><title>Kalman filters for pairs trading: better hedge ratios, no better trades</title><link>https://rasmuscodes.github.io/projects/kalman-pairs/</link><guid isPermaLink="true">https://rasmuscodes.github.io/projects/kalman-pairs/</guid><pubDate>Sun, 29 Nov 2026 12:00:00 +0000</pubDate><description>A statistical-arbitrage laboratory built from the mathematics up - Kalman filter, smoother, likelihood, EM, cointegration and structural-break tests written from scratch - and a pre-registered test of whether dynamic hedge ratios beat static and rolling regression after costs.</description><category>statistical arbitrage</category><category>pairs trading</category><category>kalman filter</category><category>cointegration</category><category>backtesting</category><content:encoded><![CDATA[<p>Pairs trading bets that two related stocks drift back together. Everything rests on the hedge ratio: how many dollars of one stock offset a dollar of the other. A Kalman filter lets that ratio change every day instead of fixing it once, and many guides present this as a better pairs strategy. I wanted to know whether it really is, and to learn the mathematics properly on the way, so I wrote the filter, the smoother, maximum likelihood, EM, the cointegration tests, the structural-break tests and an event-driven backtester myself, and checked each piece against statsmodels and pykalman.</p>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Rasmus Suonio</title><link>https://rasmuscodes.github.io/</link><description>Company research that states the call, the price and the evidence; the trading bots, simulators and data tools I build; a portfolio shown by weight; and essays.</description><language>en</language><atom:link href="https://rasmuscodes.github.io/feed.xml" rel="self" type="application/rss+xml"/><item><title>Financial Time Machine: when did the economics change?</title><link>https://rasmuscodes.github.io/projects/financial-time-machine/</link><guid isPermaLink="true">https://rasmuscodes.github.io/projects/financial-time-machine/</guid><pubDate>Tue, 01 Dec 2026 12:00:00 +0000</pubDate><description>Structural-change detection for company fundamentals and markets - CUSUM, Bayesian online change points, PELT and hidden semi-Markov models built from scratch, replayed at the dates the data became public, with pre-registered tests of what works.</description><category>change points</category><category>time series</category><category>bayesian statistics</category><category>fundamentals</category><category>alternative data</category><category>python</category><category>javascript</category><content:encoded><![CDATA[<p>A company’s growth, margins or customer base can change for good, and the question for an investor is when that became knowable. I built a laboratory for structural-change detection: the classical sequential methods (CUSUM, Page-Hinkley, Wald’s SPRT, Shiryaev-Roberts), likelihood-ratio tests, Bayesian online change-point detection, optimal segmentation (PELT), Fearnhead’s exact Bayesian segmentation and a hidden semi-Markov model - every one written from scratch, derived step by step in a tutorial, and checked against brute-force enumeration, exact results or a production library.</p>
+<p>Then I applied them the way they would have been used at the time. Every quarterly figure from SEC filings carries the date it was filed, and the monitor replays each series filing by filing: what a detector would have flagged, and when, without looking ahead. The terminal below shows all of it. Pick a company and a metric, drag the “as known on” slider to any past date, and see what was knowable then next to what the full history says now. The detector lab and the streaming demo run the same algorithms live in your browser.</p>
+<div class="ftm-wrap"><iframe id="ftm-demo" src="https://rasmuscodes.github.io/apps/financial-time-machine/index.html?embed=1&v=d1cc127841" title="Financial Time Machine: structural-change research terminal"></iframe></div>
+<script>
+(function () {
+  var frame = document.getElementById("ftm-demo");
+  if (!frame) return;
+  window.addEventListener("message", function (ev) {
+    if (ev.origin !== window.location.origin || ev.source !== frame.contentWindow) return;
+    var d = ev.data || {};
+    if (d.type === "ftm-height" && d.height > 300) frame.style.height = Math.ceil(d.height) + "px";
+  });
+  function sendTheme() {
+    var t = document.documentElement.getAttribute("data-theme");
+    if (t && frame.contentWindow) frame.contentWindow.postMessage({type: "theme", theme: t}, window.location.origin);
+  }
+  frame.addEventListener("load", sendTheme);
+  new MutationObserver(sendTheme).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
+})();
+</script>
+<style>
+.ftm-wrap { width: min(1240px, calc(100vw - 32px)); position: relative; left: 50%; transform: translateX(-50%); margin: 28px 0 36px; border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; background: var(--bg); }
+.ftm-wrap iframe { display: block; width: 100%; height: 1400px; border: 0; background: transparent; }
+@media (max-width: 640px) { .ftm-wrap { width: calc(100vw - 24px); } }
+</style>
+<h2 id="what-i-found">What I found <a class="header-anchor" href="#what-i-found">#</a></h2>
+<p>I wrote down the hypotheses before running anything, and kept one documented amendment (a longer alarm window for the Bayesian detector, added after a smoke test) separate from the registered results.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Does the theory hold on simulated data?</td>
+<td>Yes. At a matched false-alarm rate, CUSUM and Shiryaev-Roberts built for the true shift detect a one-standard-deviation change fastest (8.6 and 7.3 observations). A self-starting GLR, which needs neither the old mean nor the size of the shift, comes closest (10.0).</td>
+</tr>
+<tr>
+<td>Is the Bayesian online detector better?</td>
+<td>Not as I registered it: alarming on “a change within the last 10 observations” missed 13% of one-standard-deviation shifts. With a 50-observation window it found every shift in 12.1 observations and had the best precision and recall with repeated changes. For correlation and beta breaks, simple two-window tests were faster in every case.</td>
+</tr>
+<tr>
+<td>How fragile are the thresholds?</td>
+<td>Very. Heavy-tailed noise cut the Bayesian detector’s false-alarm interval from 500 to 54 observations; autocorrelated noise cut every detector’s to 12-38. Prewhitening repaired it.</td>
+</tr>
+<tr>
+<td>Do alerts on company fundamentals mean anything?</td>
+<td>Of the alerts classified as economically meaningful, 70% still held over the next four quarters (212 of 303), against 10% of the statistical anomalies and a 53% base rate. But a naive rule - the last two quarters against the eight before - held 63% of the time with 75% more flags. The detectors add dated, evidenced alerts and a modest gain in reliability, not information the reported numbers lack.</td>
+</tr>
+<tr>
+<td>Can volatility regimes be traded?</td>
+<td>Not on this evidence. For the S&amp;P 500 the Bayesian volatility forecasts tied EWMA and lost to GARCH; volatility targeting with any forecaster gave similar net Sharpe ratios (0.83-0.91 against 0.84 for buy-and-hold, 2016-2026).</td>
+</tr>
+<tr>
+<td>Stock-bond correlation regimes?</td>
+<td>The Bayesian model’s density forecasts beat a rolling 52-week estimate (p = 0.008), and the gain comes from adapting to regimes rather than from fat tails.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Case studies in the report: NVIDIA’s 2023 break in revenue growth flagged at the first filing of the new regime; Intel’s gross margin falling in three steps; Celsius’s 2024 slowdown, and a rule-induced three-quarter delay in flagging its 2025 re-acceleration; an outlier quarter delaying NVIDIA’s 2023 margin alert by three quarters; Applied Optoelectronics’ largest customer rotating from Amazon (2015-17) through Facebook, Microsoft and ATX Networks to Digicomm (2025).</p>
+<h2 id="data">Data <a class="header-anchor" href="#data">#</a></h2>
+<p>Company fundamentals come from SEC XBRL filings, each value with the accession number and filing date of the report that made it public; year-over-year growth uses the comparative the company showed in the same filing, so restatements are handled as they happened. Customer concentration comes from the dimensional facts in 10-K and 10-Q filings. Industry orders, shipments and producer prices come from the Census Bureau and BLS (via FRED), credit spreads from the Federal Reserve, yields from the Treasury. Market prices come from a third-party source and are used only for derived statistics (realised volatility, abnormal volume, correlations); Moody’s spreads appear as detector outputs only.</p>
+<h2 id="how-it-is-built">How it is built <a class="header-anchor" href="#how-it-is-built">#</a></h2>
+<p>A Python package (<code>ftm</code>): the detectors, a point-in-time SEC extraction that derives missing quarters and refuses to splice differently-defined XBRL tags, the company monitor and its alert rules, pre-registered experiments, a REST API and a command line. The terminal is a JavaScript port of the detectors that matches the Python on 34 reference checks. Every experiment writes machine-readable results with commit, seeds and data provenance.</p>
+<h2 id="limits">Limits <a class="header-anchor" href="#limits">#</a></h2>
+<ul>
+<li>Quarterly series are short (10 to 75 points), persistent and occasionally hit by one-off charges, so many alarms are statistical; the economic classification does the filtering, and the naive-rule comparison shows its gain is modest.</li>
+<li>Thresholds were calibrated on simulated data; nothing has been tested prospectively, and nothing here is an investment signal.</li>
+<li>FRED series are latest vintages; only their publication lag is modelled.</li>
+</ul>
+]]></content:encoded></item><item><title>Kalman filters for pairs trading: better hedge ratios, no better trades</title><link>https://rasmuscodes.github.io/projects/kalman-pairs/</link><guid isPermaLink="true">https://rasmuscodes.github.io/projects/kalman-pairs/</guid><pubDate>Sun, 29 Nov 2026 12:00:00 +0000</pubDate><description>A statistical-arbitrage laboratory built from the mathematics up - Kalman filter, smoother, likelihood, EM, cointegration and structural-break tests written from scratch - and a pre-registered test of whether dynamic hedge ratios beat static and rolling regression after costs.</description><category>statistical arbitrage</category><category>pairs trading</category><category>kalman filter</category><category>cointegration</category><category>backtesting</category><content:encoded><![CDATA[<p>Pairs trading bets that two related stocks drift back together. Everything rests on the hedge ratio: how many dollars of one stock offset a dollar of the other. A Kalman filter lets that ratio change every day instead of fixing it once, and many guides present this as a better pairs strategy. I wanted to know whether it really is, and to learn the mathematics properly on the way, so I wrote the filter, the smoother, maximum likelihood, EM, the cointegration tests, the structural-break tests and an event-driven backtester myself, and checked each piece against statsmodels and pykalman.</p>
 <p>Try it below. The <strong>Kalman lab</strong> filters a synthetic pair with a known hedge ratio live in your browser: move the process and measurement noise and watch the gain, the variances before and after each update, the innovations, the likelihood surface and the trading result change. <strong>Pairs</strong> shows 24 named pairs, among them LITE/MRVL, NVDA/QQQ and CAT/DE, with their hedge ratios, z-scores, break monitors and a check of whether a deviation is actually tradable after costs. <strong>Study</strong> holds the full results.</p>
 <div class="kpt-wrap"><iframe id="kpt-demo" src="https://rasmuscodes.github.io/apps/kalman-pairs/index.html?embed=1&v=20261129e" title="Kalman pairs terminal: live Kalman lab, named pairs and study results"></iframe></div>
 <script>
@@ -937,30 +1009,4 @@
 <h2 id="how-its-built">How it’s built <a class="header-anchor" href="#how-its-built">#</a></h2>
 <p>The game engine, the probability model, a simulator with fifteen kinds of opponents and the analysis tools are about 4,400 lines of standard-library Python. A test bench, the arena, plays every change in paired sessions at 21 tables with separate seeds for tuning, choosing and reporting. The live bot is a 2,900-line userscript that carries a line-for-line JavaScript port into the page, and a harness checks that both versions compute the same probabilities and send the same orders.</p>
 <p>It only trades at private tables where every other seat is a <a href="http://figgie.com" target="_blank" rel="noopener">figgie.com</a> bot, for play money, uses only what a player can see and places at most four orders a second.</p>
-]]></content:encoded></item><item><title>A deal tracker for Coherent and AAOI that quotes every claim verbatim</title><link>https://rasmuscodes.github.io/projects/optical-intel/</link><guid isPermaLink="true">https://rasmuscodes.github.io/projects/optical-intel/</guid><pubDate>Thu, 19 Nov 2026 12:00:00 +0000</pubDate><description>A daily pipeline over filings, newsrooms, trade press and Chinese exchange disclosures, with a hand-curated layer of deals re-checked against its sources on every run.</description><category>alternative data</category><category>optical</category><category>text mining</category><category>data engineering</category><content:encoded><![CDATA[<p>This is a commercial-intelligence database for two US makers of optical components for data centres: Coherent and Applied Optoelectronics (AAOI). It collects primary sources about them and their customers, suppliers and competitors, pulls out commercial events such as contracts, design wins and capacity changes, and writes a daily and a weekly report. The question behind it: how much can be established about these companies’ deals from public documents alone, with every claim tied to its evidence?</p>
-<h2 id="how-it-works">How it works <a class="header-anchor" href="#how-it-works">#</a></h2>
-<ul>
-<li><strong>Collection.</strong> SEC filings for both companies since 2016 and for 14 peers and DSP-chip vendors since 2021, plus SEC full-text search, XBRL financial data, company newsrooms, trade-press feeds, Texas construction-project filings for new fabs, federal awards, patents and the exchange disclosures of nine Chinese competitors. Every request checks robots.txt and per-host rate limits, and every raw response is stored with a checksum. Sources that block scripts or rule out automated access, such as the big newswires, LinkedIn and paywalled research, are listed with the reason and never requested.</li>
-<li><strong>Extraction.</strong> A gazetteer recognises companies, technologies and products, with date windows and guards: “coherent optics” is not the company, and Finisar folds into Coherent after the merger. Twenty sentence-level rules tag events. Boilerplate and risk-factor lists are filtered out, and a sentence already seen in an earlier document counts for less, so a press release mirrored in an 8-K is not news twice.</li>
-<li><strong>Scoring.</strong> Each event gets a 0–100 materiality score from the source’s tier, the type of event, the named counterparty and any stated dollar value relative to the company’s revenue. It is a ranking, not a forecast.</li>
-<li><strong>Curated layer.</strong> Deals, relationships, facilities, capacity statements, launches and industry developments are written by hand as records with verbatim quotes. Every quote is checked against the stored source text on each run, and any change creates a new version. An undisclosed customer is never named as fact: an identification is a separate record marked “inferred”, with its corroboration and a confidence level.</li>
-<li><strong>Monitoring.</strong> A scheduled job runs every morning. It collects new documents, re-verifies the curated layer, writes the reports and raises alerts for material items first seen since the previous run.</li>
-</ul>
-<h2 id="what-it-found">What it found <a class="header-anchor" href="#what-it-found">#</a></h2>
-<p>The first build, on 12 November 2026, held 13,297 documents from 20 sources and 149 curated records, all of which passed verification. Some of what it documented:</p>
-<ul>
-<li><strong>One customer, two suppliers, one day.</strong> NVIDIA signed near-identical multi-year purchase agreements with Coherent and Lumentum on the same day in March 2026, each with a $2bn investment. Coherent rose 15.4% against a flat S&amp;P 500 that day, so the deal was not expected.</li>
-<li><strong>An undisclosed customer, by arithmetic.</strong> Revenue linked to Amazon’s warrant was 26.4% of AAOI’s revenue in the first nine months of 2026, matching the 26% the 10-Q gives for AAOI’s second-largest customer. That makes Amazon very likely customer number two. It is an inference from matching numbers and is stored as one.</li>
-<li><strong>A disclosure in someone else’s filing.</strong> Coherent’s prepayment for indium-phosphide substrate capacity appears in its supplier AXT’s filing, not in Coherent’s own.</li>
-<li><strong>Filings that disagree with themselves.</strong> Two of AAOI’s 10-Ks each give two different figures for Microsoft’s share of revenue; the 2021 report says both 14.1% and 25.6%. The customer-concentration parser reconciles these sentences across filings and flags the conflict instead of silently picking one.</li>
-</ul>
-<h2 id="limits">Limits <a class="header-anchor" href="#limits">#</a></h2>
-<ul>
-<li>The rule-based extraction aims for recall, so an event needs reading before it is relied on.</li>
-<li>No consensus estimates are connected. The stock’s reaction around a disclosure stands in for “was it expected”, and that reaction mixes in everything else released that day.</li>
-<li>Coherent does not file its customer or supply agreements as exhibits, so their terms are known only from press releases and 10-K summaries.</li>
-<li>History is uneven. Coherent’s newsroom sitemap starts in December 2020, and most trade press is complete only from the start of collection.</li>
-</ul>
-<h2 id="how-its-built">How it’s built <a class="header-anchor" href="#how-its-built">#</a></h2>
-<p>Python with SQLite, using WAL mode and FTS5 full-text search with BM25 ranking, plus requests, BeautifulSoup and pypdf for retrieval and text extraction. A command-line tool covers search, events, deals, company profiles, customer-concentration history and announcement-day returns, and exports plain CSV and Excel files. Twenty unit tests run without network access.</p>
 ]]></content:encoded></item></channel></rss>
