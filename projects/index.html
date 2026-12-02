@@ -49,7 +49,7 @@
 <p class="page-lede">Things I build, grouped by area. Trading bots and solvers, market simulators, alternative-data pipelines and the tools behind my research, with what each one found.</p></header>
 
   <nav class="wrap wrap--md pcats" aria-label="Project areas">
-<a href="#bots-solvers-and-games">Bots, solvers and games<span>6</span></a><a href="#market-simulators-and-trading-research">Market simulators and trading research<span>13</span></a><a href="#alternative-data">Alternative data<span>10</span></a><a href="#risk-credit-and-volatility">Risk, credit and volatility<span>6</span></a><a href="#tools">Tools<span>2</span></a>  </nav>
+<a href="#bots-solvers-and-games">Bots, solvers and games<span>6</span></a><a href="#market-simulators-and-trading-research">Market simulators and trading research<span>14</span></a><a href="#alternative-data">Alternative data<span>10</span></a><a href="#risk-credit-and-volatility">Risk, credit and volatility<span>6</span></a><a href="#tools">Tools<span>2</span></a>  </nav>
   <section class="wrap wrap--md block pgroup" id="bots-solvers-and-games" aria-labelledby="bots-solvers-and-games-h">
     <h2 id="bots-solvers-and-games-h" class="label label--block">Bots, solvers and games</h2>
     <div class="pgrid"><article class="pcard">
@@ -140,6 +140,14 @@
 <p class="pcard__sub">A statistical-arbitrage laboratory built from the mathematics up - Kalman filter, smoother, likelihood, EM, cointegration and structural-break tests written from scratch - and a pre-registered test of whether dynamic hedge ratios beat static and rolling regression after costs.</p>  <dl class="pcard__facts">
 <div><dt>Kalman vs rolling OLS, pre-registered test (net Sharpe)</dt><dd>-0.28 vs +0.08</dd></div><div><dt>Lower hedged-return variance than rolling OLS</dt><dd>8%, in 80% of 480 pair-windows</dd></div>  </dl>
 <ul class="stack"><li>Python</li><li>JavaScript</li></ul><div class="pcard__links"><a href="https://github.com/RasmusCodes/kalman-pairs-trading" target="_blank" rel="noopener">Code on GitHub<span aria-hidden="true"> ↗</span></a><a href="https://github.com/RasmusCodes/kalman-pairs-trading/blob/main/reports/REPORT.md" target="_blank" rel="noopener">Research report<span aria-hidden="true"> ↗</span></a></div></article><article class="pcard has-media">
+<div class="pcard__media"><img src="/media/market-particle-filter/cover.png" alt="" loading="lazy" decoding="async"></div>
+  <div class="pcard__top">
+    <span class="pstatus pstatus--done">Done</span>
+<span class="pcard__period">Nov 2026</span>  </div>
+  <h3 class="pcard__title"><a href="/projects/market-particle-filter/">Estimating what markets hide: a particle-filter laboratory</a></h3>
+<p class="pcard__sub">Sequential Monte Carlo written from scratch and tested against Kalman filters, then applied to latent volatility, fair value and demand with point-in-time data - including where it fails.</p>  <dl class="pcard__facts">
+<div><dt>Browser engine vs Python</dt><dd>34 of 34 checks; log-likelihoods equal to 13 digits</dd></div><div><dt>Daily density forecasts 2005-2026</dt><dd>SV particle filter beats GARCH (DM p = 0.002)</dd></div>  </dl>
+<ul class="stack"><li>Python</li><li>NumPy</li><li>SciPy</li><li>pandas</li><li>JavaScript</li></ul><div class="pcard__links"><a href="https://github.com/RasmusCodes/market-particle-filter" target="_blank" rel="noopener">Code on GitHub<span aria-hidden="true"> ↗</span></a><a href="https://github.com/RasmusCodes/market-particle-filter/tree/main/docs/math" target="_blank" rel="noopener">The mathematics, derived step by step<span aria-hidden="true"> ↗</span></a></div></article><article class="pcard has-media">
 <div class="pcard__media"><img src="/media/fixed-income/cover.png" alt="" loading="lazy" decoding="async"></div>
   <div class="pcard__top">
     <span class="pstatus pstatus--done">Done</span>

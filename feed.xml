@@ -114,6 +114,65 @@
 <li>The 24 named pairs are hand-picked stocks that exist today, so they illustrate the methods; the CRSP study is the evidence.</li>
 <li>No live trading results exist.</li>
 </ul>
+]]></content:encoded></item><item><title>Estimating what markets hide: a particle-filter laboratory</title><link>https://rasmuscodes.github.io/projects/market-particle-filter/</link><guid isPermaLink="true">https://rasmuscodes.github.io/projects/market-particle-filter/</guid><pubDate>Sun, 29 Nov 2026 12:00:00 +0000</pubDate><description>Sequential Monte Carlo written from scratch and tested against Kalman filters, then applied to latent volatility, fair value and demand with point-in-time data - including where it fails.</description><category>state-space models</category><category>particle filters</category><category>kalman filter</category><category>bayesian statistics</category><category>volatility</category><category>fair value</category><category>nowcasting</category><content:encoded><![CDATA[<p>Most of what matters in markets is never observed directly: a company’s underlying demand, the volatility of an index, how far a price is from what the evidence supports. What we see are noisy, delayed, sometimes contradictory readings of it. A particle filter estimates such hidden quantities by carrying thousands of weighted guesses forward in time, moving each with the model’s dynamics and re-weighting it by how well it explains every new observation. I wrote the whole machinery from scratch - importance weights, four resampling schemes, the bootstrap filter, Kalman, extended and unscented Kalman filters - checked it against statsmodels, filterpy and the <code>particles</code> library, asked five research questions about when it works, and applied it to four hidden quantities on real, point-in-time data: market volatility, fair value, demand and credit risk.</p>
+<p>The terminal below runs the same engine in your browser (a JavaScript port that draws the same random numbers as the Python package and reproduces its log-likelihoods to 13 digits). In the laboratory you can change the number of particles, the resampling rule and the noise, inject outliers or make two channels contradict each other, and step through the particle cloud, the weights, the resampling events and the genealogy of the particles. The other tabs hold the research results, the fair-value and demand applications on real data, and the mathematics.</p>
+<link rel="stylesheet" href="https://rasmuscodes.github.io/apps/market-particle-filter/css/mpf.css?v=20261201a">
+<div id="mpf-app" class="mpf mpf-embed" data-hash="off"><p class="mpf-loading">Loading the terminal...</p></div>
+<script type="module" src="https://rasmuscodes.github.io/apps/market-particle-filter/js/app.js?v=20261201a"></script>
+<h2 id="what-i-found">What I found <a class="header-anchor" href="#what-i-found">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How many particles are necessary?</td>
+<td>Error falls like N^-0.5 as theory says, but the number needed depends on how much each observation teaches: 1,000 particles give a 5% error when observations are noisy, 30,000 when observation noise is 1/30 of the state noise. Keeping the likelihood estimate’s standard deviation near 1 takes N roughly proportional to the series length (300, 1,000 and 3,000 for 50, 200 and 800 steps).</td>
+</tr>
+<tr>
+<td>When does resampling lose information?</td>
+<td>Whenever the weights were not degenerate: with equal weights multinomial resampling adds the variance of a fresh sample, systematic resampling adds none. Never resampling collapses (an error of 26 posterior standard deviations). What adaptive schedules cannot avoid is lost path diversity: a precise channel delayed 40 steps is filtered with six times the error of the same channel without delay.</td>
+</tr>
+<tr>
+<td>How robust is the filter to outliers?</td>
+<td>Robustness comes from the likelihood, not from the particles. At 50-sigma outliers the Gaussian filters’ error is six times that of a Student-t or mixture likelihood, which cost 3% when there are no outliers. A persistent contradictory feed is eventually believed by every model.</td>
+</tr>
+<tr>
+<td>When do nonlinear models beat Kalman filters?</td>
+<td>When the posterior stops looking Gaussian. On a bimodal benchmark the extended Kalman filter’s error is 4.5 times the particle filter’s and the unscented filter’s 1.7 times; with very heavy-tailed noise the Kalman filter’s is 1.26 times, with frequent jumps 1.19 times, for stochastic volatility 1.05-1.15 times. The exception: under strong but smooth nonlinearity the unscented filter’s point estimate is statistically indistinguishable from the particle filter’s (20 datasets, t = -0.99), although the particle filter’s predictive distribution is far better.</td>
+</tr>
+<tr>
+<td>Do more channels improve fair value?</td>
+<td>In simulation, yes: targets and fundamental anchors cut the fair-value error by 40% with calibrated intervals, while treating persistent analyst errors as independent cuts 90% coverage to 58%. On 53 large caps, adding targets and anchors made the model’s own price forecasts significantly better than price alone (Diebold-Mariano t = -9.3 at 13 weeks) - but only when the anchors’ persistent error was modelled, and every version still lost to a random walk (p &lt; 0.001). The estimated value gap did not predict returns (rank IC -0.04, t = -1.0; quintile spread -8% a year after costs).</td>
+</tr>
+<tr>
+<td>Latent market volatility, 2005-2026</td>
+<td>Both stochastic-volatility particle filters gave better one-day density forecasts than GARCH(1,1) (log score, Diebold-Mariano p = 0.002 and &lt; 0.001); GARCH’s variance point forecast was better (QLIKE); the log-squared-return Kalman approximation was the weakest latent-volatility filter.</td>
+</tr>
+<tr>
+<td>Demand strength of 56 hardware and semiconductor makers</td>
+<td>No combination of industry production, peers’ results, EPS-consensus revisions, Wikipedia attention and stock returns nowcast reported revenue growth significantly better than a history-only AR(1) (1,197 releases 2019-2026; all channels 19.5 against 19.7 percentage points RMSE, p = 0.68; best p = 0.12). On quarterly revenue the particle filter’s nowcasts deviate from the exact Kalman answer by 8.7 points because of path degeneracy.</td>
+</tr>
+<tr>
+<td>Latent credit risk: Wolfspeed</td>
+<td>The filtered one-year default probability passed 5% in February 2024, 20% in August 2024 and 50% in January 2025, before the prepackaged Chapter 11 at the end of June 2025. With trading noise estimated at 2%, equity pins asset value down tightly, so the particle filter’s band (57-58% at that point) adds little to the textbook Merton inversion (58%). One firm chosen because it failed: an illustration, not a test.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The fair-value numbers deserve a warning of their own: the latent value is what the model’s measurement equations jointly point to, not intrinsic value. Out of sample its mean-reversion did not show up, so the showcase posteriors in the terminal (NVDA, NFLX, AAOI, MSFT) are a disciplined summary of what price, analysts and fundamentals say - not a forecast, and not a recommendation.</p>
+<h2 id="data">Data <a class="header-anchor" href="#data">#</a></h2>
+<p>Every real observation is stored with the time it refers to and the time it became public, and the filters only see it from that moment: Compustat prices at the close, quarterly figures at their report dates, I/B/E/S consensus at its snapshot date, first-release industrial production at its vintage date (ALFRED), Wikipedia page views two days after the month ends. Universes are formed on 31 December 2015 and keep the companies that were later acquired. Parameters are estimated on early windows and frozen; scores are out of sample against random walks, AR(1), GARCH and EWMA. The WRDS data are licensed and not redistributed; the published results on them are derived (scores, parameters, posterior summaries), and the terminal shows weekly closing prices of the four showcase companies for context.</p>
+<h2 id="how-it-is-built">How it is built <a class="header-anchor" href="#how-it-is-built">#</a></h2>
+<p>A Python package (<code>marketpf</code>) with the filtering engine, ten state-space models (linear Gaussian, nonlinear, heavy-tailed, stochastic volatility, jump diffusion, Merton credit, multi-channel with missing, delayed and temporally aggregated observations), a timestamped data store on Parquet and DuckDB, the two applications, nine experiments that write standardized JSON and CSV with run identifiers, model version and data provenance, an optional FastAPI service, and 70 tests. Eleven notes derive every algorithm from Bayes’ rule. The terminal is plain JavaScript with its own canvas charts and MathML for the mathematics.</p>
+<h2 id="limits">Limits <a class="header-anchor" href="#limits">#</a></h2>
+<ul>
+<li>Only the bootstrap particle filter is implemented; guided and auxiliary filters and particle smoothers are not, which is why long publication delays cost particles accuracy.</li>
+<li>The fair-value parameters are pooled across companies, and the I/B/E/S subscription used here has no revenue estimates (the demand model uses EPS-consensus revisions instead).</li>
+<li>Compustat stores the latest version of each quarterly figure: the timing is point in time, the values may include later restatements.</li>
+</ul>
 ]]></content:encoded></item><item><title>A merger-arbitrage lab</title><link>https://rasmuscodes.github.io/projects/merger-arb/</link><guid isPermaLink="true">https://rasmuscodes.github.io/projects/merger-arb/</guid><pubDate>Wed, 25 Nov 2026 12:00:00 +0000</pubDate><description>Is the 21.5% spread on Marvell’s all-stock bid for Lumentum a mispricing or fair pay for the risk? Verified deal terms, a break-price model, scenarios through a margin account, and a manually approved execution tool.</description><category>merger arbitrage</category><category>event-driven</category><category>semiconductors</category><category>risk management</category><content:encoded><![CDATA[<p>On 2 November 2026 Marvell agreed to buy Lumentum for a fixed 4.5 Marvell shares per Lumentum share, with closing guided for the first half of 2028. Three weeks later Lumentum trades 21.5% below the value of those shares. Merger arbitrage buys Lumentum and shorts 4.5 Marvell shares per share, collecting the gap if the deal closes. A spread that wide on a signed deal between two large companies looks like an opportunity, so the first job was to check it is not a data error and then to work out what it pays for.</p>
 <p><strong>It is not a data error.</strong> The 4.50 ratio comes from the merger agreement itself. The closing prices match an independent Cboe download exactly and agree with Google Finance. The stale after-hours quotes some sources show are flagged and ignored.</p>
 <p><strong>It is wide for reasons.</strong> Closing takes about 16 months. China’s merger regulator is the main approval risk, and it has let US chip deals lapse before. Both sets of shareholders are unhappy, and Lumentum’s vote needs a majority of all outstanding shares. The whole AI-semiconductor complex has just fallen 25-50%. Borrowing Marvell is cheap and plentiful, so the short leg does not explain the spread.</p>
@@ -925,88 +984,4 @@
 </ul>
 <h2 id="next">Next <a class="header-anchor" href="#next">#</a></h2>
 <p>Let the builder finish rolling out the second bet menu, then compare the main lines’ 30 flops the same way. A third flop size (33%, 66% or pot) follows if those flops support it.</p>
-]]></content:encoded></item><item><title>A Figgie bot that counts cards and reads the market</title><link>https://rasmuscodes.github.io/projects/figgie-bot/</link><guid isPermaLink="true">https://rasmuscodes.github.io/projects/figgie-bot/</guid><pubDate>Thu, 19 Nov 2026 12:00:00 +0000</pubDate><description>An exact Bayesian card counter that trades Jane Street’s card game, live on figgie.com and in a Python simulator.</description><category>trading</category><category>game theory</category><category>bots</category><content:encoded><![CDATA[<p>Figgie is Jane Street’s card-trading game. Four players each get ten cards from a 40-card deck in which one suit is secretly the goal, then trade with each other for four minutes in an open market. Every goal card pays $10 at the bell, and the rest of the pot goes to whoever holds the most of them. This bot plays it, live on <a href="http://figgie.com" target="_blank" rel="noopener">figgie.com</a> against the site’s Hard bots and in a simulator against opponents written to beat it.</p>
-<p>The <a href="https://rasmuscodes.github.io/essays/teaching-a-bot-to-trade-figgie/">full write-up</a> tells the story version by version, including the ideas that lost money.</p>
-<h2 id="how-it-thinks">How it thinks <a class="header-anchor" href="#how-it-thinks">#</a></h2>
-<ol>
-<li><strong>It counts cards exactly.</strong> There are only 12 possible decks, so it keeps the probability of each. Its own hand is the first evidence, and the tape adds hard facts: nobody can sell a card they don’t hold.</li>
-<li><strong>It reads the market.</strong> High bids are votes for a suit. The cleanest tell is player by player: every Hard bot bids the goal suit up at some point, while a dead suit draws a big bid from only one of them. A bid counts only once it has stood on the book in two different seconds, so a flashed bid can’t steer it.</li>
-<li><strong>It prices adverse selection.</strong> Early in a round, whoever buys from it probably knows more, so its offers are priced as if they do, and it never sells a card for less than the option of holding it.</li>
-<li><strong>It values the majority bonus.</strong> Once it holds half the goal suit, the next card decides between a tie and a win, and it pays up for it.</li>
-<li><strong>It learns from the table.</strong> An online Bayesian logistic regression learns which cheap offers resell within seconds, from every offer on the tape, and at each bell it updates how far to trust each market signal at that table.</li>
-</ol>
-<h2 id="results">Results <a class="header-anchor" href="#results">#</a></h2>
-<p>Across 142 live rounds it made $6,958 in play money. Every live test since v3 has been profitable, and over the last 41 rounds (v11 to v13.3) it averaged $81 a round, ±$18 at 95% confidence, with 34 of 41 rounds in profit. The newest version opens its own tables and runs unattended: its first long session made $810 over 11 rounds at three tables.</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Version</th>
-<th style="text-align:right">Live rounds</th>
-<th style="text-align:right">Per round</th>
-<th style="text-align:right">±95%</th>
-<th>What changed</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>v1</td>
-<td style="text-align:right">9</td>
-<td style="text-align:right">−$29.0</td>
-<td style="text-align:right">±35</td>
-<td>Exact card counting, naive market-making</td>
-</tr>
-<tr>
-<td>v3</td>
-<td style="text-align:right">10</td>
-<td style="text-align:right">+$42.3</td>
-<td style="text-align:right">±35</td>
-<td>Won’t sell a card before the market reveals the goal</td>
-</tr>
-<tr>
-<td>v8</td>
-<td style="text-align:right">10</td>
-<td style="text-align:right">+$33.5</td>
-<td style="text-align:right">±34</td>
-<td>Weighs whether every opponent bid a suit up</td>
-</tr>
-<tr>
-<td>v10</td>
-<td style="text-align:right">10</td>
-<td style="text-align:right">+$60.3</td>
-<td style="text-align:right">±34</td>
-<td>Buys cheap dead cards and resells them, with a kill switch</td>
-</tr>
-<tr>
-<td>v12</td>
-<td style="text-align:right">10</td>
-<td style="text-align:right">+$79.9</td>
-<td style="text-align:right">±34</td>
-<td>Learns which cheap offers resell, from the tape</td>
-</tr>
-<tr>
-<td>v13</td>
-<td style="text-align:right">10</td>
-<td style="text-align:right">+$98.9</td>
-<td style="text-align:right">±32</td>
-<td>Learns which market signals to trust at a table</td>
-</tr>
-<tr>
-<td>v13.3</td>
-<td style="text-align:right">11</td>
-<td style="text-align:right">+$73.6</td>
-<td style="text-align:right">±37</td>
-<td>Reacts to each quote at once; runs unattended</td>
-</tr>
-</tbody>
-</table></div>
-<p>Ten rounds is a small sample: most single steps between versions are inside the noise, so decisions were made on paired simulations (the same deals for both versions) and replays of logged rounds, with live tests as the final check.</p>
-<h2 id="what-it-still-gets-wrong">What it still gets wrong <a class="header-anchor" href="#what-it-still-gets-wrong">#</a></h2>
-<ul>
-<li><strong>Colluders who know the goal beat it.</strong> Three of them take about $60 a round in the simulator whatever it believes, because they sell it dead cards and buy its goal cards.</li>
-<li><strong>Its opponents are bots, not people.</strong> <a href="http://figgie.com" target="_blank" rel="noopener">figgie.com</a>’s bots are predictable in ways people aren’t.</li>
-<li><strong>A better forecast didn’t pay.</strong> A model that read each opponent’s tells put more probability on the true goal and still lost $2 a round in simulation, because the bonus goes to whoever commits.</li>
-</ul>
-<h2 id="how-its-built">How it’s built <a class="header-anchor" href="#how-its-built">#</a></h2>
-<p>The game engine, the probability model, a simulator with fifteen kinds of opponents and the analysis tools are about 4,400 lines of standard-library Python. A test bench, the arena, plays every change in paired sessions at 21 tables with separate seeds for tuning, choosing and reporting. The live bot is a 2,900-line userscript that carries a line-for-line JavaScript port into the page, and a harness checks that both versions compute the same probabilities and send the same orders.</p>
-<p>It only trades at private tables where every other seat is a <a href="http://figgie.com" target="_blank" rel="noopener">figgie.com</a> bot, for play money, uses only what a player can see and places at most four orders a second.</p>
 ]]></content:encoded></item></channel></rss>

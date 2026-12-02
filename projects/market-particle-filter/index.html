@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estimating what markets hide: a particle-filter laboratory · Rasmus Suonio</title>
+<meta name="description" content="Sequential Monte Carlo written from scratch and tested against Kalman filters, then applied to latent volatility, fair value and demand with point-in-time data - including where it fails.">
+<meta name="author" content="Rasmus Suonio">
+<link rel="canonical" href="https://rasmuscodes.github.io/projects/market-particle-filter/"><meta property="og:site_name" content="Rasmus Suonio">
+<meta property="og:title" content="Estimating what markets hide: a particle-filter laboratory">
+<meta property="og:description" content="Sequential Monte Carlo written from scratch and tested against Kalman filters, then applied to latent volatility, fair value and demand with point-in-time data - including where it fails.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://rasmuscodes.github.io/projects/market-particle-filter/"><meta property="og:image" content="https://rasmuscodes.github.io/media/market-particle-filter/cover.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121413" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="application/rss+xml" title="Rasmus Suonio" href="/feed.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/fonts/fonts.css?v=298114e5">
+<link rel="stylesheet" href="/static/css/site.css?v=970e20e4">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body class="page-post page-projects">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" data-masthead>
+  <div class="masthead__bar wrap">
+    <a class="brand" href="/" aria-label="Rasmus Suonio, home">
+      <span class="mark " aria-hidden="true">RS</span>
+      <span class="brand__name">Rasmus Suonio</span>
+    </a>
+    <div class="masthead__actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch light or dark mode" title="Light or dark"><svg class="icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.25"/><path d="M12 3.75a8.25 8.25 0 0 1 0 16.5Z" fill="currentColor" stroke="none"/></svg></button>
+      <a class="btn btn--accent btn--sm" href="/subscribe/">Subscribe</a>
+    </div>
+  </div>
+</header>
+<nav class="tabs" aria-label="Sections">
+  <div class="tabs__inner wrap">
+    <a class="tab" href="/">Home</a>
+    <a class="tab" href="/research/">Research</a>
+    <a class="tab" href="/portfolio/">Portfolio</a>
+    <a class="tab is-active" href="/projects/" aria-current="page">Projects</a>
+    <a class="tab" href="/essays/">Essays</a>
+    <a class="tab" href="/archive/">Archive</a>
+    <a class="tab" href="/about/">About</a>
+  </div>
+</nav>
+<main id="main">
+<div class="progress" aria-hidden="true"><span data-progress></span></div>
+<article class="post">
+  <header class="post__head">
+    <div class="kicker">
+<a href="/projects/">Projects</a></div>
+    <h1 class="post__title">Estimating what markets hide: a particle-filter laboratory</h1>
+<p class="post__sub">Sequential Monte Carlo written from scratch and tested against Kalman filters, then applied to latent volatility, fair value and demand with point-in-time data - including where it fails.</p>    <div class="byline">
+      <a class="byline__author" href="/about/">
+        <span class="mark " aria-hidden="true">RS</span>
+        <span><b>Rasmus Suonio</b><div class="meta">
+  <time datetime="2026-11-29">29 Nov 2026</time>
+  <span aria-hidden="true">·</span>
+  <span>5 min read</span>
+</div></span>
+      </a>
+      <div class="share" role="group" aria-label="Share" data-share="https://rasmuscodes.github.io/projects/market-particle-filter/" data-title="Estimating what markets hide: a particle-filter laboratory">
+  <button class="share__btn" type="button" data-copy aria-label="Copy link"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg></button>
+  <a class="share__btn" data-net="x" href="https://x.com/intent/post?url=https%3A//rasmuscodes.github.io/projects/market-particle-filter/&amp;text=Estimating%20what%20markets%20hide%3A%20a%20particle-filter%20laboratory" target="_blank" rel="noopener" aria-label="Share on X"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.17h1.7L7.4 4.74H5.58l11.09 14.43Z"/></svg></a>
+  <a class="share__btn" data-net="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//rasmuscodes.github.io/projects/market-particle-filter/" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C21.4 8.65 22 11 22 14.1V21h-4v-6.1c0-1.45-.03-3.32-2.02-3.32-2.03 0-2.34 1.58-2.34 3.21V21H10V9Z"/></svg></a>
+  <a class="share__btn" data-net="email" href="mailto:?subject=Estimating%20what%20markets%20hide%3A%20a%20particle-filter%20laboratory&amp;body=https%3A//rasmuscodes.github.io/projects/market-particle-filter/" aria-label="Share by email"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></a>
+</div>
+    </div>
+  </header>
+
+  <section class="sheet sheet--project" aria-label="Project summary">
+  <div class="sheet__head">
+    <div class="sheet__id">
+      <span class="pstatus pstatus--done">Done</span>
+<span class="sheet__company">Nov 2026</span>    </div>
+    <div class="sheet__files">
+<a class="file" href="https://github.com/RasmusCodes/market-particle-filter" target="_blank" rel="noopener"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span>Code on GitHub</span></a><a class="file" href="https://github.com/RasmusCodes/market-particle-filter/tree/main/docs/math" target="_blank" rel="noopener"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span>The mathematics, derived step by step</span></a><a class="file" href="https://github.com/RasmusCodes/market-particle-filter/blob/main/docs/RESULTS.md" target="_blank" rel="noopener"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span>All results</span></a><a class="file" href="/apps/market-particle-filter/"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span>Terminal, full screen</span></a>    </div>
+  </div>
+  <dl class="sheet__facts">
+<div><dt>Browser engine vs Python</dt><dd class="is-text">34 of 34 checks; log-likelihoods equal to 13 digits</dd></div><div><dt>Daily density forecasts 2005-2026</dt><dd class="is-text">SV particle filter beats GARCH (DM p = 0.002)</dd></div><div><dt>Fair-value model vs random walk, 2019-2026</dt><dd class="is-text">Lost out of sample (p &lt; 0.001)</dd></div><div><dt>Research experiments</dt><dd class="is-text">9, failures and revisions reported</dd></div>  </dl>
+<ul class="stack stack--sheet"><li>Python</li><li>NumPy</li><li>SciPy</li><li>pandas</li><li>JavaScript</li></ul></section>
+
+  <figure class="post__cover"><img src="/media/market-particle-filter/cover.png" alt="Particle cloud of a bimodal nonlinear benchmark over 60 time steps; the particle-filter mean follows the true hidden state while an extended Kalman filter repeatedly locks onto the mirror-image mode."></figure>
+
+  <div class="post__body">
+    <div class="prose">
+<p>Most of what matters in markets is never observed directly: a company’s underlying demand, the volatility of an index, how far a price is from what the evidence supports. What we see are noisy, delayed, sometimes contradictory readings of it. A particle filter estimates such hidden quantities by carrying thousands of weighted guesses forward in time, moving each with the model’s dynamics and re-weighting it by how well it explains every new observation. I wrote the whole machinery from scratch - importance weights, four resampling schemes, the bootstrap filter, Kalman, extended and unscented Kalman filters - checked it against statsmodels, filterpy and the <code>particles</code> library, asked five research questions about when it works, and applied it to four hidden quantities on real, point-in-time data: market volatility, fair value, demand and credit risk.</p>
+<p>The terminal below runs the same engine in your browser (a JavaScript port that draws the same random numbers as the Python package and reproduces its log-likelihoods to 13 digits). In the laboratory you can change the number of particles, the resampling rule and the noise, inject outliers or make two channels contradict each other, and step through the particle cloud, the weights, the resampling events and the genealogy of the particles. The other tabs hold the research results, the fair-value and demand applications on real data, and the mathematics.</p>
+<link rel="stylesheet" href="/apps/market-particle-filter/css/mpf.css?v=20261201a">
+<div id="mpf-app" class="mpf mpf-embed" data-hash="off"><p class="mpf-loading">Loading the terminal...</p></div>
+<script type="module" src="/apps/market-particle-filter/js/app.js?v=20261201a"></script>
+<h2 id="what-i-found">What I found <a class="header-anchor" href="#what-i-found">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How many particles are necessary?</td>
+<td>Error falls like N^-0.5 as theory says, but the number needed depends on how much each observation teaches: 1,000 particles give a 5% error when observations are noisy, 30,000 when observation noise is 1/30 of the state noise. Keeping the likelihood estimate’s standard deviation near 1 takes N roughly proportional to the series length (300, 1,000 and 3,000 for 50, 200 and 800 steps).</td>
+</tr>
+<tr>
+<td>When does resampling lose information?</td>
+<td>Whenever the weights were not degenerate: with equal weights multinomial resampling adds the variance of a fresh sample, systematic resampling adds none. Never resampling collapses (an error of 26 posterior standard deviations). What adaptive schedules cannot avoid is lost path diversity: a precise channel delayed 40 steps is filtered with six times the error of the same channel without delay.</td>
+</tr>
+<tr>
+<td>How robust is the filter to outliers?</td>
+<td>Robustness comes from the likelihood, not from the particles. At 50-sigma outliers the Gaussian filters’ error is six times that of a Student-t or mixture likelihood, which cost 3% when there are no outliers. A persistent contradictory feed is eventually believed by every model.</td>
+</tr>
+<tr>
+<td>When do nonlinear models beat Kalman filters?</td>
+<td>When the posterior stops looking Gaussian. On a bimodal benchmark the extended Kalman filter’s error is 4.5 times the particle filter’s and the unscented filter’s 1.7 times; with very heavy-tailed noise the Kalman filter’s is 1.26 times, with frequent jumps 1.19 times, for stochastic volatility 1.05-1.15 times. The exception: under strong but smooth nonlinearity the unscented filter’s point estimate is statistically indistinguishable from the particle filter’s (20 datasets, t = -0.99), although the particle filter’s predictive distribution is far better.</td>
+</tr>
+<tr>
+<td>Do more channels improve fair value?</td>
+<td>In simulation, yes: targets and fundamental anchors cut the fair-value error by 40% with calibrated intervals, while treating persistent analyst errors as independent cuts 90% coverage to 58%. On 53 large caps, adding targets and anchors made the model’s own price forecasts significantly better than price alone (Diebold-Mariano t = -9.3 at 13 weeks) - but only when the anchors’ persistent error was modelled, and every version still lost to a random walk (p &lt; 0.001). The estimated value gap did not predict returns (rank IC -0.04, t = -1.0; quintile spread -8% a year after costs).</td>
+</tr>
+<tr>
+<td>Latent market volatility, 2005-2026</td>
+<td>Both stochastic-volatility particle filters gave better one-day density forecasts than GARCH(1,1) (log score, Diebold-Mariano p = 0.002 and &lt; 0.001); GARCH’s variance point forecast was better (QLIKE); the log-squared-return Kalman approximation was the weakest latent-volatility filter.</td>
+</tr>
+<tr>
+<td>Demand strength of 56 hardware and semiconductor makers</td>
+<td>No combination of industry production, peers’ results, EPS-consensus revisions, Wikipedia attention and stock returns nowcast reported revenue growth significantly better than a history-only AR(1) (1,197 releases 2019-2026; all channels 19.5 against 19.7 percentage points RMSE, p = 0.68; best p = 0.12). On quarterly revenue the particle filter’s nowcasts deviate from the exact Kalman answer by 8.7 points because of path degeneracy.</td>
+</tr>
+<tr>
+<td>Latent credit risk: Wolfspeed</td>
+<td>The filtered one-year default probability passed 5% in February 2024, 20% in August 2024 and 50% in January 2025, before the prepackaged Chapter 11 at the end of June 2025. With trading noise estimated at 2%, equity pins asset value down tightly, so the particle filter’s band (57-58% at that point) adds little to the textbook Merton inversion (58%). One firm chosen because it failed: an illustration, not a test.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The fair-value numbers deserve a warning of their own: the latent value is what the model’s measurement equations jointly point to, not intrinsic value. Out of sample its mean-reversion did not show up, so the showcase posteriors in the terminal (NVDA, NFLX, AAOI, MSFT) are a disciplined summary of what price, analysts and fundamentals say - not a forecast, and not a recommendation.</p>
+<h2 id="data">Data <a class="header-anchor" href="#data">#</a></h2>
+<p>Every real observation is stored with the time it refers to and the time it became public, and the filters only see it from that moment: Compustat prices at the close, quarterly figures at their report dates, I/B/E/S consensus at its snapshot date, first-release industrial production at its vintage date (ALFRED), Wikipedia page views two days after the month ends. Universes are formed on 31 December 2015 and keep the companies that were later acquired. Parameters are estimated on early windows and frozen; scores are out of sample against random walks, AR(1), GARCH and EWMA. The WRDS data are licensed and not redistributed; the published results on them are derived (scores, parameters, posterior summaries), and the terminal shows weekly closing prices of the four showcase companies for context.</p>
+<h2 id="how-it-is-built">How it is built <a class="header-anchor" href="#how-it-is-built">#</a></h2>
+<p>A Python package (<code>marketpf</code>) with the filtering engine, ten state-space models (linear Gaussian, nonlinear, heavy-tailed, stochastic volatility, jump diffusion, Merton credit, multi-channel with missing, delayed and temporally aggregated observations), a timestamped data store on Parquet and DuckDB, the two applications, nine experiments that write standardized JSON and CSV with run identifiers, model version and data provenance, an optional FastAPI service, and 70 tests. Eleven notes derive every algorithm from Bayes’ rule. The terminal is plain JavaScript with its own canvas charts and MathML for the mathematics.</p>
+<h2 id="limits">Limits <a class="header-anchor" href="#limits">#</a></h2>
+<ul>
+<li>Only the bootstrap particle filter is implemented; guided and auxiliary filters and particle smoothers are not, which is why long publication delays cost particles accuracy.</li>
+<li>The fair-value parameters are pooled across companies, and the I/B/E/S subscription used here has no revenue estimates (the demand model uses EPS-consensus revisions instead).</li>
+<li>Compustat stores the latest version of each quarterly figure: the timing is point in time, the values may include later restatements.</li>
+</ul>
+
+    </div>
+  </div>
+
+  <footer class="post__foot">
+    <div class="tags"><a class="tag" href="/tags/state-space-models/">state-space models</a><a class="tag" href="/tags/particle-filters/">particle filters</a><a class="tag" href="/tags/kalman-filter/">kalman filter</a><a class="tag" href="/tags/bayesian-statistics/">bayesian statistics</a><a class="tag" href="/tags/volatility/">volatility</a><a class="tag" href="/tags/fair-value/">fair value</a><a class="tag" href="/tags/nowcasting/">nowcasting</a></div>
+    <div class="post__share"><span class="label">Share</span><div class="share" role="group" aria-label="Share" data-share="https://rasmuscodes.github.io/projects/market-particle-filter/" data-title="Estimating what markets hide: a particle-filter laboratory">
+  <button class="share__btn" type="button" data-copy aria-label="Copy link"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg><span>Copy link</span></button>
+  <a class="share__btn" data-net="x" href="https://x.com/intent/post?url=https%3A//rasmuscodes.github.io/projects/market-particle-filter/&amp;text=Estimating%20what%20markets%20hide%3A%20a%20particle-filter%20laboratory" target="_blank" rel="noopener" aria-label="Share on X"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.17h1.7L7.4 4.74H5.58l11.09 14.43Z"/></svg></a>
+  <a class="share__btn" data-net="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//rasmuscodes.github.io/projects/market-particle-filter/" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C21.4 8.65 22 11 22 14.1V21h-4v-6.1c0-1.45-.03-3.32-2.02-3.32-2.03 0-2.34 1.58-2.34 3.21V21H10V9Z"/></svg></a>
+  <a class="share__btn" data-net="email" href="mailto:?subject=Estimating%20what%20markets%20hide%3A%20a%20particle-filter%20laboratory&amp;body=https%3A//rasmuscodes.github.io/projects/market-particle-filter/" aria-label="Share by email"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></a>
+</div></div>
+
+    <section class="cta">
+      <span class="mark mark--lg" aria-hidden="true">RS</span>
+      <h2>Rasmus Suonio</h2>
+      <p>New research and essays by email. No spam, and you can unsubscribe at any time.</p>
+      <div class="subscribe subscribe--rss">
+  <a class="btn btn--accent" href="/feed.xml"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8"/><path d="M5 4a15 15 0 0 1 15 15"/><circle cx="6" cy="18" r="1.2"/></svg><span>Follow via RSS</span></a>
+</div>
+
+    </section>
+
+    <nav class="pager" aria-label="More projects">
+<a class="pager__item" href="/projects/merger-arb/"><span>Previous</span><b>A merger-arbitrage lab</b></a><a class="pager__item pager__item--next" href="/projects/kalman-pairs/"><span>Next</span><b>Kalman filters for pairs trading: better hedge ratios, no better trades</b></a>    </nav>
+  </footer>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand">
+      <span class="mark mark--sm" aria-hidden="true">RS</span>
+      <div><strong>Rasmus Suonio</strong><span>Investment research, quant projects and portfolio notes.</span></div>
+    </div>
+    <nav class="site-footer__nav" aria-label="Footer">
+<a href="/research/">Research</a><a href="/portfolio/">Portfolio</a><a href="/projects/">Projects</a><a href="/essays/">Essays</a><a href="/archive/">Archive</a><a href="/about/">About</a>      <a href="/subscribe/">Subscribe</a>
+      <a href="/feed.xml">RSS</a>
+      <a href="https://github.com/RasmusCodes" rel="me noopener" target="_blank">GitHub</a>
+    </nav>
+    <p class="site-footer__legal">© 2026 Rasmus Suonio. Nothing on this site is investment advice. I am not a licensed financial adviser, and I may hold positions in securities I write about.</p>
+  </div>
+</footer>
+<script src="/static/js/site.js?v=760444fd" defer></script>
+</body>
+</html>
