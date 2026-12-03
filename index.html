@@ -283,7 +283,7 @@
 <section class="wrap home-projects" aria-labelledby="projects-h">
   <div class="feed__head">
     <h2 id="projects-h" class="label">Recent projects</h2>
-    <a class="more" href="/projects/">All 44 projects <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+    <a class="more" href="/projects/">All 45 projects <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
   </div>
   <div class="pgrid pgrid--home"><article class="pcard has-media">
 <div class="pcard__media"><img src="/media/market-weather/cover.png" alt="" loading="lazy" decoding="async"></div>
@@ -318,6 +318,14 @@
 <p class="pcard__sub">How defaults, bank runs, fire sales and supply disruptions spread through banks, lenders and supply chains - network mathematics written from scratch, networks built from FDIC, BIS and SEC data with every link labelled by its evidence, and pre-registered tests of what network position really predicts.</p>  <dl class="pcard__facts">
 <div><dt>Relationships taken from SEC filings, each citing its source</dt><dd>374 in six industrial networks</dd></div><div><dt>Pre-registered hypotheses on real data</dt><dd>10: 4 supported, 6 not</dd></div>  </dl>
 <ul class="stack"><li>Python</li><li>JavaScript</li></ul><div class="pcard__links"><a href="https://github.com/RasmusCodes/financial-contagion-simulator" target="_blank" rel="noopener">Code on GitHub<span aria-hidden="true"> ↗</span></a><a href="https://github.com/RasmusCodes/financial-contagion-simulator/blob/main/docs/REPORT.md" target="_blank" rel="noopener">Research report<span aria-hidden="true"> ↗</span></a></div></article><article class="pcard has-media">
+<div class="pcard__media"><img src="/media/poker-mind-reader/cover.png" alt="" loading="lazy" decoding="async"></div>
+  <div class="pcard__top">
+    <span class="pstatus pstatus--done">Done</span>
+<span class="pcard__period">Nov-Dec 2026</span>  </div>
+  <h3 class="pcard__title"><a href="/projects/poker-mind-reader/">Reading poker opponents with Bayes and hidden Markov models, and testing it on real hands</a></h3>
+<p class="pcard__sub">Infer how an opponent plays, situation by situation, let their style change over time, test the models on 1.79 million real hands with a pre-registered split, and measure what exploiting them is worth against simulated opponents.</p>  <dl class="pcard__facts">
+<div><dt>Real hands tested</dt><dd>1.79M HandHQ + 10,000 Pluribus</dd></div><div><dt>Pre-registered real-data tests</dt><dd>2 supported, 2 came out the other way</dd></div>  </dl>
+<ul class="stack"><li>Python</li><li>NumPy</li><li>TypeScript</li><li>React</li></ul><div class="pcard__links"><a href="https://github.com/RasmusCodes/poker-opponent-mind-reader" target="_blank" rel="noopener">Code on GitHub<span aria-hidden="true"> ↗</span></a><a href="https://github.com/RasmusCodes/poker-opponent-mind-reader/blob/main/docs/RESEARCH.md" target="_blank" rel="noopener">Findings<span aria-hidden="true"> ↗</span></a></div></article><article class="pcard has-media">
 <div class="pcard__media"><img src="/media/market-regime-oracle/cover.png" alt="" loading="lazy" decoding="async"></div>
   <div class="pcard__top">
     <span class="pstatus pstatus--done">Done</span>
@@ -325,15 +333,7 @@
   <h3 class="pcard__title"><a href="/projects/market-regime-oracle/">Hidden market regimes, built from scratch and tested out of sample</a></h3>
 <p class="pcard__sub">Markov chains, hidden Markov models and Bayesian inference written in NumPy and checked against hmmlearn and statsmodels, run on point-in-time market data with pre-registered tests - plus a terminal with today’s regime, a real-time replay and a math lab below.</p>  <dl class="pcard__facts">
 <div><dt>Regimes persist (vs a memoryless mixture)</dt><dd>+0.12 to +0.25 nats a day, t 8.5-10.9</dd></div><div><dt>Volatility forecasts vs EWMA, SPY model</dt><dd>Better at 5 and 21 days (Holm p 0.002, 0.02)</dd></div>  </dl>
-<ul class="stack"><li>Python</li><li>NumPy</li><li>numba</li><li>JavaScript</li><li>Plotly</li></ul><div class="pcard__links"><a href="https://github.com/RasmusCodes/market-regime-oracle" target="_blank" rel="noopener">Code on GitHub<span aria-hidden="true"> ↗</span></a><a href="https://github.com/RasmusCodes/market-regime-oracle/blob/main/reports/REPORT.md" target="_blank" rel="noopener">Research report<span aria-hidden="true"> ↗</span></a></div></article><article class="pcard has-media">
-<div class="pcard__media"><img src="/media/earnings-casino/cover.png" alt="" loading="lazy" decoding="async"></div>
-  <div class="pcard__top">
-    <span class="pstatus pstatus--done">Done</span>
-<span class="pcard__period">Nov-Dec 2026</span>  </div>
-  <h3 class="pcard__title"><a href="/projects/earnings-casino/">Bayesian Earnings Casino: the odds of a beat, and what they are worth</a></h3>
-<p class="pcard__sub">A probabilistic earnings platform - Bayesian driver models, hierarchical beat and surprise models, market-reaction models and a pre-registered test on 44,005 S&amp;P 500 announcements - with every algorithm derived and built from scratch.</p>  <dl class="pcard__facts">
-<div><dt>EPS-beat forecasts, 2019-25 out of sample</dt><dd>AUC 0.72, log loss 0.505 vs 0.563 pooled</dd></div><div><dt>Revenue forecast vs analyst consensus</dt><dd>MAPE 3.47% vs 3.66%</dd></div>  </dl>
-<ul class="stack"><li>Python</li><li>NumPy</li><li>SciPy</li><li>JavaScript</li></ul><div class="pcard__links"><a href="https://github.com/RasmusCodes/bayesian-earnings-casino" target="_blank" rel="noopener">Code on GitHub<span aria-hidden="true"> ↗</span></a><a href="https://github.com/RasmusCodes/bayesian-earnings-casino/blob/main/reports/RESEARCH_REPORT.md" target="_blank" rel="noopener">Research report<span aria-hidden="true"> ↗</span></a></div></article></div>
+<ul class="stack"><li>Python</li><li>NumPy</li><li>numba</li><li>JavaScript</li><li>Plotly</li></ul><div class="pcard__links"><a href="https://github.com/RasmusCodes/market-regime-oracle" target="_blank" rel="noopener">Code on GitHub<span aria-hidden="true"> ↗</span></a><a href="https://github.com/RasmusCodes/market-regime-oracle/blob/main/reports/REPORT.md" target="_blank" rel="noopener">Research report<span aria-hidden="true"> ↗</span></a></div></article></div>
 </section>
 </main>
 <footer class="site-footer">
