@@ -87,13 +87,13 @@
     <div class="prose">
 <p>Analysts publish a single number for next quarter’s revenue and earnings. A company’s result is really a distribution, and the interesting questions are probabilistic: how likely is a beat, how big might the surprise be, how would the stock react, and is any of that worth trading? I built a platform to answer them with Bayesian methods, and used it to learn those methods properly - conjugate updating, Gibbs sampling, Metropolis-Hastings, Hamiltonian Monte Carlo, hierarchical models and proper scoring rules are all derived step by step and implemented from scratch, then checked against SciPy, scikit-learn, ArviZ and NumPyro.</p>
 <p>The terminal below runs the engine in your browser. Pick a company and it simulates the next quarter thousands of times from Bayesian models of its revenue growth, margins, costs, taxes and share count, with correlated uncertainty. Enter an expectation, such as your own consensus, to get the probability of beating it, shift any assumption to see the odds move, and follow a beat or a miss through to value per share. Further tabs show priors becoming posteriors, a playground where Metropolis, Gibbs and HMC race on hard distributions, and the calibration results of the study.</p>
-<link rel="stylesheet" href="/apps/earnings-casino/bec.css?v=20261202a">
+<link rel="stylesheet" href="/apps/earnings-casino/bec.css?v=20261203a">
 <div id="bec-terminal" class="bec-terminal" data-base="/apps/earnings-casino/"><p class="bec-loading">Loading the terminal...</p></div>
-<script src="/apps/earnings-casino/data/templates.js?v=20261202a"></script>
-<script src="/apps/earnings-casino/data/research.js?v=20261202a"></script>
-<script src="/apps/earnings-casino/engine.js?v=20261202a"></script>
-<script src="/apps/earnings-casino/charts.js?v=20261202a"></script>
-<script src="/apps/earnings-casino/app.js?v=20261202a"></script>
+<script src="/apps/earnings-casino/data/templates.js?v=20261203a"></script>
+<script src="/apps/earnings-casino/data/research.js?v=20261203a"></script>
+<script src="/apps/earnings-casino/engine.js?v=20261203a"></script>
+<script src="/apps/earnings-casino/charts.js?v=20261203a"></script>
+<script src="/apps/earnings-casino/app.js?v=20261203a"></script>
 <h2 id="what-i-found">What I found <a class="header-anchor" href="#what-i-found">#</a></h2>
 <p>Every test was written down and committed before any model saw the 2015-2025 announcements. Models were tuned on 2015-2018 and scored once on 2019-2025.</p>
 <div class="table-wrap"><table>
