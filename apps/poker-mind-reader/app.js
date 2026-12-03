@@ -803,9 +803,19 @@ const el = document.getElementById("root");
 if (el)
     (0, client_1.createRoot)(el).render(react_1.default.createElement(app_1.App, null));
 // Embedded in rasmuscodes.github.io: report the content height to the host page, which sizes the iframe.
+// Measure the app's root element: document.documentElement.scrollHeight never drops below the iframe's own height,
+// so it can only grow (a first version grew the frame to 9,553 px for 2,057 px of content).
 if (window.parent !== window) {
-    const post = () => window.parent.postMessage({ type: "mindreader:height", height: document.documentElement.scrollHeight }, "*");
-    new ResizeObserver(post).observe(document.body);
+    const target = document.getElementById("root") ?? document.body;
+    let last = 0;
+    const post = () => {
+        const h = Math.ceil(target.getBoundingClientRect().height) + 16;
+        if (Math.abs(h - last) < 2)
+            return;
+        last = h;
+        window.parent.postMessage({ type: "mindreader:height", height: h }, "*");
+    };
+    new ResizeObserver(post).observe(target);
     window.addEventListener("load", post);
 }
 
