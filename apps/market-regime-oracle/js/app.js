@@ -291,7 +291,7 @@ function buildReplay(el) {
   el.innerHTML = `
     <div class="controls">
       <label>Model <select id="rp-spec">${ids.map((s) => `<option value="${s}">${esc(specLabel(s))}</option>`).join("")}</select></label>
-      <label>Date <input id="rp-d" type="range" min="0" value="0" style="width:260px"><span id="rp-dv" class="kbd"></span></label>
+      <label>Date <input id="rp-d" class="wide" type="range" min="0" value="0"><span id="rp-dv" class="kbd"></span></label>
       <button class="btn primary" id="rp-play">Play</button>
     </div>
     <div class="card"><h3>What the model knew then vs what it says with hindsight</h3><div id="rp-chart" class="chart tall"></div>
