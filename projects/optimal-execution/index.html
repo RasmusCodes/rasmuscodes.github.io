@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How should you buy $50,000 of an illiquid stock? · Rasmus Suonio</title>
+<meta name="description" content="An order-book simulator calibrated to TAQ data for 30 illiquid US stocks, classical and learned execution algorithms, the mathematics behind them, and a replay on 124 out-of-sample trading days, with a working execution terminal below.">
+<meta name="author" content="Rasmus Suonio">
+<link rel="canonical" href="https://rasmuscodes.github.io/projects/optimal-execution/"><meta property="og:site_name" content="Rasmus Suonio">
+<meta property="og:title" content="How should you buy $50,000 of an illiquid stock?">
+<meta property="og:description" content="An order-book simulator calibrated to TAQ data for 30 illiquid US stocks, classical and learned execution algorithms, the mathematics behind them, and a replay on 124 out-of-sample trading days, with a working execution terminal below.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://rasmuscodes.github.io/projects/optimal-execution/"><meta property="og:image" content="https://rasmuscodes.github.io/media/optimal-execution/cover.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121413" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="application/rss+xml" title="Rasmus Suonio" href="/feed.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/fonts/fonts.css?v=298114e5">
+<link rel="stylesheet" href="/static/css/site.css?v=970e20e4">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body class="page-post page-projects">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" data-masthead>
+  <div class="masthead__bar wrap">
+    <a class="brand" href="/" aria-label="Rasmus Suonio, home">
+      <span class="mark " aria-hidden="true">RS</span>
+      <span class="brand__name">Rasmus Suonio</span>
+    </a>
+    <div class="masthead__actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch light or dark mode" title="Light or dark"><svg class="icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.25"/><path d="M12 3.75a8.25 8.25 0 0 1 0 16.5Z" fill="currentColor" stroke="none"/></svg></button>
+      <a class="btn btn--accent btn--sm" href="/subscribe/">Subscribe</a>
+    </div>
+  </div>
+</header>
+<nav class="tabs" aria-label="Sections">
+  <div class="tabs__inner wrap">
+    <a class="tab" href="/">Home</a>
+    <a class="tab" href="/research/">Research</a>
+    <a class="tab" href="/portfolio/">Portfolio</a>
+    <a class="tab is-active" href="/projects/" aria-current="page">Projects</a>
+    <a class="tab" href="/essays/">Essays</a>
+    <a class="tab" href="/archive/">Archive</a>
+    <a class="tab" href="/about/">About</a>
+  </div>
+</nav>
+<main id="main">
+<div class="progress" aria-hidden="true"><span data-progress></span></div>
+<article class="post">
+  <header class="post__head">
+    <div class="kicker">
+<a href="/projects/">Projects</a></div>
+    <h1 class="post__title">How should you buy $50,000 of an illiquid stock?</h1>
+<p class="post__sub">An order-book simulator calibrated to TAQ data for 30 illiquid US stocks, classical and learned execution algorithms, the mathematics behind them, and a replay on 124 out-of-sample trading days, with a working execution terminal below.</p>    <div class="byline">
+      <a class="byline__author" href="/about/">
+        <span class="mark " aria-hidden="true">RS</span>
+        <span><b>Rasmus Suonio</b><div class="meta">
+  <time datetime="2026-12-03">3 Dec 2026</time>
+  <span aria-hidden="true">·</span>
+  <span>5 min read</span>
+</div></span>
+      </a>
+      <div class="share" role="group" aria-label="Share" data-share="https://rasmuscodes.github.io/projects/optimal-execution/" data-title="How should you buy $50,000 of an illiquid stock?">
+  <button class="share__btn" type="button" data-copy aria-label="Copy link"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg></button>
+  <a class="share__btn" data-net="x" href="https://x.com/intent/post?url=https%3A//rasmuscodes.github.io/projects/optimal-execution/&amp;text=How%20should%20you%20buy%20%2450%2C000%20of%20an%20illiquid%20stock%3F" target="_blank" rel="noopener" aria-label="Share on X"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.17h1.7L7.4 4.74H5.58l11.09 14.43Z"/></svg></a>
+  <a class="share__btn" data-net="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//rasmuscodes.github.io/projects/optimal-execution/" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C21.4 8.65 22 11 22 14.1V21h-4v-6.1c0-1.45-.03-3.32-2.02-3.32-2.03 0-2.34 1.58-2.34 3.21V21H10V9Z"/></svg></a>
+  <a class="share__btn" data-net="email" href="mailto:?subject=How%20should%20you%20buy%20%2450%2C000%20of%20an%20illiquid%20stock%3F&amp;body=https%3A//rasmuscodes.github.io/projects/optimal-execution/" aria-label="Share by email"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></a>
+</div>
+    </div>
+  </header>
+
+  <section class="sheet sheet--project" aria-label="Project summary">
+  <div class="sheet__head">
+    <div class="sheet__id">
+      <span class="pstatus pstatus--done">Done</span>
+<span class="sheet__company">Nov–Dec 2026</span>    </div>
+    <div class="sheet__files">
+<a class="file" href="https://github.com/RasmusCodes/optimal-execution-lab" target="_blank" rel="noopener"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span>Code on GitHub</span></a><a class="file" href="https://github.com/RasmusCodes/optimal-execution-lab/blob/main/reports/RESULTS.md" target="_blank" rel="noopener"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span>Full results</span></a><a class="file" href="https://github.com/RasmusCodes/optimal-execution-lab/blob/main/docs/tutorial/README.md" target="_blank" rel="noopener"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span>Mathematical tutorial</span></a><a class="file" href="/apps/optimal-execution/"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span>Terminal, full screen</span></a>    </div>
+  </div>
+  <dl class="sheet__facts">
+<div><dt>Cheapest on 124 test days</dt><dd class="is-text">Passive pegging, all 3 stock groups</dd></div><div><dt>Imbalance predicts the next tick</dt><dd class="is-text">57% out of sample (63% tick-bound)</dd></div><div><dt>NumPy DQN vs TWAP</dt><dd class="is-text">4.9–12.9 bps cheaper, not vs the best</dd></div><div><dt>Parent orders evaluated</dt><dd class="is-text">235,020 simulated and replayed</dd></div>  </dl>
+<ul class="stack stack--sheet"><li>Python</li><li>NumPy</li><li>SciPy</li><li>Pyodide</li><li>JavaScript</li></ul></section>
+
+  <figure class="post__cover"><img src="/media/optimal-execution/cover.png" alt="Mean implementation shortfall of four execution strategies for $50,000 orders in 27 illiquid US stocks on 124 out-of-sample days; passive pegging is lowest in all three groups of stocks."></figure>
+
+  <div class="post__body">
+    <div class="prose">
+<p>Buying $50,000 of a stock that trades a few million dollars a day is a small trade for a fund and a large one for
+the stock: it can be 2% of a day’s volume, more than the visible book holds. Cross the spread at once and you pay
+the spread and walk the book; trade slowly and the price wanders while you wait; rest a limit order and you may not
+be filled, or be filled exactly when the price is about to move against you. Execution algorithms are rules for
+that trade-off, and this project asks which of them actually saves money, and when.</p>
+<p>I calibrated a limit-order-book simulator to 82 million quote updates and 76 million trades of 30 illiquid US stocks
+(WRDS TAQ, 2025–2026), implemented eleven strategies from immediate sweeps to Almgren–Chriss, adaptive
+implementation shortfall, tabular Q-learning and a deep Q-network written in NumPy, and wrote the hypotheses down
+before running the evaluation. The strategies were then tested twice: on 400 frozen simulator seeds per market, and
+on the real quote and trade sequence of 124 trading days that nothing was tuned on.</p>
+<h2 id="try-it">Try it <a class="header-anchor" href="#try-it">#</a></h2>
+<p>The terminal runs the research code itself (the Python package, compiled to WebAssembly by Pyodide) in a background
+thread of your browser. <strong>Live book</strong>: a simulated market you can trade in, with your queue position. <strong>Execution
+lab</strong>: run any strategy on any seed and replay it step by step, with its exact market impact (the same market with
+and without your order). <strong>Compare</strong>, <strong>Results</strong> and <strong>Math</strong> (the formulas, recomputed as you move the sliders).</p>
+<div id="oel-app"></div>
+<link rel="stylesheet" href="/apps/optimal-execution/app/oel.css?v=20261203a">
+<script type="module" src="/apps/optimal-execution/app/oel.js?v=20261203a"></script>
+<h2 id="what-i-found">What I found <a class="header-anchor" href="#what-i-found">#</a></h2>
+<p><strong>Patience paid, and crossing the spread at once was among the most expensive choices.</strong> Resting the order at the
+near touch, one tick inside a wide spread, re-pegging when the price moved away and crossing only what was left after
+30 minutes had the lowest average cost in the replay of every group of stocks, for orders up to 10% of daily volume.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stocks (test days)</th>
+<th style="text-align:right">Passive, pegged</th>
+<th style="text-align:right">Implementation shortfall</th>
+<th style="text-align:right">Immediate sweep</th>
+<th style="text-align:right">TWAP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tick-constrained (one-cent spread binds)</td>
+<td style="text-align:right">9.2 bps</td>
+<td style="text-align:right">25.4</td>
+<td style="text-align:right">21.7</td>
+<td style="text-align:right">36.0</td>
+</tr>
+<tr>
+<td>Medium spread</td>
+<td style="text-align:right">24.0</td>
+<td style="text-align:right">36.6</td>
+<td style="text-align:right">38.5</td>
+<td style="text-align:right">46.7</td>
+</tr>
+<tr>
+<td>Wide spread</td>
+<td style="text-align:right">28.1</td>
+<td style="text-align:right">38.3</td>
+<td style="text-align:right">55.1</td>
+<td style="text-align:right">48.5</td>
+</tr>
+</tbody>
+</table></div>
+<p>The calibrated simulator agrees. The catch is variance and incomplete fills: the passive order left 8% to 44% of
+itself for the final sweep. Its edge also leans on how fills are counted: if a quote that crosses a resting order is
+not counted as a fill, its cost rises from 20.9 to 29.2 bps (11:30 starts), still the lowest, by a thin margin. And
+neither the simulator nor history can show other traders reacting to a large visible order, so this is an upper
+bound on what patience buys.</p>
+<figure class="figure"><img loading="lazy" decoding="async" src="/media/optimal-execution/e2_size.png" alt="Cost components against order size in the three calibrated markets." /><figcaption>Cost components against order size in the three calibrated markets.</figcaption></figure>
+<p><strong>Impact takes over above a few percent of daily volume.</strong> Measured exactly in the simulator, impact exceeds the
+spread paid once an order passes about 2% of daily volume in tick-constrained and medium-spread markets and about 5%
+in wide-spread ones; for orders of 5% or more, impact exceeded spread cost by 81 bps on average.</p>
+<p><strong>Order-book imbalance predicts the next price move, but was not worth trading on.</strong> Out of sample, the side with
+more displayed size predicts the direction of the next mid move within ten seconds 57% of the time (63% for the
+tick-constrained stocks, 11 million test moves). Rules that crossed the spread when the book leaned against the
+order changed costs by less than 0.2 bps.</p>
+<p><strong>Reinforcement learning beat TWAP but not the simplest good strategy.</strong> The deep Q-network cut costs relative to
+TWAP by 4.9, 12.9 and 9.2 bps in the three simulated markets; tabular Q-learning did not, and a model-based dynamic
+programme was worse than TWAP in two of the three. No learned policy beat passive pegging. Trained only in the simulator and applied to real days, the learned
+policies beat TWAP for wide-spread stocks and were mixed for the tick-constrained ones.</p>
+<p><strong>Some expectations failed.</strong> Doubling volatility widened the passive strategy’s advantage instead of shrinking it.
+The simulator’s impact grows about linearly with order size in two of three markets, not like the square-root law of
+metaorder studies. My own adaptive rule set lost to plain TWAP everywhere.</p>
+<h2 id="how-it-works">How it works <a class="header-anchor" href="#how-it-works">#</a></h2>
+<ul>
+<li><strong>The market.</strong> A price-time-priority order book with liquidity providers who place orders relative to the
+opposite quote and revise them after trades, noise traders who split their orders (which reproduces the long
+memory of trade signs: autocorrelation 0.47 at lag one in TAQ), informed traders who pick off stale quotes, a hidden
+value that absorbs a permanent price impact, an intraday activity curve and order-entry latency. Each random process
+has its own stream, so every strategy faces the same market, and “the same market without me” is one more run.</li>
+<li><strong>Calibration.</strong> Three regimes, grouped by whether the one-cent tick binds: tick-constrained, medium and wide
+spreads. Spread, touch depth, trade rate, five-minute volatility, price response and sign memory are matched to
+training-period medians; other moments are held back as checks, and the misses are reported.</li>
+<li><strong>The mathematics.</strong> Almgren–Chriss trajectories and efficient frontier, transient impact (Obizhaeva–Wang and the
+propagator), the HJB equation of optimal liquidation, the Guéant–Lehalle–Fernandez-Tapia solution for limit
+orders, Bertsimas–Lo dynamic programming, MDPs, Q-learning and a deep Q-network with backpropagation written by
+hand. Each is derived step by step in a nine-chapter tutorial and checked against an independent method: SciPy
+solvers, brute-force dynamic programmes, Monte Carlo, exact Q-values and PyTorch’s gradients.</li>
+<li><strong>The replay.</strong> The same strategy code trades against the real quotes and prints of each test day. Resting orders
+fill only from exchange-printed trades after the displayed queue ahead has traded, and the order’s own impact
+follows the square-root law; the results report how they change under other assumptions.</li>
+</ul>
+<h2 id="data-and-its-limits">Data and its limits <a class="header-anchor" href="#data-and-its-limits">#</a></h2>
+<p>TAQ is licensed through WRDS and never published: the repository and this page show only aggregates and results in
+basis points. The 30 stocks were drawn before the sample from three dollar-volume buckets and kept until they stopped
+trading (three did, so 27 remain in the test period). Simulator results describe a calibrated model market and
+replay results are backtests with modelled impact; this lab never trades.</p>
+<h2 id="how-its-built">How it’s built <a class="header-anchor" href="#how-its-built">#</a></h2>
+<p>A Python package (order book, simulator, execution engine and strategies, theory, MDP and RL, data and
+calibration) with 51 tests, run in CI on Linux and Windows; pre-registered experiments over 114,600 simulated and
+120,420 replayed parent orders; machine-readable results, manifests and run records for the rest of my research
+platform; and the terminal above in plain JavaScript with Plotly, running the same package in Pyodide.</p>
+
+    </div>
+  </div>
+
+  <footer class="post__foot">
+    <div class="tags"><a class="tag" href="/tags/market-microstructure/">market microstructure</a><a class="tag" href="/tags/optimal-execution/">optimal execution</a><a class="tag" href="/tags/reinforcement-learning/">reinforcement learning</a><a class="tag" href="/tags/stochastic-control/">stochastic control</a><a class="tag" href="/tags/backtesting/">backtesting</a><a class="tag" href="/tags/python/">python</a></div>
+    <div class="post__share"><span class="label">Share</span><div class="share" role="group" aria-label="Share" data-share="https://rasmuscodes.github.io/projects/optimal-execution/" data-title="How should you buy $50,000 of an illiquid stock?">
+  <button class="share__btn" type="button" data-copy aria-label="Copy link"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg><span>Copy link</span></button>
+  <a class="share__btn" data-net="x" href="https://x.com/intent/post?url=https%3A//rasmuscodes.github.io/projects/optimal-execution/&amp;text=How%20should%20you%20buy%20%2450%2C000%20of%20an%20illiquid%20stock%3F" target="_blank" rel="noopener" aria-label="Share on X"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.17h1.7L7.4 4.74H5.58l11.09 14.43Z"/></svg></a>
+  <a class="share__btn" data-net="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//rasmuscodes.github.io/projects/optimal-execution/" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C21.4 8.65 22 11 22 14.1V21h-4v-6.1c0-1.45-.03-3.32-2.02-3.32-2.03 0-2.34 1.58-2.34 3.21V21H10V9Z"/></svg></a>
+  <a class="share__btn" data-net="email" href="mailto:?subject=How%20should%20you%20buy%20%2450%2C000%20of%20an%20illiquid%20stock%3F&amp;body=https%3A//rasmuscodes.github.io/projects/optimal-execution/" aria-label="Share by email"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></a>
+</div></div>
+
+    <section class="cta">
+      <span class="mark mark--lg" aria-hidden="true">RS</span>
+      <h2>Rasmus Suonio</h2>
+      <p>New research and essays by email. No spam, and you can unsubscribe at any time.</p>
+      <div class="subscribe subscribe--rss">
+  <a class="btn btn--accent" href="/feed.xml"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8"/><path d="M5 4a15 15 0 0 1 15 15"/><circle cx="6" cy="18" r="1.2"/></svg><span>Follow via RSS</span></a>
+</div>
+
+    </section>
+
+    <nav class="pager" aria-label="More projects">
+<a class="pager__item" href="/projects/hawkes-detective/"><span>Previous</span><b>Hawkes Market Detective: do market events trigger more events?</b></a><a class="pager__item pager__item--next" href="/projects/market-weather/"><span>Next</span><b>Market weather forecasts: judging models by their uncertainty</b></a>    </nav>
+  </footer>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand">
+      <span class="mark mark--sm" aria-hidden="true">RS</span>
+      <div><strong>Rasmus Suonio</strong><span>Investment research, quant projects and portfolio notes.</span></div>
+    </div>
+    <nav class="site-footer__nav" aria-label="Footer">
+<a href="/research/">Research</a><a href="/portfolio/">Portfolio</a><a href="/projects/">Projects</a><a href="/essays/">Essays</a><a href="/archive/">Archive</a><a href="/about/">About</a>      <a href="/subscribe/">Subscribe</a>
+      <a href="/feed.xml">RSS</a>
+      <a href="https://github.com/RasmusCodes" rel="me noopener" target="_blank">GitHub</a>
+    </nav>
+    <p class="site-footer__legal">© 2026 Rasmus Suonio. Nothing on this site is investment advice. I am not a licensed financial adviser, and I may hold positions in securities I write about.</p>
+  </div>
+</footer>
+<script src="/static/js/site.js?v=760444fd" defer></script>
+</body>
+</html>

@@ -47,6 +47,111 @@
 <p>Treasury, EIA and SEC data are public; the equity factor file is Kenneth French’s; Moody’s, OptionMetrics, Cboe and Compustat data are licensed and never published, so the terminal shows only scores, coverage and calibration for them. Commodity data are clean only from 2007/2008, realized variance uses daily rather than intraday returns, and option-implied tails beyond the 10-delta quotes are extrapolated. One bug was found after the pre-registration (a GARCH optimiser that stopped at its starting values on decimal returns); it was fixed, every GARCH forecast was recomputed, and the original numbers are archived next to the corrected ones. No investment edge is claimed.</p>
 <h2 id="how-its-built">How it’s built <a class="header-anchor" href="#how-its-built">#</a></h2>
 <p>A Python package with 134 tests (library comparisons, synthetic data with known answers, and checks that no forecast ever uses future data), nine chapters of derivations, a pre-registration and results report, standardized JSON and CSV exports with provenance, and a vanilla-JavaScript terminal with vendored Plotly whose Gaussian-process engine reproduces the Python one to 1.5e-12.</p>
+]]></content:encoded></item><item><title>How should you buy $50,000 of an illiquid stock?</title><link>https://rasmuscodes.github.io/projects/optimal-execution/</link><guid isPermaLink="true">https://rasmuscodes.github.io/projects/optimal-execution/</guid><pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate><description>An order-book simulator calibrated to TAQ data for 30 illiquid US stocks, classical and learned execution algorithms, the mathematics behind them, and a replay on 124 out-of-sample trading days, with a working execution terminal below.</description><category>market microstructure</category><category>optimal execution</category><category>reinforcement learning</category><category>stochastic control</category><category>backtesting</category><category>python</category><content:encoded><![CDATA[<p>Buying $50,000 of a stock that trades a few million dollars a day is a small trade for a fund and a large one for
+the stock: it can be 2% of a day’s volume, more than the visible book holds. Cross the spread at once and you pay
+the spread and walk the book; trade slowly and the price wanders while you wait; rest a limit order and you may not
+be filled, or be filled exactly when the price is about to move against you. Execution algorithms are rules for
+that trade-off, and this project asks which of them actually saves money, and when.</p>
+<p>I calibrated a limit-order-book simulator to 82 million quote updates and 76 million trades of 30 illiquid US stocks
+(WRDS TAQ, 2025–2026), implemented eleven strategies from immediate sweeps to Almgren–Chriss, adaptive
+implementation shortfall, tabular Q-learning and a deep Q-network written in NumPy, and wrote the hypotheses down
+before running the evaluation. The strategies were then tested twice: on 400 frozen simulator seeds per market, and
+on the real quote and trade sequence of 124 trading days that nothing was tuned on.</p>
+<h2 id="try-it">Try it <a class="header-anchor" href="#try-it">#</a></h2>
+<p>The terminal runs the research code itself (the Python package, compiled to WebAssembly by Pyodide) in a background
+thread of your browser. <strong>Live book</strong>: a simulated market you can trade in, with your queue position. <strong>Execution
+lab</strong>: run any strategy on any seed and replay it step by step, with its exact market impact (the same market with
+and without your order). <strong>Compare</strong>, <strong>Results</strong> and <strong>Math</strong> (the formulas, recomputed as you move the sliders).</p>
+<div id="oel-app"></div>
+<link rel="stylesheet" href="https://rasmuscodes.github.io/apps/optimal-execution/app/oel.css?v=20261203a">
+<script type="module" src="https://rasmuscodes.github.io/apps/optimal-execution/app/oel.js?v=20261203a"></script>
+<h2 id="what-i-found">What I found <a class="header-anchor" href="#what-i-found">#</a></h2>
+<p><strong>Patience paid, and crossing the spread at once was among the most expensive choices.</strong> Resting the order at the
+near touch, one tick inside a wide spread, re-pegging when the price moved away and crossing only what was left after
+30 minutes had the lowest average cost in the replay of every group of stocks, for orders up to 10% of daily volume.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stocks (test days)</th>
+<th style="text-align:right">Passive, pegged</th>
+<th style="text-align:right">Implementation shortfall</th>
+<th style="text-align:right">Immediate sweep</th>
+<th style="text-align:right">TWAP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tick-constrained (one-cent spread binds)</td>
+<td style="text-align:right">9.2 bps</td>
+<td style="text-align:right">25.4</td>
+<td style="text-align:right">21.7</td>
+<td style="text-align:right">36.0</td>
+</tr>
+<tr>
+<td>Medium spread</td>
+<td style="text-align:right">24.0</td>
+<td style="text-align:right">36.6</td>
+<td style="text-align:right">38.5</td>
+<td style="text-align:right">46.7</td>
+</tr>
+<tr>
+<td>Wide spread</td>
+<td style="text-align:right">28.1</td>
+<td style="text-align:right">38.3</td>
+<td style="text-align:right">55.1</td>
+<td style="text-align:right">48.5</td>
+</tr>
+</tbody>
+</table></div>
+<p>The calibrated simulator agrees. The catch is variance and incomplete fills: the passive order left 8% to 44% of
+itself for the final sweep. Its edge also leans on how fills are counted: if a quote that crosses a resting order is
+not counted as a fill, its cost rises from 20.9 to 29.2 bps (11:30 starts), still the lowest, by a thin margin. And
+neither the simulator nor history can show other traders reacting to a large visible order, so this is an upper
+bound on what patience buys.</p>
+<figure class="figure"><img loading="lazy" decoding="async" src="https://rasmuscodes.github.io/media/optimal-execution/e2_size.png" alt="Cost components against order size in the three calibrated markets." /><figcaption>Cost components against order size in the three calibrated markets.</figcaption></figure>
+<p><strong>Impact takes over above a few percent of daily volume.</strong> Measured exactly in the simulator, impact exceeds the
+spread paid once an order passes about 2% of daily volume in tick-constrained and medium-spread markets and about 5%
+in wide-spread ones; for orders of 5% or more, impact exceeded spread cost by 81 bps on average.</p>
+<p><strong>Order-book imbalance predicts the next price move, but was not worth trading on.</strong> Out of sample, the side with
+more displayed size predicts the direction of the next mid move within ten seconds 57% of the time (63% for the
+tick-constrained stocks, 11 million test moves). Rules that crossed the spread when the book leaned against the
+order changed costs by less than 0.2 bps.</p>
+<p><strong>Reinforcement learning beat TWAP but not the simplest good strategy.</strong> The deep Q-network cut costs relative to
+TWAP by 4.9, 12.9 and 9.2 bps in the three simulated markets; tabular Q-learning did not, and a model-based dynamic
+programme was worse than TWAP in two of the three. No learned policy beat passive pegging. Trained only in the simulator and applied to real days, the learned
+policies beat TWAP for wide-spread stocks and were mixed for the tick-constrained ones.</p>
+<p><strong>Some expectations failed.</strong> Doubling volatility widened the passive strategy’s advantage instead of shrinking it.
+The simulator’s impact grows about linearly with order size in two of three markets, not like the square-root law of
+metaorder studies. My own adaptive rule set lost to plain TWAP everywhere.</p>
+<h2 id="how-it-works">How it works <a class="header-anchor" href="#how-it-works">#</a></h2>
+<ul>
+<li><strong>The market.</strong> A price-time-priority order book with liquidity providers who place orders relative to the
+opposite quote and revise them after trades, noise traders who split their orders (which reproduces the long
+memory of trade signs: autocorrelation 0.47 at lag one in TAQ), informed traders who pick off stale quotes, a hidden
+value that absorbs a permanent price impact, an intraday activity curve and order-entry latency. Each random process
+has its own stream, so every strategy faces the same market, and “the same market without me” is one more run.</li>
+<li><strong>Calibration.</strong> Three regimes, grouped by whether the one-cent tick binds: tick-constrained, medium and wide
+spreads. Spread, touch depth, trade rate, five-minute volatility, price response and sign memory are matched to
+training-period medians; other moments are held back as checks, and the misses are reported.</li>
+<li><strong>The mathematics.</strong> Almgren–Chriss trajectories and efficient frontier, transient impact (Obizhaeva–Wang and the
+propagator), the HJB equation of optimal liquidation, the Guéant–Lehalle–Fernandez-Tapia solution for limit
+orders, Bertsimas–Lo dynamic programming, MDPs, Q-learning and a deep Q-network with backpropagation written by
+hand. Each is derived step by step in a nine-chapter tutorial and checked against an independent method: SciPy
+solvers, brute-force dynamic programmes, Monte Carlo, exact Q-values and PyTorch’s gradients.</li>
+<li><strong>The replay.</strong> The same strategy code trades against the real quotes and prints of each test day. Resting orders
+fill only from exchange-printed trades after the displayed queue ahead has traded, and the order’s own impact
+follows the square-root law; the results report how they change under other assumptions.</li>
+</ul>
+<h2 id="data-and-its-limits">Data and its limits <a class="header-anchor" href="#data-and-its-limits">#</a></h2>
+<p>TAQ is licensed through WRDS and never published: the repository and this page show only aggregates and results in
+basis points. The 30 stocks were drawn before the sample from three dollar-volume buckets and kept until they stopped
+trading (three did, so 27 remain in the test period). Simulator results describe a calibrated model market and
+replay results are backtests with modelled impact; this lab never trades.</p>
+<h2 id="how-its-built">How it’s built <a class="header-anchor" href="#how-its-built">#</a></h2>
+<p>A Python package (order book, simulator, execution engine and strategies, theory, MDP and RL, data and
+calibration) with 51 tests, run in CI on Linux and Windows; pre-registered experiments over 114,600 simulated and
+120,420 replayed parent orders; machine-readable results, manifests and run records for the rest of my research
+platform; and the terminal above in plain JavaScript with Plotly, running the same package in Pyodide.</p>
 ]]></content:encoded></item><item><title>Hawkes Market Detective: do market events trigger more events?</title><link>https://rasmuscodes.github.io/projects/hawkes-detective/</link><guid isPermaLink="true">https://rasmuscodes.github.io/projects/hawkes-detective/</guid><pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate><description>Self-exciting point processes built from scratch and tested out of sample on a day of Nasdaq order-book data, 35 years of daily semiconductor moves and two decades of SEC filings, with a research terminal that simulates and estimates them in your browser.</description><category>market microstructure</category><category>point processes</category><category>contagion</category><category>forecasting</category><category>python</category><category>javascript</category><content:encoded><![CDATA[<p>Markets are full of events that seem to arrive in bursts: trades, quote changes, large price moves, filings, bankruptcies. A Hawkes process is the standard model for that idea: every event raises the probability of the next one for a while. I implemented the statistics from scratch (likelihood, estimation, simulation, goodness of fit, networks of mutually exciting series) and checked it against the <code>tick</code> library, then asked five questions about real data. The questions, splits and decision rules were committed before any model touched real data.</p>
 <p>The terminal below runs in your browser. Simulate a Hawkes process and watch its family tree form, fit it by maximum likelihood and EM on the spot, then look at what the models found in Nasdaq trades, daily semiconductor moves and SEC filings. Everything on the Simulator, Estimation and Math tabs is computed live by a JavaScript port of the Python engine that is checked against Python’s numbers.</p>
 <div id="hmd-app" class="hmd-breakout"></div>
@@ -958,60 +1063,4 @@
 <h2 id="see-it-for-yourself">See it for yourself! <a class="header-anchor" href="#see-it-for-yourself">#</a></h2>
 <p>The code, every live round and the analysis tools are on GitHub at <a href="https://github.com/RasmusCodes/figgie-bot" target="_blank" rel="noopener">github.com/RasmusCodes/figgie-bot</a>, under the MIT licence. If you run the userscript, keep it to private tables against <a href="http://figgie.com" target="_blank" rel="noopener">figgie.com</a>’s bots, and check the site’s terms first.</p>
 <p>I am not affiliated with Jane Street (yet 😒) in any way. I do have a Jane Street T-shirt from one of their info sessions I attended, and I solved their monthly puzzle :D</p>
-]]></content:encoded></item><item><title>Statistical arbitrage on the S&amp;P 500: what survives costs</title><link>https://rasmuscodes.github.io/projects/statarb/</link><guid isPermaLink="true">https://rasmuscodes.github.io/projects/statarb/</guid><pubDate>Thu, 19 Nov 2026 12:00:00 +0000</pubDate><description>A point-in-time research platform for pairs trading, momentum and fundamental signals in S&amp;P 500 stocks, with fourteen research notes, most of them pre-registered.</description><category>statistical arbitrage</category><category>pairs trading</category><category>factor investing</category><category>portfolio construction</category><content:encoded><![CDATA[<p>statarb is a research library for market-neutral US equity strategies, built in layers so that every strategy family shares the same point-in-time data, cost model and evaluation code. The universe is the S&amp;P 500 as it stood on each date since 1996, rebuilt from free data. Fourteen research notes so far ask which classic ideas survive realistic costs. Twelve are pre-registered: the hypothesis, data and test are fixed in writing before the test is run.</p>
-<h2 id="how-it-works">How it works <a class="header-anchor" href="#how-it-works">#</a></h2>
-<ul>
-<li><strong>Point-in-time data.</strong> Historical index membership, Yahoo prices, fundamentals parsed from SEC XBRL filings as of their filing dates, and factor returns from Ken French’s library. A security master resolves renamed and recycled tickers, and each manual fix is backed by evidence.</li>
-<li><strong>Costs.</strong> Fees, a half-spread estimated from daily prices, square-root market impact and borrow, with trades executed on the next trading day.</li>
-<li><strong>Engines.</strong> A pairs backtester (correlation, distance and cointegration selection; static and Kalman-filter hedges), cross-sectional signal books, and a cost-aware portfolio optimiser with exposure, factor, sector, turnover and liquidity constraints.</li>
-<li><strong>Statistics.</strong> Newey–West t-statistics, factor regressions and bootstrap Sharpe tests, with results reported net of costs.</li>
-<li><strong>A local dashboard</strong> re-prices 49 books from the saved runs, so its numbers match the notes’.</li>
-</ul>
-<h2 id="what-i-found">What I found <a class="header-anchor" href="#what-i-found">#</a></h2>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Idea</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Pairs: cointegration vs correlation, 2016–26</td>
-<td>Cointegration pairs lose 1.4% a year net; naive correlation pairs make 0.5% (Sharpe gap 0.85, p = 0.02). The cointegration screen passes pairs at the rate chance would</td>
-</tr>
-<tr>
-<td>Dynamic hedge ratios</td>
-<td>Slow Kalman hedges beat a frozen regression hedge, but never a simple 1:1 dollar-neutral one</td>
-</tr>
-<tr>
-<td>Residual momentum</td>
-<td>Halves momentum’s crashes (2009: −44% against −80%) but adds no alpha; neither version survives costs</td>
-</tr>
-<tr>
-<td>Cost-aware optimisation of momentum</td>
-<td>Cuts turnover from 17× to 5.7×; net Sharpe rises from −0.19 to +0.06, short of significance (p = 0.063)</td>
-</tr>
-<tr>
-<td>Combining weak signals</td>
-<td>Net Sharpe −0.23, against +0.06 for momentum alone</td>
-</tr>
-<tr>
-<td>Quality with capped value weights</td>
-<td>Five-factor alpha +4.3% a year (t = 2.4); +5.4% a year net</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>Quality is where the return is, and it is mostly a factor and mega-cap story.</strong> A quality (profitability) book held neutral to style factors and sectors lost 0.5% a year net: the quality books’ returns were factor tilts, not stock selection. The book that passed its pre-registered test is a long-short quality book with value weights, capped at 5% of a leg per company. Its alpha is measured after market, size, value, investment and momentum factors, and it earns a Sharpe ratio of 0.59 after costs. But alpha rises with concentration, from +1.7% a year with equal weights to +5.7% uncapped. Most of it came in 2021–2026 (+9.4% a year), and without Apple, Microsoft, Nvidia, Alphabet, Amazon and Meta the capped book does no better than equal weights (an exploratory check). Fifteen years of data cannot separate a lasting premium from the 2020s’ mega-cap run.</p>
-<figure class="figure"><img loading="lazy" decoding="async" src="https://rasmuscodes.github.io/media/statarb/capped_quality.png" alt="Cumulative returns of quality books from equal weights to uncapped value weights, 2011–2026, and their five-factor alphas with 95% intervals" /><figcaption>Cumulative returns of quality books from equal weights to uncapped value weights, 2011–2026, and their five-factor alphas with 95% intervals</figcaption></figure>
-<p><strong>A data error, caught.</strong> Share counts in some SEC filings are 1,000 to 1,000,000 times too large (77 stock-months), which made single stocks whole legs of a value-weighted book in a first run. Market caps are now screened before any value weighting, and the first run’s tables are kept for the record.</p>
-<h2 id="limits">Limits <a class="header-anchor" href="#limits">#</a></h2>
-<ul>
-<li>Free data has a survivorship hole: delisted companies have no Yahoo prices. Coverage of index members runs from 38% in 1996 to 99% in 2026, and measured pair stability is biased upwards.</li>
-<li>SEC XBRL filings start in 2009–2011, so the fundamental tests cover only about fifteen years, too few to resolve small Sharpe differences.</li>
-<li>Industry codes are today’s, a slight look-ahead.</li>
-<li>A CRSP adapter writes the same files, but it is untested until a WRDS connection is available.</li>
-</ul>
-<h2 id="how-its-built">How it’s built <a class="header-anchor" href="#how-its-built">#</a></h2>
-<p>A Python package built on pandas, NumPy and cvxpy, with every raw download cached so that reruns are offline, and long runs checkpointed so they can resume. The dashboard is a standard-library server with plain HTML, CSS and its own SVG charts.</p>
 ]]></content:encoded></item></channel></rss>
