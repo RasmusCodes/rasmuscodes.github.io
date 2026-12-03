@@ -44,6 +44,48 @@
 <p>The intraday results rest on a single, quiet, holiday-season trading day and on Nasdaq’s own order book rather than the consolidated tape. Daily returns come from CRSP (through WRDS) to 2024 and Yahoo Finance for 2025-26; the named stocks are today’s large semiconductor companies, while the sector index includes firms that were later acquired or delisted. Exchange and vendor data are not redistributed: the terminal ships fitted parameters, test statistics and aggregates only, plus open SEC data.</p>
 <h2 id="how-its-built">How it’s built <a class="header-anchor" href="#how-its-built">#</a></h2>
 <p>A Python package (point-process engine, estimators, simulators, diagnostics, network and causality tests) with 50 tests, including frozen comparisons with the <code>tick</code> library and checks against SciPy, statsmodels and scikit-learn; 21 machine-readable experiment records with data provenance; a nine-chapter tutorial deriving every algorithm; and a vanilla-JavaScript terminal with its own engine, checked against values computed in Python.</p>
+]]></content:encoded></item><item><title>Hidden market regimes, built from scratch and tested out of sample</title><link>https://rasmuscodes.github.io/projects/market-regime-oracle/</link><guid isPermaLink="true">https://rasmuscodes.github.io/projects/market-regime-oracle/</guid><pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate><description>Markov chains, hidden Markov models and Bayesian inference written in NumPy and checked against hmmlearn and statsmodels, run on point-in-time market data with pre-registered tests - plus a terminal with today’s regime, a real-time replay and a math lab below.</description><category>regimes</category><category>hidden markov models</category><category>volatility</category><category>forecasting</category><category>backtesting</category><content:encoded><![CDATA[<p>Do markets move between hidden regimes - calm expansions, volatile sell-offs, recoveries - and can a model tell which one we are in while it is happening? I implemented the standard tools for that question from scratch: Markov chains, hidden Markov models with the forward, backward and Viterbi algorithms, Baum-Welch estimation with Gaussian, multivariate, mixture and autoregressive emissions, Hamilton’s Markov-switching autoregression, and a Bayesian Gibbs sampler. Then I tested five questions out of sample on 33 years of daily market data and a century of US stock returns, after publishing the hypotheses and decision rules on GitHub.</p>
+<p>The terminal below runs in your browser. Overview shows today’s regime probabilities from four models and the verdict on each question. Regimes lets you choose 2 to 10 hidden states and see how the regimes, their transition matrix and their durations change. Replay steps through 2013-2026 and compares what the model knew on each day with what it says in hindsight. Portfolio compares regime-aware allocations with simple ones under any trading cost. The math lab simulates a hidden Markov model and runs the filter, smoother, Viterbi decoder and Baum-Welch fit live.</p>
+<div id="mro-terminal" data-base="/apps/market-regime-oracle/"></div>
+<link rel="stylesheet" href="https://rasmuscodes.github.io/apps/market-regime-oracle/terminal.css?v=20261202a">
+<script type="module" src="https://rasmuscodes.github.io/apps/market-regime-oracle/js/app.js?v=20261202a"></script>
+<h2 id="what-i-found">What I found <a class="header-anchor" href="#what-i-found">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer (test period 2013-2026; 1995-2026 for the century-long series)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Do regimes persist?</td>
+<td>Yes. Knowing yesterday’s regime improves the forecast of today’s market moves: a six-state model beats the same mixture without memory by 0.12-0.25 nats of log-likelihood per day (t 8.5-10.9).</td>
+</tr>
+<tr>
+<td>Do regime probabilities predict volatility?</td>
+<td>Partly. The SPY-only model beats an exponentially weighted forecast at 5 and 21 days and matches HAR and GARCH; the four-input model does not beat it; the VIX is best.</td>
+</tr>
+<tr>
+<td>Do regime-aware portfolios do better?</td>
+<td>No. The best regime rule reached a Sharpe ratio of 0.81 against 0.74 for a 60/40 portfolio, not a significant difference, and nothing beat simple volatility targeting after costs.</td>
+</tr>
+<tr>
+<td>Are regimes stable?</td>
+<td>Moderately. Ten-year windows classify their shared years similarly (adjusted Rand index about 0.66), but the number of regimes and the transition probabilities change over time.</td>
+</tr>
+<tr>
+<td>Does the model see crises coming?</td>
+<td>No. It recognises them about when realised volatility does; as a predictor of a 10% fall it is no better than realised volatility or a 200-day moving average.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What a hidden Markov model finds in market data is mainly a persistent volatility state.</strong> Out-of-sample likelihood kept improving up to six states, because the extra states describe fat-tailed days and finer volatility levels rather than new economic regimes. That makes regime models useful for forecasting risk and of little use for timing.</p>
+<p><strong>Today the models disagree.</strong> At the close of 25 November 2026, after large moves in November, the SPY-only models put the probability of a stressed regime at 21-71%; the four-input models, which also see the VIX, Treasury yields and credit spreads, put it near 1%.</p>
+<h2 id="data-and-its-limits">Data and its limits <a class="header-anchor" href="#data-and-its-limits">#</a></h2>
+<p>Daily data come from Yahoo (ETFs and indices), FRED (VIX, Treasury yields, Moody’s credit spreads) and Kenneth French’s data library (US market returns since 1926). Each series carries a rule for when it was published, every decision is executed a day after the information date, and parameters are re-estimated monthly on past data only. The prices and returns are vendor data and are not published here: the terminal carries model outputs, aggregate statistics and strategy results. The test periods hold only four drawdowns of 15% or more since 2013 (eight since 1995), so the crisis results rest on few episodes; backtests are historical simulations with estimated costs, not evidence of a tradable edge.</p>
+<h2 id="how-its-built">How it’s built <a class="header-anchor" href="#how-its-built">#</a></h2>
+<p>A Python package with the inference core in NumPy (compiled with numba, with a readable reference implementation) that matches brute-force enumeration, hmmlearn and statsmodels and replicates Hamilton’s 1989 recession model; 73 tests in CI; an eleven-chapter tutorial deriving every algorithm; standardised JSON and CSV exports with schemas and an optional HTTP API; and a vanilla-JavaScript terminal whose math engine matches the Python one on 29 reference checks.</p>
 ]]></content:encoded></item><item><title>Bayesian Earnings Casino: the odds of a beat, and what they are worth</title><link>https://rasmuscodes.github.io/projects/earnings-casino/</link><guid isPermaLink="true">https://rasmuscodes.github.io/projects/earnings-casino/</guid><pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate><description>A probabilistic earnings platform - Bayesian driver models, hierarchical beat and surprise models, market-reaction models and a pre-registered test on 44,005 S&amp;P 500 announcements - with every algorithm derived and built from scratch.</description><category>bayesian statistics</category><category>mcmc</category><category>earnings</category><category>forecasting</category><category>calibration</category><category>monte carlo</category><content:encoded><![CDATA[<p>Analysts publish a single number for next quarter’s revenue and earnings. A company’s result is really a distribution, and the interesting questions are probabilistic: how likely is a beat, how big might the surprise be, how would the stock react, and is any of that worth trading? I built a platform to answer them with Bayesian methods, and used it to learn those methods properly - conjugate updating, Gibbs sampling, Metropolis-Hastings, Hamiltonian Monte Carlo, hierarchical models and proper scoring rules are all derived step by step and implemented from scratch, then checked against SciPy, scikit-learn, ArviZ and NumPyro.</p>
 <p>The terminal below runs the engine in your browser. Pick a company and it simulates the next quarter thousands of times from Bayesian models of its revenue growth, margins, costs, taxes and share count, with correlated uncertainty. Enter an expectation, such as your own consensus, to get the probability of beating it, shift any assumption to see the odds move, and follow a beat or a miss through to value per share. Further tabs show priors becoming posteriors, a playground where Metropolis, Gibbs and HMC race on hard distributions, and the calibration results of the study.</p>
 <link rel="stylesheet" href="https://rasmuscodes.github.io/apps/earnings-casino/bec.css?v=20261202a">
@@ -977,28 +1019,4 @@
 </ul>
 <h2 id="how-its-built">How it’s built <a class="header-anchor" href="#how-its-built">#</a></h2>
 <p>A Python package with NumPy, SciPy and pandas at its core. QuantLib, vollib, Let’s Be Rational, computer algebra and published examples serve as independent references in 212 validation tests. A scheduled task archives the SPX and SPY chains after each weekday close.</p>
-]]></content:encoded></item><item><title>A No-Limit Hold’em solver, from heads-up flops to tournament push/fold</title><link>https://rasmuscodes.github.io/projects/nlh-solver/</link><guid isPermaLink="true">https://rasmuscodes.github.io/projects/nlh-solver/</guid><pubDate>Thu, 19 Nov 2026 12:00:00 +0000</pubDate><description>A Rust solver and browser study app for No-Limit Hold’em, for two to ten players, that labels how each answer was computed and how far it is from equilibrium.</description><category>poker</category><category>game theory</category><category>rust</category><content:encoded><![CDATA[<p>No-Limit Hold’em is the poker most people know: two hole cards each, five shared cards and bets of any size. This project is a solver and study app for it, built for real table set-ups (two to ten players, any stacks, blinds, antes, straddles, rake and tournament payouts) and built to say plainly how good each answer is. It is a companion to my <a href="https://rasmuscodes.github.io/projects/plo-solver/">Pot-Limit Omaha solver</a>.</p>
-<h2 id="what-it-does-so-far">What it does so far <a class="header-anchor" href="#what-it-does-so-far">#</a></h2>
-<p>The roadmap has seven phases, and five are done.</p>
-<ol>
-<li><strong>Core engine.</strong> Cards, ranges, four hand evaluators and a no-limit rules engine with side pots, straddles and tiered rake. The evaluators agree on all 133,784,560 seven-card hands, and every test run plays 40,000 random hands against an independent settlement check.</li>
-<li><strong>Solver.</strong> CFR (counterfactual regret minimisation: the strategy plays against itself many times and shifts towards the moves it regrets not making), in its Discounted, CFR+ and Linear forms. It reproduces the known values of two toy poker games and measures exploitability exactly: how much a perfect opponent could win against the strategy, as a share of the pot.</li>
-<li><strong>Browser app.</strong> A local server and a React interface with range, board and bet-size editors, a convergence chart and a strategy explorer. The acceptance test was a 3-bet-pot flop of 2.26 million nodes, solved from the browser to 0.498% of the pot, then explored, saved and reopened.</li>
-<li><strong>Advanced solving.</strong> Node locking (fixing one player’s play at chosen spots and solving the rest against it), exploit reports, preflop all-in charts, three-way turn and river solves, bucketed three-way flops and whole-hand preflop blueprints for two to six players. Its heads-up push/fold charts match a published chart on 162 values to within 0.10 big blinds.</li>
-<li><strong>Tournaments.</strong> ICM (the Independent Chip Model, which turns chip stacks into shares of the prize pool), bubble factors, presets for sit &amp; go, final-table, satellite and Spin formats, a labelled bounty model, and push/fold solves for a whole table of two to ten players.</li>
-</ol>
-<h2 id="checking-the-answers">Checking the answers <a class="header-anchor" href="#checking-the-answers">#</a></h2>
-<p>Every fast path has a slow reference it is tested against, and the reference is checked against an independent Python implementation. ICM equities match 62 reference cases to within one part in a hundred billion.</p>
-<p>Push/fold at a full table was checked against a simulation that deals every hand from one deck. Every player’s value is now within 0.0062 big blinds a hand of the dealt game, on 4 to 10 million simulated hands per table. The first version was off by up to 0.038 big blinds, because it ignored that folded hands are weaker than random.</p>
-<p>Every result also says how it was computed. Heads-up solves report exploitability. With three or more players an equilibrium guarantees nothing, so those results report NashConv (the total that all players could gain by switching to their best responses) under a “multiway CFR approximation” label. Blueprints are marked as approximations of a simplified game, with no exploitability figure. Nothing is called GTO (game-theory optimal) unless the method supports it.</p>
-<h2 id="limits">Limits <a class="header-anchor" href="#limits">#</a></h2>
-<ul>
-<li><strong>Three-way flops are still rough.</strong> Their measured NashConv is about 10% of the pot on a small study flop after 37,632 sampled runouts.</li>
-<li><strong>Push/fold allows at most three players all in</strong>, and folded cards are not yet removed from the deck for the board. That leaves the blinds about 0.005 big blinds a hand off at six to ten players.</li>
-<li><strong>ICM looks at one hand at a time</strong> and covers push/fold only. The raise trees and the postflop solver still count chips.</li>
-<li><strong>Saved full flops are big:</strong> 816 MB for one single-raised-pot flop. Timings come from a busy machine and are pessimistic.</li>
-</ul>
-<h2 id="how-its-built">How it’s built <a class="header-anchor" href="#how-its-built">#</a></h2>
-<p>A Rust workspace of 11 crates, from cards and rules through the solvers to a command-line tool and a local HTTP server. The only outside Rust dependencies are serde, serde_json and rayon. The browser app is React and TypeScript. All randomness flows from explicit seeds, so results do not depend on thread scheduling, and 249 automated tests pass.</p>
-<p>Next on the roadmap: hand-history import and review, and special games such as bomb pots, double-board pots and the 7-2 game.</p>
 ]]></content:encoded></item></channel></rss>

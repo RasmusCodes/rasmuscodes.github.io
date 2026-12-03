@@ -283,7 +283,7 @@
 <section class="wrap home-projects" aria-labelledby="projects-h">
   <div class="feed__head">
     <h2 id="projects-h" class="label">Recent projects</h2>
-    <a class="more" href="/projects/">All 40 projects <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+    <a class="more" href="/projects/">All 41 projects <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
   </div>
   <div class="pgrid pgrid--home"><article class="pcard has-media">
 <div class="pcard__media"><img src="/media/hawkes-detective/cover.png" alt="" loading="lazy" decoding="async"></div>
@@ -294,6 +294,14 @@
 <p class="pcard__sub">Self-exciting point processes built from scratch and tested out of sample on a day of Nasdaq order-book data, 35 years of daily semiconductor moves and two decades of SEC filings, with a research terminal that simulates and estimates them in your browser.</p>  <dl class="pcard__facts">
 <div><dt>Trade series where clustering beats Poisson out of sample</dt><dd>23 of 23 (Nasdaq ITCH)</dd></div><div><dt>Share of trades triggered by earlier trades</dt><dd>about 0.44, within ~0.3 ms</dd></div>  </dl>
 <ul class="stack"><li>Python</li><li>NumPy</li><li>SciPy</li><li>JavaScript</li></ul><div class="pcard__links"><a href="https://github.com/RasmusCodes/hawkes-market-detective" target="_blank" rel="noopener">Code on GitHub<span aria-hidden="true"> ↗</span></a><a href="https://github.com/RasmusCodes/hawkes-market-detective/blob/main/docs/RESEARCH_REPORT.md" target="_blank" rel="noopener">Research report<span aria-hidden="true"> ↗</span></a></div></article><article class="pcard has-media">
+<div class="pcard__media"><img src="/media/market-regime-oracle/cover.png" alt="" loading="lazy" decoding="async"></div>
+  <div class="pcard__top">
+    <span class="pstatus pstatus--done">Done</span>
+<span class="pcard__period">Nov-Dec 2026</span>  </div>
+  <h3 class="pcard__title"><a href="/projects/market-regime-oracle/">Hidden market regimes, built from scratch and tested out of sample</a></h3>
+<p class="pcard__sub">Markov chains, hidden Markov models and Bayesian inference written in NumPy and checked against hmmlearn and statsmodels, run on point-in-time market data with pre-registered tests - plus a terminal with today’s regime, a real-time replay and a math lab below.</p>  <dl class="pcard__facts">
+<div><dt>Regimes persist (vs a memoryless mixture)</dt><dd>+0.12 to +0.25 nats a day, t 8.5-10.9</dd></div><div><dt>Volatility forecasts vs EWMA, SPY model</dt><dd>Better at 5 and 21 days (Holm p 0.002, 0.02)</dd></div>  </dl>
+<ul class="stack"><li>Python</li><li>NumPy</li><li>numba</li><li>JavaScript</li><li>Plotly</li></ul><div class="pcard__links"><a href="https://github.com/RasmusCodes/market-regime-oracle" target="_blank" rel="noopener">Code on GitHub<span aria-hidden="true"> ↗</span></a><a href="https://github.com/RasmusCodes/market-regime-oracle/blob/main/reports/REPORT.md" target="_blank" rel="noopener">Research report<span aria-hidden="true"> ↗</span></a></div></article><article class="pcard has-media">
 <div class="pcard__media"><img src="/media/earnings-casino/cover.png" alt="" loading="lazy" decoding="async"></div>
   <div class="pcard__top">
     <span class="pstatus pstatus--done">Done</span>
@@ -325,14 +333,7 @@
   <h3 class="pcard__title"><a href="/projects/market-particle-filter/">Estimating what markets hide: a particle-filter laboratory</a></h3>
 <p class="pcard__sub">Sequential Monte Carlo written from scratch and tested against Kalman filters, then applied to latent volatility, fair value and demand with point-in-time data - including where it fails.</p>  <dl class="pcard__facts">
 <div><dt>Browser engine vs Python</dt><dd>34 of 34 checks; log-likelihoods equal to 13 digits</dd></div><div><dt>Daily density forecasts 2005-2026</dt><dd>SV particle filter beats GARCH (DM p = 0.002)</dd></div>  </dl>
-<ul class="stack"><li>Python</li><li>NumPy</li><li>SciPy</li><li>pandas</li><li>JavaScript</li></ul><div class="pcard__links"><a href="https://github.com/RasmusCodes/market-particle-filter" target="_blank" rel="noopener">Code on GitHub<span aria-hidden="true"> ↗</span></a><a href="https://github.com/RasmusCodes/market-particle-filter/tree/main/docs/math" target="_blank" rel="noopener">The mathematics, derived step by step<span aria-hidden="true"> ↗</span></a></div></article><article class="pcard">
-<div class="pcard__media pcard__media--fact"><span class="pcard__fact">Potentially attractive, small size only</span><span class="pcard__factlabel">Verdict (24 Nov close, triple-checked 25 Nov)</span></div>  <div class="pcard__top">
-    <span class="pstatus pstatus--live">Building</span>
-<span class="pcard__period">Since Nov 2026</span>  </div>
-  <h3 class="pcard__title"><a href="/projects/merger-arb/">A merger-arbitrage lab</a></h3>
-<p class="pcard__sub">Is the 21.5% spread on Marvell’s all-stock bid for Lumentum a mispricing or fair pay for the risk? Verified deal terms, a break-price model, scenarios through a margin account, and a manually approved execution tool.</p>  <dl class="pcard__facts">
-<div><dt>Completion odds, gate by gate</dt><dd>About 48%, China the weak link</dd></div><div><dt>Where the edge is</dt><dd>LITE&#39;s break value: $613 by factor model, $494-534 priced in</dd></div>  </dl>
-<ul class="stack"><li>Python</li><li>JavaScript</li></ul><div class="pcard__links"><a href="/apps/merger-arb/">Open the dashboard full screen</a><a href="https://github.com/RasmusCodes/merger-arb-lab" target="_blank" rel="noopener">Code on GitHub<span aria-hidden="true"> ↗</span></a></div></article></div>
+<ul class="stack"><li>Python</li><li>NumPy</li><li>SciPy</li><li>pandas</li><li>JavaScript</li></ul><div class="pcard__links"><a href="https://github.com/RasmusCodes/market-particle-filter" target="_blank" rel="noopener">Code on GitHub<span aria-hidden="true"> ↗</span></a><a href="https://github.com/RasmusCodes/market-particle-filter/tree/main/docs/math" target="_blank" rel="noopener">The mathematics, derived step by step<span aria-hidden="true"> ↗</span></a></div></article></div>
 </section>
 </main>
 <footer class="site-footer">
