@@ -197,6 +197,83 @@ platform; and the terminal above in plain JavaScript with Plotly, running the sa
 <p>The intraday results rest on a single, quiet, holiday-season trading day and on Nasdaq’s own order book rather than the consolidated tape. Daily returns come from CRSP (through WRDS) to 2024 and Yahoo Finance for 2025-26; the named stocks are today’s large semiconductor companies, while the sector index includes firms that were later acquired or delisted. Exchange and vendor data are not redistributed: the terminal ships fitted parameters, test statistics and aggregates only, plus open SEC data.</p>
 <h2 id="how-its-built">How it’s built <a class="header-anchor" href="#how-its-built">#</a></h2>
 <p>A Python package (point-process engine, estimators, simulators, diagnostics, network and causality tests) with 50 tests, including frozen comparisons with the <code>tick</code> library and checks against SciPy, statsmodels and scikit-learn; 21 machine-readable experiment records with data provenance; a nine-chapter tutorial deriving every algorithm; and a vanilla-JavaScript terminal with its own engine, checked against values computed in Python.</p>
+]]></content:encoded></item><item><title>Financial contagion simulator: who takes whom down?</title><link>https://rasmuscodes.github.io/projects/contagion-simulator/</link><guid isPermaLink="true">https://rasmuscodes.github.io/projects/contagion-simulator/</guid><pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate><description>How defaults, bank runs, fire sales and supply disruptions spread through banks, lenders and supply chains - network mathematics written from scratch, networks built from FDIC, BIS and SEC data with every link labelled by its evidence, and pre-registered tests of what network position really predicts.</description><category>systemic risk</category><category>networks</category><category>stress testing</category><category>credit</category><category>simulation</category><category>python</category><category>javascript</category><content:encoded><![CDATA[<p>When a bank, a lender or a large customer fails, who goes down with it? I built a laboratory for that question. The mathematics is written from scratch and checked against production libraries or closed forms: graph algorithms and centralities, absorbing Markov chains, percolation and the contagion window, Eisenberg-Noe clearing, DebtRank, fire sales, production networks with inventories, structural credit models and network reconstruction. On top of it sits one engine with six channels - credit losses, lost funding, missing inputs, lost sales, equity stakes and fire sales - and eight kinds of shock, from a bank failure or a run to a semiconductor shortage or a credit freeze.</p>
+<p>The networks are real where the data exists. The US banks come from the FDIC call reports of 2022, the cross-border claims from the BIS banking statistics, and the six industrial networks (semiconductors, AI infrastructure, data centers and power, aerospace, industrial equipment, energy) from SEC filings: every link carries the sentence or the XBRL fact it came from, and says whether it is filed, official, derived or assumed. The terminal below runs everything in your browser. Pick a network, fail a node or combine shocks, watch the cascade round by round, run thousands of correlated scenarios, test an intervention, or step through the mathematics in the math lab.</p>
+<div class="cs-wrap"><iframe id="cs-demo" src="https://rasmuscodes.github.io/apps/contagion-simulator/index.html?embed=1&v=2484f2ac4c" title="Financial contagion simulator: systemic-risk terminal" loading="lazy"></iframe></div>
+<script>
+(function () {
+  var frame = document.getElementById("cs-demo");
+  if (!frame) return;
+  window.addEventListener("message", function (ev) {
+    if (ev.origin !== window.location.origin || ev.source !== frame.contentWindow) return;
+    var d = ev.data || {};
+    if (d.type === "cs-height" && d.height > 300) frame.style.height = Math.ceil(d.height) + "px";
+  });
+  function sendTheme() {
+    var t = document.documentElement.getAttribute("data-theme");
+    if (t && frame.contentWindow) frame.contentWindow.postMessage({type: "theme", theme: t}, window.location.origin);
+  }
+  frame.addEventListener("load", sendTheme);
+  new MutationObserver(sendTheme).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
+})();
+</script>
+<style>
+.cs-wrap { width: min(1240px, calc(100vw - 32px)); position: relative; left: 50%; transform: translateX(-50%); margin: 28px 0 36px; border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; background: var(--bg); }
+.cs-wrap iframe { display: block; width: 100%; height: 1100px; border: 0; background: transparent; }
+@media (max-width: 640px) { .cs-wrap { width: calc(100vw - 24px); } }
+</style>
+<h2 id="what-i-found">What I found <a class="header-anchor" href="#what-i-found">#</a></h2>
+<p>The four real-data studies were written down and committed before any outcome data was downloaded. Several of my predictions were wrong, and they are reported in the same detail as the rest.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Does network position predict who was hit in 2023?</td>
+<td>No. Across 963 US banks, fire-sale vulnerability, portfolio-overlap centrality and interbank DebtRank add nothing to the balance sheet in explaining deposit outflows after Silicon Valley Bank (t = -0.19, -0.39, 0.30). Uninsured deposits and unrealised securities losses carry what signal there is.</td>
+</tr>
+<tr>
+<td>Did fire-sale exposure help predict the 2010-11 failures?</td>
+<td>Yes, out of sample: trained on 2007 balance sheets, tested on 2009, the test AUC rises from 0.892 to 0.938. But 0.044 of that 0.046 gain comes from a term with the same form and no network in it - each bank’s own losses relative to its capital.</td>
+</tr>
+<tr>
+<td>Do suppliers suffer when a big customer goes bankrupt?</td>
+<td>Their stocks fall about 1% around the filing (80 bankruptcies, 215 supplier pairs), but the same pairs fell as much a year earlier, so the drop is not about the filing. Not supported.</td>
+</tr>
+<tr>
+<td>How wrong are networks rebuilt from totals?</td>
+<td>On 86 quarters of true BIS data, the standard maximum-entropy reconstruction understates cascades in every quarter and the sparse alternative overstates them in every quarter. Which nodes matter most survives (median rank correlation 0.99); how big the cascade is does not.</td>
+</tr>
+<tr>
+<td>Which measure finds the systemically important nodes?</td>
+<td>On simulated networks the plainest one: how much everyone else is exposed to a node (rank correlation 0.63) beats Katz, DebtRank, eigenvector, PageRank, betweenness and a combination fitted on training networks.</td>
+</tr>
+<tr>
+<td>Does structure matter?</td>
+<td>Enormously. Same balance sheets and shocks: the chance of any contagion goes from 0.4% in a fully connected network to 63% in a ring; core-periphery is the most resilient sparse structure.</td>
+</tr>
+<tr>
+<td>What reduces cascades?</td>
+<td>With equal capital budgets, uniform buffers are a reliable default; targeting the “most systemic” banks wins only in some structures. In the 2022 US network, a deposit guarantee stops the fire sales but none of the three failures, because those banks are insolvent on marked-to-market assets from the rate rise alone.</td>
+</tr>
+</tbody>
+</table></div>
+<p>In the industrial networks the most important nodes are buyers with concentrated commitments - OpenAI and Meta through their compute contracts with CoreWeave, Amazon and Nebius - and the lenders named in many credit agreements. The losses they cause are small, because filings disclose only a fraction of the real links: among the same companies they capture 13% of the supplier-customer relationships FactSet Revere lists, and dropping the links a filing does not name (unnamed customers, allocated loan shares) reorders the semiconductor and AI rankings.</p>
+<h2 id="data">Data <a class="header-anchor" href="#data">#</a></h2>
+<p>FDIC call reports and failures, BIS consolidated banking statistics, U.S. Treasury yields and SEC filings are public and fetched by script; every file is recorded with its source, retrieval time and hash. The 374 industrial relationships were extracted from annual reports and 8-K agreements, reviewed one by one, and accepted only if the quoted sentence appears verbatim in the filing (or a stated percentage matches the filing’s XBRL data). The supplier event study uses Compustat and CRSP through WRDS; that data is licensed, so only aggregate statistics are published.</p>
+<h2 id="how-it-is-built">How it is built <a class="header-anchor" href="#how-it-is-built">#</a></h2>
+<p>A Python package (<code>fcsim</code>) with the models, the engine, Monte Carlo with correlated defaults and common random numbers, the experiments, a command line and a REST API. The terminal is a JavaScript port of the engine that matches the Python on every network (123 reference checks), with the same random-number generator, so a Monte Carlo run in the browser can be replayed exactly in Python. Each algorithm has a written derivation and is tested against a known answer, a closed form or a production library (networkx, SciPy, statsmodels, scikit-learn).</p>
+<h2 id="limits">Limits <a class="header-anchor" href="#limits">#</a></h2>
+<ul>
+<li>The engine is a stylised composition of classical models, not a calibrated forecast; every parameter is stated and adjustable, and assumed values are labelled.</li>
+<li>Filing-based networks are sparse by construction, and private companies’ equity is unknown, so they never fail on their own in the model (a scenario can still make them stop paying).</li>
+<li>Bilateral exposures between US banks are not public; that layer is a reconstruction.</li>
+<li>Nothing here is a trading signal.</li>
+</ul>
 ]]></content:encoded></item><item><title>Hidden market regimes, built from scratch and tested out of sample</title><link>https://rasmuscodes.github.io/projects/market-regime-oracle/</link><guid isPermaLink="true">https://rasmuscodes.github.io/projects/market-regime-oracle/</guid><pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate><description>Markov chains, hidden Markov models and Bayesian inference written in NumPy and checked against hmmlearn and statsmodels, run on point-in-time market data with pre-registered tests - plus a terminal with today’s regime, a real-time replay and a math lab below.</description><category>regimes</category><category>hidden markov models</category><category>volatility</category><category>forecasting</category><category>backtesting</category><content:encoded><![CDATA[<p>Do markets move between hidden regimes - calm expansions, volatile sell-offs, recoveries - and can a model tell which one we are in while it is happening? I implemented the standard tools for that question from scratch: Markov chains, hidden Markov models with the forward, backward and Viterbi algorithms, Baum-Welch estimation with Gaussian, multivariate, mixture and autoregressive emissions, Hamilton’s Markov-switching autoregression, and a Bayesian Gibbs sampler. Then I tested five questions out of sample on 33 years of daily market data and a century of US stock returns, after publishing the hypotheses and decision rules on GitHub.</p>
 <p>The terminal below runs in your browser. Overview shows today’s regime probabilities from four models and the verdict on each question. Regimes lets you choose 2 to 10 hidden states and see how the regimes, their transition matrix and their durations change. Replay steps through 2013-2026 and compares what the model knew on each day with what it says in hindsight. Portfolio compares regime-aware allocations with simple ones under any trading cost. The math lab simulates a hidden Markov model and runs the filter, smoother, Viterbi decoder and Baum-Welch fit live.</p>
 <div id="mro-terminal" data-base="/apps/market-regime-oracle/"></div>
@@ -992,75 +1069,4 @@ platform; and the terminal above in plain JavaScript with Plotly, running the sa
 </ul>
 <h2 id="limits">Limits <a class="header-anchor" href="#limits">#</a></h2>
 <p>Structural models need an asset value nobody observes, and assume lognormal assets and a static debt stack; real bankruptcies are negotiated. Bond prices are last trades, the CDS curve is one documented point, and recoveries move most with a judgment input, the value at default. The documentation sets out where each of these bites.</p>
-]]></content:encoded></item><item><title>Beating Jane Street at their own game</title><link>https://rasmuscodes.github.io/essays/teaching-a-bot-to-trade-figgie/</link><guid isPermaLink="true">https://rasmuscodes.github.io/essays/teaching-a-bot-to-trade-figgie/</guid><pubDate>Fri, 20 Nov 2026 12:00:00 +0000</pubDate><description>I built a bot for Figgie, Jane Street’s trading game. Fifteen versions and 142 live rounds later it beats figgie.com’s Hard bots: what worked, what didn’t, and how it works.</description><category>trading</category><category>game theory</category><category>bots</category><content:encoded><![CDATA[<h2 id="introduction">Introduction <a class="header-anchor" href="#introduction">#</a></h2>
-<p>Figgie is a trading game by Jane Street. Four players each put $50 in the pot and are dealt ten cards from a 40-card deck. One suit has 12 cards, two have 10 and one has 8, and nobody knows which is which, you have to guess what is the 12-card suit. The suit of the same colour as the 12-card suit is the goal suit. So if there are 12 clubs, there are either 10 or 8 spades, and that’s the goal suit.</p>
-<p>For four minutes, anyone can bid for or offer any suit, and anyone can take a bid or an offer. When the round ends, each goal-suit card pays $10 from the pot, and whoever holds the most goal cards takes the rest: $100, or $120 when the goal suit has eight cards.</p>
-<p>Read more on <a href="https://www.figgie.com/how-to-play" target="_blank" rel="noopener">figgie.com/how-to-play</a>.</p>
-<p><img src="https://rasmuscodes.github.io/media/teaching-a-bot-to-trade-figgie/02-deck.svg" alt="Diagram of an example Figgie deck: spades 12 cards, clubs 10 cards highlighted as the goal suit, hearts 10 cards, diamonds 8 cards, with the three steps of a round." />
-<em>Illustration made with Claude</em></p>
-<p>At its core, it’s really just a game of imperfect information, just like the stock market. Your hand may hint at which suit has 12 cards; if you have 1 spade, 5 clubs, 2 hearts and 2 diamonds, based on those cards, it’s more likely that the goal suit is spades.</p>
-<p>You can’t know that for certain, though. It could be that the other players have 5 clubs combined, and the goal suit is actually hearts, for example. That is where the trading comes in; every bid, offer, and trade gives some information away. A good player counts cards, reads the market, and trades on their own conviction faster than others.</p>
-<p>Two weeks ago, I started playing the game, and quickly was able to beat the hard bots for a modest average profit (~$20-30 per round). I had done some coding before, so I figured I could vibe-code a bot that could beat them more efficiently. The strategy is about 4,400 lines of Python, plus a 2,900-line JavaScript version that runs in the browser. It took 15 versions of the bot, where I kept looking for leaks in the bots’ strategies and my own strategy.</p>
-<p>Next I’ll go over the history of developing a winning trading bot and what I learned along the way.</p>
-<h2 id="v1-great-at-statistics-horrible-at-trading">v1: great at statistics, horrible at trading <a class="header-anchor" href="#v1-great-at-statistics-horrible-at-trading">#</a></h2>
-<p>v1 started by doing the maths right. It updated its probabilities for all 12 decks on every trade, valued each card from them, and made markets around those values, bidding a little below and offering a little above.</p>
-<p>Calculating those percentages is only one half of the story, though. It still sucked at trading. When v1’s bid was hit, it was usually because the seller knew the suit was dead. Similarly, when the other bots bought from it, the buyer usually knew it was the goal.</p>
-<p>→ This is what’s known as adverse selection, which is one of the central risks of being a market maker even if you can come up with very accurate bids and asks with the data available to you. The trades you get are the ones the other side wanted. v1 ignored the information that the trades conveyed, so it actually lost money to adverse selection and inventory risk. It lost $261 over nine rounds.</p>
-<h2 id="the-fix-listening-to-the-market">The fix: Listening to the market <a class="header-anchor" href="#the-fix-listening-to-the-market">#</a></h2>
-<p>Realizing this fundamental flaw, I redesigned it to analyze the other players better. v2 treats the highest price anyone bids or pays for a suit as a vote that it’s the goal, and a low offer as a vote against. It also stopped being eager. Its bids start low and climb a dollar every three seconds, and it takes someone else’s quote only with a 20% edge. v2 made $25 a round.</p>
-<p>However, it sold its cards too early, before the market had revealed the goal. v3 was more patient with its trading, realizing that there is time value in holding a card. A spade may seem worthless in the beginning if hearts bid for high amounts, but may in fact be the goal suit. It’s kind of like theta in options. v3 only sold when a bid beat the value of keeping the card, including the option value of waiting for the market to reveal the goal. It was the first version with a statistically clear profit: $42 a round, with eight of ten rounds in profit.</p>
-<p>I kept iterating, learning from the bots’ past mistakes. By v6, I had run enough sample rounds to fit the signal instead of guessing it. Jane Street’s bots bid $10 to $15 for dead suits all the time, so only bids above about $17 really single out the goal. v7 scores bids that way. It also counts a bid only once it has stood on the book in two different seconds, so a bid flashed and cancelled can’t move it. That’s kind of like spoofing in real markets, where some players trick the algorithms by placing large orders they plan to cancel before they fill (highly illegal market manipulation btw), and I wanted to be protected against it (it’s not illegal in a trading game with fictional money :D)</p>
-<p>v8 found the strongest signal. Every Hard bot bids the goal suit up at some point in a round, while a dead suit usually draws a big bid from only one of them. So the lowest of the three bots’ top bids for each suit is a near-perfect tell: in ten rounds it was $7 to $10 for the goal and $3 to $6 for every dead suit. One bluffer can’t fake that.</p>
-<p><img src="https://rasmuscodes.github.io/media/teaching-a-bot-to-trade-figgie/04-belief.svg" alt="Line chart of the bot's probability for each suit over one four-minute round. The lead changes hands between diamonds, clubs and hearts until about 2:30; then diamonds climb past 90% at 3:17 and end at 100%." />
-<em>The probabilities vary vastly in every round, and are constantly updated with every new bid, offer, and trade.</em></p>
-<p><img src="https://rasmuscodes.github.io/media/teaching-a-bot-to-trade-figgie/05-reading.svg" alt="Column chart of the share of rounds in which the bot was at least 90% sure of the goal by the bell: 20% to 60% for v2 to v7, 60% to 100% from v8 on." />
-<em>From v8 on, the bot was at least 90% sure of the right suit by the bell in most rounds.</em></p>
-<p>Then came the surprise. v8 finished every round with the right suit as its favourite, at 97% on average against v7’s 74%, and its profit didn’t move: $33.50 a round, inside the noise of every version since v3. Knowing the answer at the bell is worth very little. The money is made in the first two or three minutes, while the answer is still uncertain. v9 attacked that window from the other side: early in a round, whoever buys from the bot probably knows more than it does, so its offers are priced as if the buyer does.</p>
-<h2 id="chasing-the-sixth-card">Chasing the sixth card <a class="header-anchor" href="#chasing-the-sixth-card">#</a></h2>
-<p>With a 10-card goal suit, five cards can only tie for the majority, and six win it. The bot kept stopping at five, and the other bots kept collecting the strays: in seven rounds of v3 and v4 the bonus was split 5-5, leaving $350 on the table. So v5 valued the bonus as if a rival would end up with every goal card the bot lacked, which made the sixth card worth chasing. Think about it: if the goal suit has 10 cards, five cards and a 5-5 split get you $100, while six get you $160. Of course, the goal suit may also have 8 cards, so 5 cards would already be the majority. The bot has to take the probability that the goal suit is 8 cards into consideration, too.</p>
-<p>v5 got the sixth card twice, but the same assumption made small holdings look worthless, so it sold the goal cards it was dealt, cheaply: $16 a round, my worst version since v1. v6 kept the idea only for when the bot already holds half the goal suit, and took the whole bonus in 5 of 10 rounds.</p>
-<h2 id="an-exploit-hiding-in-the-logs">An exploit hiding in the logs <a class="header-anchor" href="#an-exploit-hiding-in-the-logs">#</a></h2>
-<p>From v9 on, the bot logged every quote and trade. Reading the logs turned up a habit of Jane Street’s bots. When a bot offered or sold a card for $1 or $2, another bot usually bid the same suit back up to $4 or more, typically 11 to 12 seconds later. It made no sense to me, so I added a feature that is quite literally “buy low, sell high.” For whatever reason, the bots sell some ‘dead’ cards for super cheap, but end up buying them back. They should have 0 value, assuming that all the bots have the same opinion of the goal suit (definitely not a given!)</p>
-<p>v10 buys those cards and resells them. Being wrong about a pattern like that is the real risk, but in my test runs, the inventory risk of ending up owning worthless suits when the bell rings was far outweighed by the profits of reselling those for a higher price. The bot holds only a few unsold cards at a time, counts its own resales double when it judges the pattern, and shuts the exploit off for the round after two net failures or $6 lost.</p>
-<p>Live, it worked from the first round. Resale made $73 over v10’s ten rounds, $153 over v11’s, $203 over v12’s and $163 over v13’s, across more than 300 resales, none of them sold at a loss. That is just pure profit made from the bots’ irrationality.</p>
-<p>I wanted the bot to find the pattern itself. v12 replaces the hand-written rule with a learner. Every offer another player shows at $5 or less is a question the tape answers within seconds: had the bot bought that card, would someone have bid $2 more for the suit within 45 seconds? So every offer at the table is a labelled example, not only the bot’s own trades. An online Bayesian logistic regression learns the answer from generic features such as the price, the time left, recent bids and the seller’s recent offers. Starting from nothing, it rediscovered “$2 or less resells” within its first live round, and that became its strongest feature. At <a href="http://figgie.com" target="_blank" rel="noopener">figgie.com</a> that only matches the rule I’d found by hand. The point is the next table, where the rule is wrong: the learner adjusts and the rule doesn’t.</p>
-<h2 id="fighting-against-overfitting">Fighting against overfitting <a class="header-anchor" href="#fighting-against-overfitting">#</a></h2>
-<p>To make sure I’m not just overfitting against these specific bots, I wrote my own bots that tried various patterns to try to exploit my bot. Up to v12 the simulator’s opponents were mostly benchmarks the bot was built to beat. For v13 I wrote opponents built to beat it: a spoofer that flashes big bids on dead suits, rings that fake the resale pattern, a “pump” ring that trades a dead suit among itself at $18 so the tape shows everyone paying up, a sniper, a front-runner, a buyer that never shows a bid, and one that learns what the bot will pay. A test bench, the arena, plays every change in paired sessions at 21 tables, with separate seeds for tuning, choosing and reporting. It scores a change by half its average gain and half its gain over the worst quarter of tables, so a change has to help broadly.</p>
-<p>The pump ring took $63 a round: the bot was 98% sure of the decoy after 30 seconds. So v13 learns at every bell, from the revealed goal, how far to trust each of its market readings at this table, and a signal that lies there fades within a round or two. That fixed the belief but not the money. Three colluders who know the goal still take about $60 a round, because they sell the bot dead cards and buy its goal cards whatever it believes. With its market reading switched off entirely, it loses about as much. Some opponents can’t be beaten, and it helps to know which.</p>
-<p>In developing the bot, I ran a grand total of 142 live rounds against Jane Street’s bots: +$6,958 in play money, $49 a round on average. Every live test since v3 has been profitable. Over the last 41 rounds (v11 to v13.3) it averaged $81 a round, ±$18 at 95% confidence, with 34 of 41 rounds in profit.</p>
-<h2 id="how-it-works-now">How it works now <a class="header-anchor" href="#how-it-works-now">#</a></h2>
-<p>There are 12 possible decks, so the bot constantly uses Bayes’ rule (how likely its own hand is under each deck, times how likely everything the market has shown is). Adding up the decks by goal suit gives its probability that each suit is the goal.</p>
-<p>Then it values every card: $10 times the chance its suit is the goal, plus what the card does to its share of the majority bonus, given everyone’s likely holdings. And it trades on those values: it takes a bid or offer only when the gain beats $1 plus 20% of the card’s value, and it never sells a card for less than the value of waiting for the market to reveal the goal.</p>
-<p>Three parts of the bot are Bayesian: the deck probabilities above, and two learners that update as it plays.</p>
-<ul>
-<li><strong>The reading learner</strong> decides which market signals to trust. After every round it checks each signal, such as “the suit every bot bids up is the goal”, against the goal that was revealed, and updates its trust in it by Bayes’ rule. Signals that mislead count for less.</li>
-<li><strong>The resale learner</strong> decides which cheap cards to buy. It’s a Bayesian logistic regression: every cheap offer on the table is a yes-or-no example (did someone bid the suit back up within 45 seconds?), and it updates after each one. The bot buys only when even a cautious estimate says the resale pays. That’s how it found the “$2 or less resells” rule by itself, in its first round.</li>
-</ul>
-<p><img src="https://rasmuscodes.github.io/media/teaching-a-bot-to-trade-figgie/how-it-works-moment.svg" alt="Diagram of one real moment, 3:17 into a live round. 1, what it sees: its hand (3 hearts, 7 diamonds), the highest bid on each suit and the lowest of the three bots' top bids (diamonds $8). 2, which deck is it: the chance each suit is the goal from its hand alone (diamonds 49%) and after the market too (diamonds 95%). 3, what a card is worth: a spare diamond about $9.50. 4, what it does: sells a heart into a $4 bid, buys a $2 spade to resell, sells a spare diamond for $16. A reading learner feeds step 2 and a resale learner feeds step 4; the deck step and both learners are marked Bayes." />
-<em>One real moment from a live round, 3:17 in: what the bot saw, what it concluded and what it did in the next three seconds. The parts marked Bayes are the Bayesian ones.</em></p>
-<h2 id="what-i-learned">What I learned <a class="header-anchor" href="#what-i-learned">#</a></h2>
-<ol>
-<li>
-<p>Adverse selection. Always in trading, there is the risk that your counterparty knows something you don’t. Perfect arithmetic on your own information loses to people trading on theirs, if that information is better. Before asking what a card is worth, ask why someone is willing to trade it with you.</p>
-</li>
-<li>
-<p>Bids, offers, and trades are information. The biggest gains came from reading other players’ bids, and the cleanest signal came from looking at the bids player by player instead of pooled. There are different players in the market with their own information, which may be vastly different from your information. Use their trades as information.</p>
-</li>
-<li>
-<p>“Everybody has a plan until they get punched in the mouth” - Mike Tyson. Just running those calculations isn’t the key to making profits; you need to be able to trade on it and adapt quickly if your forecast is wrong.</p>
-</li>
-<li>
-<p>Separating noise from actual results. Ten live rounds can’t tell a $10 improvement from luck. Paired simulations, replays of logged rounds and keeping separate data for tuning and for testing paint a better picture.</p>
-</li>
-<li>
-<p>Trading games are fun! I still really enjoy playing it and even watching my bot play.</p>
-</li>
-</ol>
-<h2 id="how-i-built-it">How I built it <a class="header-anchor" href="#how-i-built-it">#</a></h2>
-<p>I have made some smaller programs when I was younger, but with this project I knew that I don’t have the programming skills yet to do anything of this scale.</p>
-<p>I vibe-coded this with Claude Code. It wrote most of the code and ran the simulations and live tests. My involvement was looking at what mistakes the bots were making, how my bot responded to those, and thinking of ways to exploit them. Reselling dead suits and becoming more unexploitable were my ideas, which turned out to be great. Working this way made it fast. Of course, it’d be great to be able to program these things myself, but I think that the whole paradigm of software development is coming closer to a model like this where the human just provides ideas and reasoning to the AI, and the AI implements them.</p>
-<p>Developing it, going back-and-forth, took around one week. The most time-consuming part was coming up with ideas on how to extract more and more value (alpha?) from the bots. Some time went to making sure that the trade execution worked and that the bot could run autonomously.</p>
-<h2 id="see-it-for-yourself">See it for yourself! <a class="header-anchor" href="#see-it-for-yourself">#</a></h2>
-<p>The code, every live round and the analysis tools are on GitHub at <a href="https://github.com/RasmusCodes/figgie-bot" target="_blank" rel="noopener">github.com/RasmusCodes/figgie-bot</a>, under the MIT licence. If you run the userscript, keep it to private tables against <a href="http://figgie.com" target="_blank" rel="noopener">figgie.com</a>’s bots, and check the site’s terms first.</p>
-<p>I am not affiliated with Jane Street (yet 😒) in any way. I do have a Jane Street T-shirt from one of their info sessions I attended, and I solved their monthly puzzle :D</p>
 ]]></content:encoded></item></channel></rss>
