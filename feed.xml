@@ -1,5 +1,53 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Rasmus Suonio</title><link>https://rasmuscodes.github.io/</link><description>Company research that states the call, the price and the evidence; the trading bots, simulators and data tools I build; a portfolio shown by weight; and essays.</description><language>en</language><atom:link href="https://rasmuscodes.github.io/feed.xml" rel="self" type="application/rss+xml"/><item><title>Hawkes Market Detective: do market events trigger more events?</title><link>https://rasmuscodes.github.io/projects/hawkes-detective/</link><guid isPermaLink="true">https://rasmuscodes.github.io/projects/hawkes-detective/</guid><pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate><description>Self-exciting point processes built from scratch and tested out of sample on a day of Nasdaq order-book data, 35 years of daily semiconductor moves and two decades of SEC filings, with a research terminal that simulates and estimates them in your browser.</description><category>market microstructure</category><category>point processes</category><category>contagion</category><category>forecasting</category><category>python</category><category>javascript</category><content:encoded><![CDATA[<p>Markets are full of events that seem to arrive in bursts: trades, quote changes, large price moves, filings, bankruptcies. A Hawkes process is the standard model for that idea: every event raises the probability of the next one for a while. I implemented the statistics from scratch (likelihood, estimation, simulation, goodness of fit, networks of mutually exciting series) and checked it against the <code>tick</code> library, then asked five questions about real data. The questions, splits and decision rules were committed before any model touched real data.</p>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Rasmus Suonio</title><link>https://rasmuscodes.github.io/</link><description>Company research that states the call, the price and the evidence; the trading bots, simulators and data tools I build; a portfolio shown by weight; and essays.</description><language>en</language><atom:link href="https://rasmuscodes.github.io/feed.xml" rel="self" type="application/rss+xml"/><item><title>Market weather forecasts: judging models by their uncertainty</title><link>https://rasmuscodes.github.io/projects/market-weather/</link><guid isPermaLink="true">https://rasmuscodes.github.io/projects/market-weather/</guid><pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate><description>Gaussian processes, Bayesian regression, GARCH and conformal prediction built from scratch and tested on a pre-registered holdout across rates, credit, commodities, equities, revenue and earnings, with a research terminal that runs Gaussian processes in your browser.</description><category>forecasting</category><category>gaussian processes</category><category>bayesian statistics</category><category>conformal prediction</category><category>volatility</category><category>python</category><content:encoded><![CDATA[<p>A weather forecast says “70% chance of rain”, not “it will rain”. I built a forecasting laboratory that holds market models to the same standard: every model returns a full predictive distribution, and models are scored on how good and how honest their uncertainty is (CRPS, interval coverage, calibration tests). The mathematics is implemented from scratch in NumPy and checked against scikit-learn, statsmodels, arch and MAPIE: kernels, Gaussian-process regression with marginal-likelihood optimisation, a heteroscedastic GP, Bayesian linear regression, AR and GARCH models, split and adaptive conformal prediction, and risk-neutral densities from option prices.</p>
+<p>The tests are walk-forward on real data: US equity returns and realized volatility since 1926, 2- and 10-year Treasury yields, the Baa credit spread, Brent and Henry Hub, S&amp;P 500 implied volatility and option-implied distributions, semiconductor revenue growth against company guidance, and S&amp;P 500 earnings. Kernels and benchmarks were chosen on 2000-2014, and the hypotheses were pre-registered in a public commit before the 2015-2026 and 1936-1999 holdouts were run.</p>
+<p>The terminal below fits Gaussian processes in your browser on real Treasury yields, oil and gas prices and equity volatility: choose a kernel, move the hyperparameters or let the optimiser maximise the marginal likelihood, and watch the bands. Other tabs take the mathematics apart (kernel matrices, the Cholesky factor, the likelihood surface, Bayesian updating, conformal intervals under a volatility break, a risk-neutral density built from a smile) and show every holdout result.</p>
+<div id="mwf-app"></div>
+<link rel="stylesheet" href="https://rasmuscodes.github.io/apps/market-weather/css/mwf.css?v=20261203a">
+<script type="module" src="https://rasmuscodes.github.io/apps/market-weather/js/mwf.js?v=20261203a"></script>
+<h2 id="what-i-found">What I found <a class="header-anchor" href="#what-i-found">#</a></h2>
+<p><strong>Gaussian processes rarely beat simple models.</strong> Against each task’s registered best simple model, the GP won on 3 of 25 holdout tasks, all of them variance forecasts (5-day equity realized variance: 8.8% better CRPS). Against the corrected GARCH, only that 5-day win survives. On every change and return target, from Treasury yields to oil, GARCH’s volatility dynamics beat the GP’s flexible mean, and the GP never beat a Bayesian linear regression on the same inputs.</p>
+<p><strong>A GP’s posterior variance is not risk.</strong> It measures how unfamiliar the inputs are, not how noisy the market is. Raw GP 90% intervals failed the coverage test on 13 of 23 tasks. Adaptive conformal intervals put coverage within 2.5 points of 90% on 21 of 23, but misses still cluster in volatile weeks: average coverage can be repaired, conditional coverage cannot.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Test stage, 2015-2026</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GP vs registered simple benchmark</td>
+<td>Better on 3 of 25 tasks; worse on 18 of the 19 change and return tasks</td>
+</tr>
+<tr>
+<td>GP 90% intervals with adaptive conformal</td>
+<td>Within 2.5 points of nominal on 21 of 23 tasks</td>
+</tr>
+<tr>
+<td>Uncertainty before 42 stress onsets</td>
+<td>Rises for GARCH and the heteroscedastic GP; no measure adds early warning beyond realized volatility</td>
+</tr>
+<tr>
+<td>Volatility targeting with model uncertainty</td>
+<td>Lower drawdowns, no Sharpe improvement; sizing on GP means made it worse</td>
+</tr>
+<tr>
+<td>Implied vol vs best statistical variance model</td>
+<td>9.4% better CRPS</td>
+</tr>
+<tr>
+<td>Company guidance (with conformal intervals) vs GP</td>
+<td>66% better CRPS for semiconductor revenue</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Markets and managers know things the history does not.</strong> Implied volatility, recentred by its own past errors, was the best 21-day variance forecast. The option-implied distribution beat GARCH for 21-day S&amp;P 500 returns, even though as a probability statement it was miscalibrated (too peaked in the middle, too fat in the tails, shifted down), as risk premia predict.</p>
+<h2 id="data-and-its-limits">Data and its limits <a class="header-anchor" href="#data-and-its-limits">#</a></h2>
+<p>Treasury, EIA and SEC data are public; the equity factor file is Kenneth French’s; Moody’s, OptionMetrics, Cboe and Compustat data are licensed and never published, so the terminal shows only scores, coverage and calibration for them. Commodity data are clean only from 2007/2008, realized variance uses daily rather than intraday returns, and option-implied tails beyond the 10-delta quotes are extrapolated. One bug was found after the pre-registration (a GARCH optimiser that stopped at its starting values on decimal returns); it was fixed, every GARCH forecast was recomputed, and the original numbers are archived next to the corrected ones. No investment edge is claimed.</p>
+<h2 id="how-its-built">How it’s built <a class="header-anchor" href="#how-its-built">#</a></h2>
+<p>A Python package with 134 tests (library comparisons, synthetic data with known answers, and checks that no forecast ever uses future data), nine chapters of derivations, a pre-registration and results report, standardized JSON and CSV exports with provenance, and a vanilla-JavaScript terminal with vendored Plotly whose Gaussian-process engine reproduces the Python one to 1.5e-12.</p>
+]]></content:encoded></item><item><title>Hawkes Market Detective: do market events trigger more events?</title><link>https://rasmuscodes.github.io/projects/hawkes-detective/</link><guid isPermaLink="true">https://rasmuscodes.github.io/projects/hawkes-detective/</guid><pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate><description>Self-exciting point processes built from scratch and tested out of sample on a day of Nasdaq order-book data, 35 years of daily semiconductor moves and two decades of SEC filings, with a research terminal that simulates and estimates them in your browser.</description><category>market microstructure</category><category>point processes</category><category>contagion</category><category>forecasting</category><category>python</category><category>javascript</category><content:encoded><![CDATA[<p>Markets are full of events that seem to arrive in bursts: trades, quote changes, large price moves, filings, bankruptcies. A Hawkes process is the standard model for that idea: every event raises the probability of the next one for a while. I implemented the statistics from scratch (likelihood, estimation, simulation, goodness of fit, networks of mutually exciting series) and checked it against the <code>tick</code> library, then asked five questions about real data. The questions, splits and decision rules were committed before any model touched real data.</p>
 <p>The terminal below runs in your browser. Simulate a Hawkes process and watch its family tree form, fit it by maximum likelihood and EM on the spot, then look at what the models found in Nasdaq trades, daily semiconductor moves and SEC filings. Everything on the Simulator, Estimation and Math tabs is computed live by a JavaScript port of the Python engine that is checked against Python’s numbers.</p>
 <div id="hmd-app" class="hmd-breakout"></div>
 <link rel="stylesheet" href="https://rasmuscodes.github.io/apps/hawkes-detective/app/hmd.css?v=27c5a028c2">
@@ -966,57 +1014,4 @@
 </ul>
 <h2 id="how-its-built">How it’s built <a class="header-anchor" href="#how-its-built">#</a></h2>
 <p>A Python package built on pandas, NumPy and cvxpy, with every raw download cached so that reruns are offline, and long runs checkpointed so they can resume. The dashboard is a standard-library server with plain HTML, CSS and its own SVG charts.</p>
-]]></content:encoded></item><item><title>An options pricing and volatility lab, validated at every step</title><link>https://rasmuscodes.github.io/projects/options-lab/</link><guid isPermaLink="true">https://rasmuscodes.github.io/projects/options-lab/</guid><pubDate>Thu, 19 Nov 2026 12:00:00 +0000</pubDate><description>Pricing engines, SPX volatility surfaces and volatility forecasts on free Cboe data, each checked against independent references before the next phase starts.</description><category>options</category><category>volatility</category><category>derivatives pricing</category><category>forecasting</category><content:encoded><![CDATA[<p>options-lab is an options pricing and volatility research lab, built in phases with one rule: each phase is checked against independent references before the next one starts. Its main underlying is the S&amp;P 500 index (SPX), on free Cboe data. So far it covers pricing, implied-volatility surfaces, a historical data store and volatility forecasting. Trading strategies come next.</p>
-<h2 id="how-it-works">How it works <a class="header-anchor" href="#how-it-works">#</a></h2>
-<ul>
-<li><strong>Pricing.</strong> Black–Scholes with Greeks to third order, an implied-volatility solver, binomial and trinomial trees, a Crank–Nicolson finite-difference solver and Monte Carlo, with American exercise and discrete dividends.</li>
-<li><strong>Volatility surfaces.</strong> SVI, SSVI and extended SSVI under no-arbitrage constraints, SABR, Heston and Dupire local volatility, fitted to SPX. Plus a hybrid surface built by Andreasen–Huge volatility interpolation, which steps the forward equation from one expiry to the next and so cannot contain static arbitrage: option prices that would allow a riskless profit, such as a butterfly spread worth less than nothing.</li>
-<li><strong>History.</strong> A SQLite store with provenance on every row: Cboe daily histories of SPX, the VIX family, VVIX and SKEW, plus a daily archive of SPX and SPY option chains with a fitted surface for each close.</li>
-<li><strong>Forecasting.</strong> Walk-forward forecasts with monthly refits and no look-ahead, scored with QLIKE (a loss suited to variance forecasts), Diebold–Mariano tests and model confidence sets.</li>
-</ul>
-<h2 id="what-i-found">What I found <a class="header-anchor" href="#what-i-found">#</a></h2>
-<p><strong>The hybrid surface fits more closely than SVI and has no arbitrage anywhere.</strong> On the 12 November 2026 SPX close (53 expiries, 10,735 quotes):</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Surface</th>
-<th style="text-align:right">Median error, vol points</th>
-<th>Free of static arbitrage</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Andreasen–Huge (hybrid)</td>
-<td style="text-align:right">0.11</td>
-<td>Everywhere, by construction</td>
-</tr>
-<tr>
-<td>SVI</td>
-<td style="text-align:right">0.23</td>
-<td>Only where quotes exist</td>
-</tr>
-<tr>
-<td>Extended SSVI</td>
-<td style="text-align:right">1.13</td>
-<td>On the whole grid</td>
-</tr>
-</tbody>
-</table></div>
-<p>The hybrid surface puts 87% of quotes inside the bid-ask on the median expiry (SVI 22%), predicts held-out expiries better (0.19 against 0.27 vol points) and calibrates in 29 seconds against SVI’s 149. A check of every node probability and calendar spread at 213 maturities found none below zero. Its worst expiries are no better than SVI’s, though: the 90th-percentile slice misses by 0.30 vol points against 0.28.</p>
-<p><strong>Simple forecasting models win.</strong></p>
-<ul>
-<li><strong>Realised volatility.</strong> For daily S&amp;P 500 forecasts from 2000 to 2026, a log-HAR model with the VIX beats every simple baseline at every horizon: its QLIKE is 7%, 25% and 22% below an exponentially weighted average’s at 1, 5 and 22 days. Gradient-boosted trees never make the confidence set. In 2000–09 they did worse than the baseline, because 2008 lay beyond anything in their training data.</li>
-<li><strong>The implied side.</strong> The VIX, its term-structure slope, SKEW and VVIX all beat a random walk through mean reversion alone, and plain AR(1) and HAR models do it (22-day R² against the random walk: 13% for the VIX, 35% for the slope).</li>
-<li><strong>The variance risk premium.</strong> Selling 30-day variance at the level the VIX implies paid off on 83% of days from 2000 to 2026, but no model forecasts the premium reliably better than its average.</li>
-</ul>
-<figure class="figure"><img loading="lazy" decoding="async" src="https://rasmuscodes.github.io/media/options-lab/qlike_by_model.png" alt="Out-of-sample QLIKE loss of thirteen volatility forecasts relative to EWMA at 1, 5 and 22 days, 2000–2026" /><figcaption>Out-of-sample QLIKE loss of thirteen volatility forecasts relative to EWMA at 1, 5 and 22 days, 2000–2026</figcaption></figure>
-<p><strong>Validation found problems in the references too.</strong> In 7% of random cases, QuantLib’s Leisen–Reimer binomial engine prices American options too low, by up to 0.27, sometimes below its own European price. QuantLib’s own high-precision engine settled every disagreement in this library’s favour. And the VIX, recomputed from archived SPX quotes by Cboe’s published method, matches Cboe’s close to within 0.01 on all three days checked.</p>
-<h2 id="limits">Limits <a class="header-anchor" href="#limits">#</a></h2>
-<ul>
-<li>The surface results rest on two SPX closes, 12 and 13 November 2026.</li>
-<li>The store runs on free data only. A WRDS OptionMetrics adapter is written and tested on sample files but not connected, so option-chain history covers only the weeks since the daily archive began.</li>
-<li>The forecasts are statistical results, not trading results: no strategy has been backtested yet.</li>
-</ul>
-<h2 id="how-its-built">How it’s built <a class="header-anchor" href="#how-its-built">#</a></h2>
-<p>A Python package with NumPy, SciPy and pandas at its core. QuantLib, vollib, Let’s Be Rational, computer algebra and published examples serve as independent references in 212 validation tests. A scheduled task archives the SPX and SPY chains after each weekday close.</p>
 ]]></content:encoded></item></channel></rss>

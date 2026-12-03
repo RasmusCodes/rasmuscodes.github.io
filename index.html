@@ -283,9 +283,17 @@
 <section class="wrap home-projects" aria-labelledby="projects-h">
   <div class="feed__head">
     <h2 id="projects-h" class="label">Recent projects</h2>
-    <a class="more" href="/projects/">All 41 projects <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+    <a class="more" href="/projects/">All 42 projects <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
   </div>
   <div class="pgrid pgrid--home"><article class="pcard has-media">
+<div class="pcard__media"><img src="/media/market-weather/cover.png" alt="" loading="lazy" decoding="async"></div>
+  <div class="pcard__top">
+    <span class="pstatus pstatus--done">Done</span>
+<span class="pcard__period">Nov-Dec 2026</span>  </div>
+  <h3 class="pcard__title"><a href="/projects/market-weather/">Market weather forecasts: judging models by their uncertainty</a></h3>
+<p class="pcard__sub">Gaussian processes, Bayesian regression, GARCH and conformal prediction built from scratch and tested on a pre-registered holdout across rates, credit, commodities, equities, revenue and earnings, with a research terminal that runs Gaussian processes in your browser.</p>  <dl class="pcard__facts">
+<div><dt>GP beat the simple benchmark</dt><dd>3 of 25 holdout tasks</dd></div><div><dt>Conformal 90% intervals within 2.5 pp</dt><dd>21 of 23 tasks (raw GP: 11)</dd></div>  </dl>
+<ul class="stack"><li>Python</li><li>NumPy</li><li>SciPy</li><li>JavaScript</li><li>Plotly</li></ul><div class="pcard__links"><a href="https://github.com/RasmusCodes/market-weather-forecast" target="_blank" rel="noopener">Code on GitHub<span aria-hidden="true"> ↗</span></a><a href="https://github.com/RasmusCodes/market-weather-forecast/blob/main/reports/RESULTS.md" target="_blank" rel="noopener">Results<span aria-hidden="true"> ↗</span></a></div></article><article class="pcard has-media">
 <div class="pcard__media"><img src="/media/hawkes-detective/cover.png" alt="" loading="lazy" decoding="async"></div>
   <div class="pcard__top">
     <span class="pstatus pstatus--done">Done</span>
@@ -325,15 +333,7 @@
   <h3 class="pcard__title"><a href="/projects/kalman-pairs/">Kalman filters for pairs trading: better hedge ratios, no better trades</a></h3>
 <p class="pcard__sub">A statistical-arbitrage laboratory built from the mathematics up - Kalman filter, smoother, likelihood, EM, cointegration and structural-break tests written from scratch - and a pre-registered test of whether dynamic hedge ratios beat static and rolling regression after costs.</p>  <dl class="pcard__facts">
 <div><dt>Kalman vs rolling OLS, pre-registered test (net Sharpe)</dt><dd>-0.28 vs +0.08</dd></div><div><dt>Lower hedged-return variance than rolling OLS</dt><dd>8%, in 80% of 480 pair-windows</dd></div>  </dl>
-<ul class="stack"><li>Python</li><li>JavaScript</li></ul><div class="pcard__links"><a href="https://github.com/RasmusCodes/kalman-pairs-trading" target="_blank" rel="noopener">Code on GitHub<span aria-hidden="true"> ↗</span></a><a href="https://github.com/RasmusCodes/kalman-pairs-trading/blob/main/reports/REPORT.md" target="_blank" rel="noopener">Research report<span aria-hidden="true"> ↗</span></a></div></article><article class="pcard has-media">
-<div class="pcard__media"><img src="/media/market-particle-filter/cover.png" alt="" loading="lazy" decoding="async"></div>
-  <div class="pcard__top">
-    <span class="pstatus pstatus--done">Done</span>
-<span class="pcard__period">Nov 2026</span>  </div>
-  <h3 class="pcard__title"><a href="/projects/market-particle-filter/">Estimating what markets hide: a particle-filter laboratory</a></h3>
-<p class="pcard__sub">Sequential Monte Carlo written from scratch and tested against Kalman filters, then applied to latent volatility, fair value and demand with point-in-time data - including where it fails.</p>  <dl class="pcard__facts">
-<div><dt>Browser engine vs Python</dt><dd>34 of 34 checks; log-likelihoods equal to 13 digits</dd></div><div><dt>Daily density forecasts 2005-2026</dt><dd>SV particle filter beats GARCH (DM p = 0.002)</dd></div>  </dl>
-<ul class="stack"><li>Python</li><li>NumPy</li><li>SciPy</li><li>pandas</li><li>JavaScript</li></ul><div class="pcard__links"><a href="https://github.com/RasmusCodes/market-particle-filter" target="_blank" rel="noopener">Code on GitHub<span aria-hidden="true"> ↗</span></a><a href="https://github.com/RasmusCodes/market-particle-filter/tree/main/docs/math" target="_blank" rel="noopener">The mathematics, derived step by step<span aria-hidden="true"> ↗</span></a></div></article></div>
+<ul class="stack"><li>Python</li><li>JavaScript</li></ul><div class="pcard__links"><a href="https://github.com/RasmusCodes/kalman-pairs-trading" target="_blank" rel="noopener">Code on GitHub<span aria-hidden="true"> ↗</span></a><a href="https://github.com/RasmusCodes/kalman-pairs-trading/blob/main/reports/REPORT.md" target="_blank" rel="noopener">Research report<span aria-hidden="true"> ↗</span></a></div></article></div>
 </section>
 </main>
 <footer class="site-footer">
