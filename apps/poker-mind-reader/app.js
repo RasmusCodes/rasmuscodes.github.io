@@ -120,11 +120,13 @@ function KindBadge({ kind }) {
     const [cls, label] = map[kind] ?? ["", kind];
     return react_1.default.createElement("span", { className: `badge ${cls}` }, label);
 }
+// one verdict ("supported") or several ("H7 supported; H8 not supported"): green only if every part is supported
+const verdictClass = (part) => part.includes("opposite") ? "opp" : part.includes("not ") ? "no" : part.includes("supported") ? "yes" : part.includes("exploratory") ? "exp" : "no";
 function Verdict({ v }) {
     if (!v)
         return null;
-    const s = v.toLowerCase();
-    const cls = s.startsWith("supported") || s.includes("h5a supported") ? "yes" : s.includes("opposite") ? "opp" : s.includes("exploratory") ? "exp" : "no";
+    const parts = v.toLowerCase().split(";").map((p) => verdictClass(p.trim()));
+    const cls = parts.every((c) => c === "yes") ? "yes" : parts.includes("opp") ? "opp" : parts.every((c) => c === "exp") ? "exp" : "no";
     return react_1.default.createElement("span", { className: `verdict ${cls}` }, v);
 }
 function Table(props) {
@@ -1530,7 +1532,7 @@ const data_1 = require("../data");
 const ui_1 = require("../components/ui");
 const QUESTIONS = [
     { id: "RQ1", q: "How many observations are needed to identify a tendency?", exps: ["RQ1-REAL", "RQ1-SYN"], tab: "real" },
-    { id: "RQ2", q: "When does a hidden-Markov model beat static opponent statistics?", exps: ["RQ2-REAL", "RQ2-SYN", "EXP-HYBRID", "REP-HYBRID-50NL"], tab: "lab" },
+    { id: "RQ2", q: "When does a hidden-Markov model beat static opponent statistics?", exps: ["RQ2-REAL", "RQ2-SYN", "EXP-HYBRID", "REP-HYBRID-50NL", "REP-DECOMP-50NL"], tab: "lab" },
     { id: "RQ3", q: "How quickly should an opponent model adapt?", exps: ["RQ3-REAL", "RQ3-SYN", "EXP-TILT"], tab: "lab" },
     { id: "RQ4", q: "How do we avoid over-fitting to small samples?", exps: ["RQ4-REAL", "RQ4-SYN", "PLU-SHOWDOWN"], tab: "real" },
     { id: "RQ5", q: "Can exploitative strategies earn more than a baseline against simulated opponents?", exps: ["RQ5-SYN"], tab: "strategy" },
@@ -1610,6 +1612,11 @@ const withCi = (v, c) => v === null || v === undefined ? "–" : (react_1.defaul
             (0, data_1.signed)(c[0], 4),
             " to ",
             (0, data_1.signed)(c[1], 4)))));
+// share of the hybrid's gain kept by a restricted variant (the full hybrid is the reference, 100% by definition)
+const withShare = (v, c) => v === null || v === undefined ? "–" : (react_1.default.createElement("span", null,
+    (0, data_1.pct)(v, 0),
+    react_1.default.createElement("br", null),
+    react_1.default.createElement("span", { style: { fontSize: 11, color: "var(--muted)" } }, v === 1 ? "reference" : c ? `${(0, data_1.pct)(c[0], 0)} to ${(0, data_1.pct)(c[1], 0)}` : "")));
 function RealData() {
     const { data, error } = (0, ui_1.useData)(() => (0, data_1.load)("real.json"));
     const plu = (0, ui_1.useData)(() => (0, data_1.load)("pluribus.json"));
@@ -1656,8 +1663,10 @@ function RealInner({ d, plu }) {
     const profs = tl?.profiles ?? [];
     const line = tl?.timelines[player];
     const rep = d.records["REP-HYBRID-50NL"];
+    const dec = d.records["REP-DECOMP-50NL"];
     const vOrder = Object.keys(VARIANT_LABEL);
     const decomp = (d.hybrid_decomposition ?? []).slice().sort((a, b) => vOrder.indexOf(a.variant) - vOrder.indexOf(b.variant));
+    const hasJul = decomp.some((r) => r.jul_diff !== undefined && r.jul_diff !== null);
     return (react_1.default.createElement("div", null,
         react_1.default.createElement("h2", null, "Real players: HandHQ PokerStars $0.10/$0.25, 6-max, July 2009"),
         react_1.default.createElement("p", { className: "lede" }, "Parameters were fitted on 1-3 July, hyper-parameters chosen on 4 July and every model scored once on 5-6 July, as fixed in the pre-registration. Warm cohort: 300 players with at least 300 hands in both the training and the test period. Cold cohort: 300 players never seen before the test period."),
@@ -1711,9 +1720,17 @@ function RealInner({ d, plu }) {
                     react_1.default.createElement(ui_1.KindBadge, { kind: "historical-oos" })) },
                 react_1.default.createElement("p", { className: "ps", style: { margin: "2px 0 6px" } }, d.records["EXP-HYBRID"]?.headline),
                 react_1.default.createElement(ui_1.Table, { rows: d.hybrid, cols: [{ key: "rho", label: "ρ (state tilt)", num: true, digits: 2 }, { key: "val_log_loss", label: "validation", num: true, digits: 5 }, { key: "test_log_loss", label: "test", num: true, digits: 5 }] }),
-                rep && (react_1.default.createElement("div", { style: { margin: "10px 0 4px", padding: "8px 10px", border: "1px solid var(--rule)", borderRadius: 8 } },
+                react_1.default.createElement("p", { className: "ps", style: { margin: "10px 0 6px" } }, d.records["EXP-TILT"]?.headline),
+                react_1.default.createElement(ui_1.Table, { rows: d.tilt, cols: [{ key: "condition", label: "previous hand" }, { key: "decisions", label: "decisions", num: true, digits: 0 },
+                        { key: "observed_aggression", label: "bet/raise rate", num: true, render: (r) => (0, data_1.pct)(r.observed_aggression) },
+                        { key: "predicted_aggression", label: "predicted", num: true, render: (r) => (0, data_1.pct)(r.predicted_aggression) },
+                        { key: "mean_residual_aggression", label: "residual", num: true, render: (r) => (0, data_1.signed)(r.mean_residual_aggression, 3) }] })),
+            (rep || dec) && (react_1.default.createElement(ui_1.Panel, { title: "The hybrid, tested again under its own plans", sub: react_1.default.createElement("span", null,
+                    "Pre-registered; $0.25/$0.50 hands no earlier analysis had used. ",
+                    react_1.default.createElement(ui_1.KindBadge, { kind: "historical-oos" })) },
+                rep && (react_1.default.createElement("div", { style: { margin: "2px 0 4px", padding: "8px 10px", border: "1px solid var(--rule)", borderRadius: 8 } },
                     react_1.default.createElement("div", { className: "ps", style: { fontFamily: "var(--mono)", marginBottom: 4 } },
-                        "Pre-registered replication on an untouched stake ($0.25/$0.50) ",
+                        "Pre-registered replication on an untouched stake ($0.25/$0.50, 1-6 July) ",
                         react_1.default.createElement(ui_1.Verdict, { v: rep.verdict })),
                     react_1.default.createElement("div", { style: { fontSize: 12.5 } }, rep.headline),
                     rep.metrics?.posthoc_players_better !== undefined && (react_1.default.createElement("div", { className: "ps", style: { marginTop: 4 } },
@@ -1730,16 +1747,44 @@ function RealInner({ d, plu }) {
                         " and ",
                         (0, data_1.signed)(rep.metrics.posthoc_leave_one_out_max, 4),
                         ".")))),
-                decomp.length > 0 && (react_1.default.createElement(react_1.default.Fragment, null,
-                    react_1.default.createElement("p", { className: "ps", style: { margin: "10px 0 6px" } }, "Where the gain comes from (post-hoc): the same hybrid with the state belief restricted. Difference from the static model in nats per decision, test days, 95% cluster-bootstrap interval; negative is better."),
-                    react_1.default.createElement(ui_1.Table, { rows: decomp, cols: [{ key: "variant", label: "the state belief uses", render: (r) => VARIANT_LABEL[r.variant] ?? r.variant },
-                            { key: "nl25_diff", label: "$0.10/$0.25", num: true, render: (r) => withCi(r.nl25_diff, r.nl25_ci) },
-                            { key: "nl50_diff", label: "$0.25/$0.50", num: true, render: (r) => withCi(r.nl50_diff, r.nl50_ci) }] }))),
-                react_1.default.createElement("p", { className: "ps", style: { margin: "10px 0 6px" } }, d.records["EXP-TILT"]?.headline),
-                react_1.default.createElement(ui_1.Table, { rows: d.tilt, cols: [{ key: "condition", label: "previous hand" }, { key: "decisions", label: "decisions", num: true, digits: 0 },
-                        { key: "observed_aggression", label: "bet/raise rate", num: true, render: (r) => (0, data_1.pct)(r.observed_aggression) },
-                        { key: "predicted_aggression", label: "predicted", num: true, render: (r) => (0, data_1.pct)(r.predicted_aggression) },
-                        { key: "mean_residual_aggression", label: "residual", num: true, render: (r) => (0, data_1.signed)(r.mean_residual_aggression, 3) }] }))),
+                dec && (react_1.default.createElement("div", { style: { margin: "10px 0 4px", padding: "8px 10px", border: "1px solid var(--rule)", borderRadius: 8 } },
+                    react_1.default.createElement("div", { className: "ps", style: { fontFamily: "var(--mono)", marginBottom: 4 } }, "Pre-registered test of where the gain comes from ($0.25/$0.50, 7-18 July)"),
+                    react_1.default.createElement("div", { style: { fontSize: 12.5 } }, dec.headline),
+                    react_1.default.createElement("div", { className: "tags", style: { marginTop: 6, display: "flex", flexWrap: "wrap", gap: 8 } }, ["H7", "H8", "H9"].map((h) => react_1.default.createElement("span", { key: h },
+                        react_1.default.createElement("span", { className: "badge" }, h),
+                        " ",
+                        react_1.default.createElement(ui_1.Verdict, { v: dec.metrics?.[h] })))),
+                    react_1.default.createElement("div", { className: "ps", style: { marginTop: 4 } },
+                        "H7: the hybrid beats the static model again (interval below zero, at least 0.002). H8: earlier hands alone keep at least three quarters of the gain (lower end of the 95% interval). H9: switching beats one fixed state per player, and at least half of the gain needs it. Two 6-day windows with the H6 rules: ",
+                        dec.metrics?.players,
+                        " players (",
+                        dec.metrics?.players_in_both_windows,
+                        " in both), ",
+                        (0, data_1.fmt)(dec.metrics?.test_decisions ?? null, 0),
+                        " test decisions."),
+                    react_1.default.createElement("div", { className: "ps", style: { marginTop: 4 } },
+                        "Reading: the gain comes from the player's earlier hands, not the cards of the current hand. Switching adds a real but smaller part (",
+                        typeof dec.metrics?.switching_minus_fixed === "number" ? (0, data_1.signed)(dec.metrics.switching_minus_fixed, 4) : "–",
+                        "); ",
+                        (0, data_1.pct)(dec.metrics?.share_fixed_type ?? null, 0),
+                        " of the gain remains with one fixed state per player, so most of it is a better estimate of how each player plays across situations, not a state that comes and goes. That overturned my post-hoc reading of the table below.")))))),
+        decomp.length > 0 && (react_1.default.createElement("div", { style: { marginTop: 14 } },
+            react_1.default.createElement(ui_1.Panel, { title: "Where the hybrid's gain comes from", sub: react_1.default.createElement("span", null,
+                    "The same hybrid with the state belief restricted. Difference from the static model in nats per decision, 95% cluster-bootstrap interval; negative is better. The first two columns (test days 5-6 July) were computed after the H6 result was known",
+                    hasJul ? "; the third is their pre-registered re-test on later hands of the second stake (H8, H9)" : "",
+                    ".") },
+                react_1.default.createElement(ui_1.Table, { rows: decomp, cols: [{ key: "variant", label: "the state belief uses", render: (r) => VARIANT_LABEL[r.variant] ?? r.variant },
+                        { key: "nl25_diff", label: "$0.10/$0.25, 5-6 July", num: true, render: (r) => withCi(r.nl25_diff, r.nl25_ci) },
+                        { key: "nl50_diff", label: "$0.25/$0.50, 5-6 July", num: true, render: (r) => withCi(r.nl50_diff, r.nl50_ci) },
+                        ...(hasJul ? [{ key: "jul_diff", label: "$0.25/$0.50, 7-18 July", num: true, render: (r) => withCi(r.jul_diff, r.jul_ci) },
+                            { key: "jul_share", label: "share of the gain kept, 7-18 July", num: true, render: (r) => withShare(r.jul_share, r.jul_share_ci) }] : [])] }),
+                (d.decomposition_windows ?? []).length > 0 && (react_1.default.createElement(ui_1.TableView, { rows: d.decomposition_windows ?? [], label: "Each window on its own, and one long 7-20 July window (secondary)", cols: [
+                        { key: "window", label: "window" },
+                        { key: "variant", label: "the state belief uses", render: (r) => VARIANT_LABEL[r.variant] ?? r.variant },
+                        { key: "mean_diff", label: "minus static", num: true, render: (r) => withCi(r.mean_diff, r.ci95) },
+                        { key: "share_of_gain", label: "share of the gain kept", num: true, render: (r) => withShare(r.share_of_gain, r.share_ci95) },
+                        { key: "players", label: "players", num: true, digits: 0 }
+                    ] }))))),
         react_1.default.createElement("h3", null, "The hidden states the HMM found in real players"),
         react_1.default.createElement("div", { className: "grid g2" },
             react_1.default.createElement(ui_1.Panel, { title: `States of the selected model (${tl?.model ?? ""})`, sub: "Family-level frequencies of each state and how long it lasts once entered. Labels are relative to the pool and describe behaviour, not people." },
