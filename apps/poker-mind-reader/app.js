@@ -1530,7 +1530,7 @@ const data_1 = require("../data");
 const ui_1 = require("../components/ui");
 const QUESTIONS = [
     { id: "RQ1", q: "How many observations are needed to identify a tendency?", exps: ["RQ1-REAL", "RQ1-SYN"], tab: "real" },
-    { id: "RQ2", q: "When does a hidden-Markov model beat static opponent statistics?", exps: ["RQ2-REAL", "RQ2-SYN", "EXP-HYBRID"], tab: "lab" },
+    { id: "RQ2", q: "When does a hidden-Markov model beat static opponent statistics?", exps: ["RQ2-REAL", "RQ2-SYN", "EXP-HYBRID", "REP-HYBRID-50NL"], tab: "lab" },
     { id: "RQ3", q: "How quickly should an opponent model adapt?", exps: ["RQ3-REAL", "RQ3-SYN", "EXP-TILT"], tab: "lab" },
     { id: "RQ4", q: "How do we avoid over-fitting to small samples?", exps: ["RQ4-REAL", "RQ4-SYN", "PLU-SHOWDOWN"], tab: "real" },
     { id: "RQ5", q: "Can exploitative strategies earn more than a baseline against simulated opponents?", exps: ["RQ5-SYN"], tab: "strategy" },
@@ -1596,6 +1596,20 @@ const STAT_LABEL = {
     flop_cbet: "flop c-bet", fold_to_flop_bet: "folds to a flop bet", raise_flop_bet: "raises a flop bet", river_bet_checked_to: "bets the river when checked to",
 };
 const FAMILY_ORDER = ["population", "frequency", "leaf_frequency", "static", "forgetting", "mixture", "hmm", "logistic"];
+const VARIANT_LABEL = {
+    switching: "earlier hands + this hand so far (as tested)",
+    across_hands_only: "earlier hands only",
+    within_hand_only: "this hand only (resets each hand)",
+    fixed_type: "no switching (one state per player)",
+};
+const withCi = (v, c) => v === null || v === undefined ? "–" : (react_1.default.createElement("span", null,
+    (0, data_1.signed)(v, 4),
+    c && react_1.default.createElement(react_1.default.Fragment, null,
+        react_1.default.createElement("br", null),
+        react_1.default.createElement("span", { style: { fontSize: 11, color: "var(--muted)" } },
+            (0, data_1.signed)(c[0], 4),
+            " to ",
+            (0, data_1.signed)(c[1], 4)))));
 function RealData() {
     const { data, error } = (0, ui_1.useData)(() => (0, data_1.load)("real.json"));
     const plu = (0, ui_1.useData)(() => (0, data_1.load)("pluribus.json"));
@@ -1641,6 +1655,9 @@ function RealInner({ d, plu }) {
     const tl = d.timelines;
     const profs = tl?.profiles ?? [];
     const line = tl?.timelines[player];
+    const rep = d.records["REP-HYBRID-50NL"];
+    const vOrder = Object.keys(VARIANT_LABEL);
+    const decomp = (d.hybrid_decomposition ?? []).slice().sort((a, b) => vOrder.indexOf(a.variant) - vOrder.indexOf(b.variant));
     return (react_1.default.createElement("div", null,
         react_1.default.createElement("h2", null, "Real players: HandHQ PokerStars $0.10/$0.25, 6-max, July 2009"),
         react_1.default.createElement("p", { className: "lede" }, "Parameters were fitted on 1-3 July, hyper-parameters chosen on 4 July and every model scored once on 5-6 July, as fixed in the pre-registration. Warm cohort: 300 players with at least 300 hands in both the training and the test period. Cold cohort: 300 players never seen before the test period."),
@@ -1694,6 +1711,30 @@ function RealInner({ d, plu }) {
                     react_1.default.createElement(ui_1.KindBadge, { kind: "historical-oos" })) },
                 react_1.default.createElement("p", { className: "ps", style: { margin: "2px 0 6px" } }, d.records["EXP-HYBRID"]?.headline),
                 react_1.default.createElement(ui_1.Table, { rows: d.hybrid, cols: [{ key: "rho", label: "ρ (state tilt)", num: true, digits: 2 }, { key: "val_log_loss", label: "validation", num: true, digits: 5 }, { key: "test_log_loss", label: "test", num: true, digits: 5 }] }),
+                rep && (react_1.default.createElement("div", { style: { margin: "10px 0 4px", padding: "8px 10px", border: "1px solid var(--rule)", borderRadius: 8 } },
+                    react_1.default.createElement("div", { className: "ps", style: { fontFamily: "var(--mono)", marginBottom: 4 } },
+                        "Pre-registered replication on an untouched stake ($0.25/$0.50) ",
+                        react_1.default.createElement(ui_1.Verdict, { v: rep.verdict })),
+                    react_1.default.createElement("div", { style: { fontSize: 12.5 } }, rep.headline),
+                    rep.metrics?.posthoc_players_better !== undefined && (react_1.default.createElement("div", { className: "ps", style: { marginTop: 4 } },
+                        "Only ",
+                        rep.metrics.warm_players,
+                        " players met the pre-registered rule (300+ hands in training and in test), so the interval is wide. Post-hoc: ",
+                        rep.metrics.posthoc_players_better,
+                        " of ",
+                        rep.metrics.warm_players,
+                        " players were predicted better (sign test p = ",
+                        (0, data_1.fmt)(rep.metrics.posthoc_sign_test_p, 4),
+                        "), and leaving out any one player keeps the difference between ",
+                        (0, data_1.signed)(rep.metrics.posthoc_leave_one_out_min, 4),
+                        " and ",
+                        (0, data_1.signed)(rep.metrics.posthoc_leave_one_out_max, 4),
+                        ".")))),
+                decomp.length > 0 && (react_1.default.createElement(react_1.default.Fragment, null,
+                    react_1.default.createElement("p", { className: "ps", style: { margin: "10px 0 6px" } }, "Where the gain comes from (post-hoc): the same hybrid with the state belief restricted. Difference from the static model in nats per decision, test days, 95% cluster-bootstrap interval; negative is better."),
+                    react_1.default.createElement(ui_1.Table, { rows: decomp, cols: [{ key: "variant", label: "the state belief uses", render: (r) => VARIANT_LABEL[r.variant] ?? r.variant },
+                            { key: "nl25_diff", label: "$0.10/$0.25", num: true, render: (r) => withCi(r.nl25_diff, r.nl25_ci) },
+                            { key: "nl50_diff", label: "$0.25/$0.50", num: true, render: (r) => withCi(r.nl50_diff, r.nl50_ci) }] }))),
                 react_1.default.createElement("p", { className: "ps", style: { margin: "10px 0 6px" } }, d.records["EXP-TILT"]?.headline),
                 react_1.default.createElement(ui_1.Table, { rows: d.tilt, cols: [{ key: "condition", label: "previous hand" }, { key: "decisions", label: "decisions", num: true, digits: 0 },
                         { key: "observed_aggression", label: "bet/raise rate", num: true, render: (r) => (0, data_1.pct)(r.observed_aggression) },
