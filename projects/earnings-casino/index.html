@@ -78,7 +78,7 @@
 <a class="file" href="https://github.com/RasmusCodes/bayesian-earnings-casino" target="_blank" rel="noopener"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span>Code on GitHub</span></a><a class="file" href="https://github.com/RasmusCodes/bayesian-earnings-casino/blob/main/reports/RESEARCH_REPORT.md" target="_blank" rel="noopener"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span>Research report</span></a><a class="file" href="https://github.com/RasmusCodes/bayesian-earnings-casino/tree/main/docs/tutorial" target="_blank" rel="noopener"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span>Maths tutorial (12 chapters)</span></a><a class="file" href="/apps/earnings-casino/"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span>Terminal, full screen</span></a>    </div>
   </div>
   <dl class="sheet__facts">
-<div><dt>EPS-beat forecasts, 2019-25 out of sample</dt><dd class="is-text">AUC 0.72, log loss 0.505 vs 0.563 pooled</dd></div><div><dt>Revenue forecast vs analyst consensus</dt><dd class="is-text">MAPE 3.47% vs 3.66%</dd></div><div><dt>Expected vs realised announcement return</dt><dd class="is-text">Correlation 0.002</dd></div><div><dt>Pre-registered hypotheses supported</dt><dd class="is-text">6 of 9</dd></div>  </dl>
+<div><dt>EPS-beat forecasts, 2019-25 out of sample</dt><dd class="is-text">AUC 0.72, log loss 0.505 vs 0.563 pooled</dd></div><div><dt>Revenue forecast vs analyst consensus</dt><dd class="is-text">MAPE 3.47% vs 3.66%</dd></div><div><dt>Expected vs realised announcement return</dt><dd class="is-text">Correlation 0.002</dd></div><div><dt>Pre-registered hypotheses supported</dt><dd class="is-text">8 of 11</dd></div>  </dl>
 <ul class="stack stack--sheet"><li>Python</li><li>NumPy</li><li>SciPy</li><li>JavaScript</li></ul></section>
 
   <figure class="post__cover"><img src="/media/earnings-casino/cover.png" alt="Two panels. Left, a reliability diagram in which the Bayesian model&#39;s forecast probabilities of beating the EPS consensus line up with the observed beat rates from 44% to 95%. Right, bars by decile of expected announcement return in which expected returns rise from -0.37% to +0.41% while realised returns stay flat around zero."></figure>
@@ -86,16 +86,16 @@
   <div class="post__body">
     <div class="prose">
 <p>Analysts publish a single number for next quarter’s revenue and earnings. A company’s result is really a distribution, and the interesting questions are probabilistic: how likely is a beat, how big might the surprise be, how would the stock react, and is any of that worth trading? I built a platform to answer them with Bayesian methods, and used it to learn those methods properly - conjugate updating, Gibbs sampling, Metropolis-Hastings, Hamiltonian Monte Carlo, hierarchical models and proper scoring rules are all derived step by step and implemented from scratch, then checked against SciPy, scikit-learn, ArviZ and NumPyro.</p>
-<p>The terminal below runs the engine in your browser. Pick a company and it simulates the next quarter thousands of times from Bayesian models of its revenue growth, margins, costs, taxes and share count, with correlated uncertainty. Enter an expectation, such as your own consensus, to get the probability of beating it, shift any assumption to see the odds move, and follow a beat or a miss through to value per share. Further tabs show priors becoming posteriors, a playground where Metropolis, Gibbs and HMC race on hard distributions, and the calibration results of the study.</p>
-<link rel="stylesheet" href="/apps/earnings-casino/bec.css?v=20261203a">
+<p>The terminal below runs the engine in your browser. Pick a company and it simulates the next quarter thousands of times from Bayesian models of its revenue growth, margins, costs, taxes and share count, with correlated uncertainty. Enter an expectation, such as your own consensus, to get the probability of beating it, shift any assumption to see the odds move, and follow a beat or a miss through to value per share. Further tabs show priors becoming posteriors (including a company’s habit of raising, keeping or cutting its guidance), a playground where Metropolis, Gibbs and HMC race on hard distributions, and the calibration results of the study.</p>
+<link rel="stylesheet" href="/apps/earnings-casino/bec.css?v=20261204a">
 <div id="bec-terminal" class="bec-terminal" data-base="/apps/earnings-casino/"><p class="bec-loading">Loading the terminal...</p></div>
-<script src="/apps/earnings-casino/data/templates.js?v=20261203a"></script>
-<script src="/apps/earnings-casino/data/research.js?v=20261203a"></script>
-<script src="/apps/earnings-casino/engine.js?v=20261203a"></script>
-<script src="/apps/earnings-casino/charts.js?v=20261203a"></script>
-<script src="/apps/earnings-casino/app.js?v=20261203a"></script>
+<script src="/apps/earnings-casino/data/templates.js?v=20261204a"></script>
+<script src="/apps/earnings-casino/data/research.js?v=20261204a"></script>
+<script src="/apps/earnings-casino/engine.js?v=20261204a"></script>
+<script src="/apps/earnings-casino/charts.js?v=20261204a"></script>
+<script src="/apps/earnings-casino/app.js?v=20261204a"></script>
 <h2 id="what-i-found">What I found <a class="header-anchor" href="#what-i-found">#</a></h2>
-<p>Every test was written down and committed before any model saw the 2015-2025 announcements. Models were tuned on 2015-2018 and scored once on 2019-2025.</p>
+<p>Every test was written down and committed before any model saw the 2015-2025 announcements; the two guidance-revision tests were added in an addendum committed before any revision model was fitted. Models were tuned on 2015-2018 and scored once on 2019-2025.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -117,6 +117,10 @@
 <td>Narrowly, for revenue. A hierarchical Student-t model of each company’s typical surprise turns the consensus into a forecast with a 3.47% mean error against 3.66%, and its prediction intervals cover at their stated rates. A model built from the company’s history alone is three times worse than consensus.</td>
 </tr>
 <tr>
+<td>Can guidance revisions be predicted?</td>
+<td>Partly. When a company updates its full-year EPS guidance, its own record is the best single guide: after a raise, another raise followed 60% of the time, against 47% of all updates. Both pre-registered tests held: a hierarchical Dirichlet-multinomial model beat one market-wide mix, and an ordered logit on the record and analyst revisions beat the hierarchy. The pooling was again too strong, and dropping the ordering did best, because a habit of raising makes another raise likelier without making a cut any rarer.</td>
+</tr>
+<tr>
 <td>How do prices react?</td>
 <td>Realised surprises and guidance explain 6% of the two-day announcement return out of sample. EPS beats and full-year guidance move prices most, and returns need heavy-tailed (Student-t) errors.</td>
 </tr>
@@ -131,7 +135,7 @@
 <h2 id="data">Data <a class="header-anchor" href="#data">#</a></h2>
 <p>The study uses I/B/E/S consensus, actuals and company guidance, CRSP daily returns and quotes, and Compustat, all through WRDS, for every company in the S&amp;P 500 at the time of each announcement from 2004 to 2025. Each forecast uses only information dated at least three days before its announcement. Those datasets are licensed, so the repository and this page carry only derived statistics: scores, calibration tables and coefficients. The company histories come from SEC filings, which are public.</p>
 <h2 id="how-it-is-built">How it is built <a class="header-anchor" href="#how-it-is-built">#</a></h2>
-<p>The <code>bec</code> Python package has modules for conjugate models, Monte Carlo with copulas, Metropolis-Hastings, Gibbs sampling, Hamiltonian Monte Carlo with step-size and mass-matrix adaptation, MCMC diagnostics that match ArviZ to six decimals, hierarchical models solved exactly on grids, Bayesian regression and PSIS-LOO model comparison. On top sit the driver models and scenario engine, the beat, surprise and reaction models, and an export layer that stamps every result with its version, data source and experiment id. There are 42 Python tests, and the browser engine matches the Python code on 47 reference checks.</p>
+<p>The <code>bec</code> Python package has modules for conjugate models, Monte Carlo with copulas, Metropolis-Hastings, Gibbs sampling, Hamiltonian Monte Carlo with step-size and mass-matrix adaptation, MCMC diagnostics that match ArviZ to six decimals, hierarchical models solved exactly on grids, Bayesian regression and PSIS-LOO model comparison. On top sit the driver models and scenario engine, the beat, surprise and reaction models, and an export layer that stamps every result with its version, data source and experiment id. There are 53 Python tests, and the browser engine matches the Python code on 51 reference checks.</p>
 <h2 id="limits">Limits <a class="header-anchor" href="#limits">#</a></h2>
 <ul>
 <li>The consensus is the last monthly I/B/E/S snapshot at least three days before each announcement, not the final pre-announcement number, and announcement times are taken from I/B/E/S.</li>
