@@ -283,7 +283,7 @@
 <section class="wrap home-projects" aria-labelledby="projects-h">
   <div class="feed__head">
     <h2 id="projects-h" class="label">Recent projects</h2>
-    <a class="more" href="/projects/">All 46 projects <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+    <a class="more" href="/projects/">All 47 projects <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
   </div>
   <div class="pgrid pgrid--home"><article class="pcard has-media">
 <div class="pcard__media"><img src="/media/probability-engine/cover.png" alt="" loading="lazy" decoding="async"></div>
@@ -310,6 +310,14 @@
 <p class="pcard__sub">An order-book simulator calibrated to TAQ data for 30 illiquid US stocks, classical and learned execution algorithms, the mathematics behind them, and a replay on 124 out-of-sample trading days, with a working execution terminal below.</p>  <dl class="pcard__facts">
 <div><dt>Cheapest on 124 test days</dt><dd>Passive pegging, all 3 stock groups</dd></div><div><dt>Imbalance predicts the next tick</dt><dd>57% out of sample (63% tick-bound)</dd></div>  </dl>
 <ul class="stack"><li>Python</li><li>NumPy</li><li>SciPy</li><li>Pyodide</li><li>JavaScript</li></ul><div class="pcard__links"><a href="https://github.com/RasmusCodes/optimal-execution-lab" target="_blank" rel="noopener">Code on GitHub<span aria-hidden="true"> ↗</span></a><a href="https://github.com/RasmusCodes/optimal-execution-lab/blob/main/reports/RESULTS.md" target="_blank" rel="noopener">Full results<span aria-hidden="true"> ↗</span></a></div></article><article class="pcard has-media">
+<div class="pcard__media"><img src="/media/hidden-factor-detector/cover.png" alt="" loading="lazy" decoding="async"></div>
+  <div class="pcard__top">
+    <span class="pstatus pstatus--done">Done</span>
+<span class="pcard__period">Nov-Dec 2026</span>  </div>
+  <h3 class="pcard__title"><a href="/projects/hidden-factor-detector/">Hidden factor detector: what is a portfolio really exposed to?</a></h3>
+<p class="pcard__sub">Principal components, factor analysis and random-matrix tests written from scratch to find the common drivers behind asset returns, compared with economic factors, and tested on 60 years of stock data with pre-registered questions - plus a terminal below that runs on your own CSV files.</p>  <dl class="pcard__facts">
+<div><dt>Out-of-sample minimum-variance risk, 5 PCA factors vs the market alone</dt><dd>-7% volatility over 61 years (t -4.3)</dd></div><div><dt>Components stable from one year to the next</dt><dd>Only the first (|cos| 0.97); PC3-PC5 below 0.4</dd></div>  </dl>
+<ul class="stack"><li>Python</li><li>NumPy</li><li>JavaScript</li><li>Streamlit</li></ul><div class="pcard__links"><a href="https://github.com/RasmusCodes/hidden-factor-detector" target="_blank" rel="noopener">Code on GitHub<span aria-hidden="true"> ↗</span></a><a href="https://github.com/RasmusCodes/hidden-factor-detector/blob/main/reports/REPORT.md" target="_blank" rel="noopener">Research report<span aria-hidden="true"> ↗</span></a></div></article><article class="pcard has-media">
 <div class="pcard__media"><img src="/media/hawkes-detective/cover.png" alt="" loading="lazy" decoding="async"></div>
   <div class="pcard__top">
     <span class="pstatus pstatus--done">Done</span>
@@ -325,15 +333,7 @@
   <h3 class="pcard__title"><a href="/projects/contagion-simulator/">Financial contagion simulator: who takes whom down?</a></h3>
 <p class="pcard__sub">How defaults, bank runs, fire sales and supply disruptions spread through banks, lenders and supply chains - network mathematics written from scratch, networks built from FDIC, BIS and SEC data with every link labelled by its evidence, and pre-registered tests of what network position really predicts.</p>  <dl class="pcard__facts">
 <div><dt>Relationships taken from SEC filings, each citing its source</dt><dd>374 in six industrial networks</dd></div><div><dt>Pre-registered hypotheses on real data</dt><dd>10: 4 supported, 6 not</dd></div>  </dl>
-<ul class="stack"><li>Python</li><li>JavaScript</li></ul><div class="pcard__links"><a href="https://github.com/RasmusCodes/financial-contagion-simulator" target="_blank" rel="noopener">Code on GitHub<span aria-hidden="true"> ↗</span></a><a href="https://github.com/RasmusCodes/financial-contagion-simulator/blob/main/docs/REPORT.md" target="_blank" rel="noopener">Research report<span aria-hidden="true"> ↗</span></a></div></article><article class="pcard has-media">
-<div class="pcard__media"><img src="/media/poker-mind-reader/cover.png" alt="" loading="lazy" decoding="async"></div>
-  <div class="pcard__top">
-    <span class="pstatus pstatus--done">Done</span>
-<span class="pcard__period">Nov-Dec 2026</span>  </div>
-  <h3 class="pcard__title"><a href="/projects/poker-mind-reader/">Reading poker opponents with Bayes and hidden Markov models, and testing it on real hands</a></h3>
-<p class="pcard__sub">Infer how an opponent plays, situation by situation, let their style change over time, test the models on 1.79 million real hands with a pre-registered split, and measure what exploiting them is worth against simulated opponents.</p>  <dl class="pcard__facts">
-<div><dt>Real hands tested</dt><dd>1.79M HandHQ + 10,000 Pluribus</dd></div><div><dt>Pre-registered real-data tests</dt><dd>2 supported, 2 came out the other way</dd></div>  </dl>
-<ul class="stack"><li>Python</li><li>NumPy</li><li>TypeScript</li><li>React</li></ul><div class="pcard__links"><a href="https://github.com/RasmusCodes/poker-opponent-mind-reader" target="_blank" rel="noopener">Code on GitHub<span aria-hidden="true"> ↗</span></a><a href="https://github.com/RasmusCodes/poker-opponent-mind-reader/blob/main/docs/RESEARCH.md" target="_blank" rel="noopener">Findings<span aria-hidden="true"> ↗</span></a></div></article></div>
+<ul class="stack"><li>Python</li><li>JavaScript</li></ul><div class="pcard__links"><a href="https://github.com/RasmusCodes/financial-contagion-simulator" target="_blank" rel="noopener">Code on GitHub<span aria-hidden="true"> ↗</span></a><a href="https://github.com/RasmusCodes/financial-contagion-simulator/blob/main/docs/REPORT.md" target="_blank" rel="noopener">Research report<span aria-hidden="true"> ↗</span></a></div></article></div>
 </section>
 </main>
 <footer class="site-footer">

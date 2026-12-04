@@ -207,6 +207,75 @@ replay results are backtests with modelled impact; this lab never trades.</p>
 calibration) with 51 tests, run in CI on Linux and Windows; pre-registered experiments over 114,600 simulated and
 120,420 replayed parent orders; machine-readable results, manifests and run records for the rest of my research
 platform; and the terminal above in plain JavaScript with Plotly, running the same package in Pyodide.</p>
+]]></content:encoded></item><item><title>Hidden factor detector: what is a portfolio really exposed to?</title><link>https://rasmuscodes.github.io/projects/hidden-factor-detector/</link><guid isPermaLink="true">https://rasmuscodes.github.io/projects/hidden-factor-detector/</guid><pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate><description>Principal components, factor analysis and random-matrix tests written from scratch to find the common drivers behind asset returns, compared with economic factors, and tested on 60 years of stock data with pre-registered questions - plus a terminal below that runs on your own CSV files.</description><category>factor models</category><category>pca</category><category>portfolio risk</category><category>linear algebra</category><category>python</category><category>javascript</category><content:encoded><![CDATA[<p>A portfolio spread over ten sectors can still be one bet. I built a tool to find out what a portfolio is really exposed to beyond its sector labels. The linear algebra is written from scratch and checked against numpy, SciPy, scikit-learn and statsmodels: covariance estimators, Householder QR, a symmetric eigensolver, SVD, principal component analysis, the random-matrix and information criteria that count factors, varimax and promax rotations, robust PCA, maximum-likelihood and Bayesian factor analysis, and Kalman-filter dynamic factor models. On top of it sit exposure analysis, risk decomposition, the search for hidden factors left after the market and the sectors, tracking of exposures over time, portfolio construction and a historical shock simulator.</p>
+<p>The terminal below is a JavaScript port of that engine running in your browser. It opens with the 49 US industry portfolios from Ken French’s data library and a 12-industry portfolio; you can change the weights, or load your own returns and holdings as CSV files, which never leave your machine. The Research tab summarises the pre-registered tests.</p>
+<div class="hfd-wrap"><iframe id="hfd-demo" src="https://rasmuscodes.github.io/apps/hidden-factor-detector/index.html?embed=1&v=2efdb3abee" title="Hidden factor detector terminal" loading="lazy"></iframe></div>
+<script>
+(function () {
+  var frame = document.getElementById("hfd-demo");
+  if (!frame) return;
+  window.addEventListener("message", function (ev) {
+    if (ev.origin !== window.location.origin || ev.source !== frame.contentWindow) return;
+    var d = ev.data || {};
+    if (d.type === "hfd-height" && d.height > 300) frame.style.height = Math.ceil(d.height) + "px";
+  });
+  function sendTheme() {
+    var t = document.documentElement.getAttribute("data-theme");
+    if (t && frame.contentWindow) frame.contentWindow.postMessage({type: "theme", theme: t}, window.location.origin);
+  }
+  frame.addEventListener("load", sendTheme);
+  new MutationObserver(sendTheme).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
+})();
+</script>
+<style>
+.hfd-wrap { width: min(1240px, calc(100vw - 32px)); position: relative; left: 50%; transform: translateX(-50%); margin: 28px 0 36px; border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; background: var(--bg); }
+.hfd-wrap iframe { display: block; width: 100%; height: 1300px; border: 0; background: transparent; }
+@media (max-width: 640px) { .hfd-wrap { width: calc(100vw - 24px); } }
+</style>
+<h2 id="what-i-found">What I found <a class="header-anchor" href="#what-i-found">#</a></h2>
+<p>The five research questions were written down and committed before any experiment code existed. The tests ran on CRSP daily returns of S&amp;P 500 members from 1962 to 2024 and on Ken French industries back to 1926. Several of my predictions were wrong, and they are reported in the same detail as the rest.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How many factors are meaningful?</td>
+<td>It depends on the job. The strictest criteria find 1-2, random-matrix and permutation tests 7-9. For forecasting risk, a 5-factor covariance cuts the out-of-sample volatility of a minimum-variance portfolio by 7% against the market alone (61 years, t = -4.3), and gains continue to about 13 factors; long-only portfolios gain little beyond 5-7. Only about 3 of the top 10 components are explained by standard economic factors.</td>
+</tr>
+<tr>
+<td>How stable are the components?</td>
+<td>The first, the market, is fixed from year to year (</td>
+</tr>
+<tr>
+<td>Can latent factors predict drawdowns?</td>
+<td>Barely. Concentration measures pass the pre-registered test in the industry data (I predicted they would not), but the gain is 0.27% of explained variance, no era is significant on its own, the stock-level version adds nothing, and large drawdown months are not detected better.</td>
+</tr>
+<tr>
+<td>Does factor-based diversification lower realised risk?</td>
+<td>Against equal weighting, yes: spreading risk across principal factors cuts volatility by 15% on stocks and 20% on industries. But minimum variance is lower still, plain risk parity does as well on stocks, the book turns over ten times a year, and in 1980-1999 it was riskier than equal weight.</td>
+</tr>
+<tr>
+<td>How sensitive is all this to the period?</td>
+<td>The factor structure strengthened: the market’s share of stock variance rose from 17% in 1963-79 to 36% in 2013-24, and the number of useful factors rose with it. The count and stability results hold in every era; the diversification result on stocks does not.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A case study on today’s S&amp;P 500 looked for an AI-infrastructure factor hidden across sectors. After the market and the 11 GICS sectors are removed, the largest residual factor of 2023-2026 joins regional banks with AI hardware, and the second joins power producers and grid builders (Vertiv, Quanta, Vistra, EMCOR, Eaton, Constellation, NRG) with insurers and pipelines. The correlation with a basket of AI-infrastructure stocks rose from 0.1-0.4 before 2021 to 0.5-0.65 since mid-2024, but stayed below the 0.6 I had pre-registered for 2023-2026, so that test failed. A 20-stock portfolio spread over nine sectors carried a power-demand beta of 0.27 (t = 17).</p>
+<h2 id="data">Data <a class="header-anchor" href="#data">#</a></h2>
+<p>CRSP daily stock returns come through WRDS and are licensed, so only aggregate results are published. The factors come from Ken French’s data library, the Federal Reserve’s Treasury zero curve and FRED; the present-day stock panel and theme baskets from public price data, used only to describe today’s exposures, because a list of current index members is biased by survivorship. The terminal ships only Ken French data, the Treasury factor and aggregate research results.</p>
+<h2 id="how-it-is-built">How it is built <a class="header-anchor" href="#how-it-is-built">#</a></h2>
+<p>A Python package (<code>hfd</code>) with the engine, the portfolio layer (CSV import, exposures, dynamics, an ADMM quadratic-programming solver, six portfolio constructions with costs and constraints, a backtester with delistings) and the experiments, plus a Streamlit dashboard. The browser terminal is a JavaScript port of the parts it needs, checked against the Python on the same data (294 checks). The repository documents the linear algebra and the economic reading of the factors.</p>
+<h2 id="limits">Limits <a class="header-anchor" href="#limits">#</a></h2>
+<ul>
+<li>Stock-level research ends in 2024 and covers S&amp;P 500 members only.</li>
+<li>The AI-infrastructure and power baskets were named with hindsight; the 2017-2019 placebo window is the guard against that, and it held.</li>
+<li>Statistical components are only defined up to rotation; beyond the first two, interpret rotated factors or whole subspaces rather than single eigenvectors.</li>
+<li>Nothing here is a trading signal.</li>
+</ul>
 ]]></content:encoded></item><item><title>Hawkes Market Detective: do market events trigger more events?</title><link>https://rasmuscodes.github.io/projects/hawkes-detective/</link><guid isPermaLink="true">https://rasmuscodes.github.io/projects/hawkes-detective/</guid><pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate><description>Self-exciting point processes built from scratch and tested out of sample on a day of Nasdaq order-book data, 35 years of daily semiconductor moves and two decades of SEC filings, with a research terminal that simulates and estimates them in your browser.</description><category>market microstructure</category><category>point processes</category><category>contagion</category><category>forecasting</category><category>python</category><category>javascript</category><content:encoded><![CDATA[<p>Markets are full of events that seem to arrive in bursts: trades, quote changes, large price moves, filings, bankruptcies. A Hawkes process is the standard model for that idea: every event raises the probability of the next one for a while. I implemented the statistics from scratch (likelihood, estimation, simulation, goodness of fit, networks of mutually exciting series) and checked it against the <code>tick</code> library, then asked five questions about real data. The questions, splits and decision rules were committed before any model touched real data.</p>
 <p>The terminal below runs in your browser. Simulate a Hawkes process and watch its family tree form, fit it by maximum likelihood and EM on the spot, then look at what the models found in Nasdaq trades, daily semiconductor moves and SEC filings. Everything on the Simulator, Estimation and Math tabs is computed live by a JavaScript port of the Python engine that is checked against Python’s numbers.</p>
 <div id="hmd-app" class="hmd-breakout"></div>
@@ -1073,42 +1142,4 @@ platform; and the terminal above in plain JavaScript with Plotly, running the sa
 </ul>
 <h2 id="how-its-built">How it’s built <a class="header-anchor" href="#how-its-built">#</a></h2>
 <p>A Python package (NumPy, pandas, SQLite) of about 6,800 lines, with a command-line interface and Python API, 104 tests checked against independent references (statsmodels for the multiple-testing corrections and Newey-West statistics, the published deflated-Sharpe example, standard SHA-256 vectors), and continuous integration on Linux and Windows that also runs the browser code under Node and the Rust crate’s tests. The dashboard is plain JavaScript and SVG with no libraries; its colours are checked for colour-blind separation in light and dark mode.</p>
-]]></content:encoded></item><item><title>Reading industrial demand before the earnings release</title><link>https://rasmuscodes.github.io/projects/industrial-intelligence/</link><guid isPermaLink="true">https://rasmuscodes.github.io/projects/industrial-intelligence/</guid><pubDate>Sat, 21 Nov 2026 12:00:00 +0000</pubDate><description>Factory orders, power-plant pipelines, grid load, customers’ capital spending, permits and tenders, mapped to 17 industrial companies and tested point in time. They nowcast revenue slightly better than company history, lead nothing, and predict no excess returns.</description><category>alternative data</category><category>industrials</category><category>nowcasting</category><category>point-in-time</category><category>data centers</category><content:encoded><![CDATA[<p>Industrial Intelligence is a platform that tracks physical economic activity (factory orders, planned power plants, electricity demand, the capital spending of the companies’ customers, construction registrations, utility tenders) and asks whether it tells you an industrial company’s revenue and margins before the company reports them. It covers 17 US-listed equipment makers and contractors, among them Caterpillar, Vertiv, Eaton, GE Vernova, Quanta and the three big chip-tool makers, and maps ABB, Siemens Energy and Schneider Electric without modelling them.</p>
-<p>The <a href="https://rasmuscodes.github.io/apps/industrial-intelligence/">interactive dashboard</a> lets you pick a company and inspect its segments, its mapped indicators against reported revenue, a forecast you can change, its historical forecast errors and a dated timeline of contracts, projects and announcements.</p>
-<h2 id="how-it-works">How it works <a class="header-anchor" href="#how-it-works">#</a></h2>
-<ul>
-<li><strong>Sources.</strong> Eighteen sources were probed and ranked by availability, reliability and economic relevance; twelve public ones are used: SEC filings (financials, 879 XBRL documents with segment data, 1,055 press releases), Census factory orders and construction spending with every published vintage, EIA’s monthly power-plant inventory since 2015, hourly grid demand, three grid operators’ interconnection queues, Texas data center registrations, EU utility tenders, job postings and trade flows. Where a site’s robots.txt or terms said no (the BLS API, ERCOT), or a source sits behind a login, it is listed as not used.</li>
-<li><strong>Point in time.</strong> Every value carries the moment it became public. Revisions are new rows, not overwrites. Forecasts are made one second before each earnings release, so a model only ever sees what was published by then.</li>
-<li><strong>A mapping layer written first.</strong> Each company is linked to the indicators that should drive it, with the segment, the expected timing and the channel, before any model saw the data. Its profile (segments, geography, customers, backlog, pricing, margin drivers) quotes its own 10-K, and all 250 quotes are checked against the filing text by the test suite.</li>
-<li><strong>Models and tests.</strong> Baselines (random walk, the company’s own history), a composite of the mapped indicators, a partially pooled Bayesian version, ridge, gradient boosting and backlog models, refit every quarter. 2016–2020 is the development period and 2021–2026 the holdout. Diebold-Mariano and Clark-West tests treat each quarter as one observation.</li>
-</ul>
-<h2 id="what-it-found">What it found <a class="header-anchor" href="#what-it-found">#</a></h2>
-<figure class="figure"><img loading="lazy" decoding="async" src="https://rasmuscodes.github.io/media/industrial-intelligence/cover.svg" alt="Bar chart of nowcast error relative to company history by case study, 2021 to 2026" /><figcaption>Bar chart of nowcast error relative to company history by case study, 2021 to 2026</figcaption></figure>
-<ul>
-<li><strong>A small, real nowcast gain.</strong> Just before the release, the indicator model misses reported revenue growth by 7.39 percentage points on average in the holdout, against 7.50 for the company’s own history and 7.82 for a random walk. The indicators carry information history lacks (Clark-West p = 0.002), but the accuracy gain is too small to be significant on its own (Diebold-Mariano p = 0.23), and there was none in 2016–2020.</li>
-<li><strong>Where it works:</strong> data center suppliers, grid equipment, chip-tool makers (2–4% better in the holdout). Not for Caterpillar, Cummins and United Rentals (3% worse).</li>
-<li><strong>Coincident, not leading.</strong> One or two quarters before a release the indicators add nothing. Their information arrives with the quarter itself.</li>
-</ul>
-<figure class="figure"><img loading="lazy" decoding="async" src="https://rasmuscodes.github.io/media/industrial-intelligence/horizons.svg" alt="Bar chart of error relative to the history-only model at three horizons: 0.99 at the nowcast, 1.00 one quarter earlier, 1.02 two quarters earlier" /><figcaption>Bar chart of error relative to the history-only model at three horizons: 0.99 at the nowcast, 1.00 one quarter earlier, 1.02 two quarters earlier</figcaption></figure>
-<ul>
-<li><strong>A careless backtest would have said more.</strong> On today’s revised data with no publication lags, the holdout gain reads 2.6% instead of 1.5%.</li>
-<li><strong>More model is worse.</strong> Gradient boosting was 14% worse than company history and a ridge on every indicator 24% worse: 650 company-quarters is not enough data for them.</li>
-<li><strong>No excess returns.</strong> The indicators’ extra information predicted neither earnings-day returns nor the drift into the release (CRSP data through 2024, 12 companies). Predicting revenue and predicting the stock are different questions, and only the first got a positive answer.</li>
-</ul>
-<h2 id="four-case-studies">Four case studies <a class="header-anchor" href="#four-case-studies">#</a></h2>
-<ul>
-<li><strong><a href="https://github.com/RasmusCodes/industrial-intelligence/blob/main/docs/case_studies/01_data_center_power_cooling.md" target="_blank" rel="noopener">Data center power and cooling</a>.</strong> Hyperscaler capex appears to lead Vertiv’s revenue by two quarters in sample, but out of sample the lead disappears; HVAC orders and cloud capex help the nowcast slightly.</li>
-<li><strong><a href="https://github.com/RasmusCodes/industrial-intelligence/blob/main/docs/case_studies/02_caterpillar_equipment_demand.md" target="_blank" rel="noopener">Caterpillar equipment demand</a>.</strong> The composite fails, mostly because sales follow dealer inventories. One series, US construction-machinery orders, leads by about a quarter at every horizon, but does not survive a multiple-testing correction: a hypothesis for the next earnings seasons.</li>
-<li><strong><a href="https://github.com/RasmusCodes/industrial-intelligence/blob/main/docs/case_studies/03_electrical_equipment_grid.md" target="_blank" rel="noopener">Electrical equipment and grid</a>.</strong> Utility capex is too smooth to be a quarterly signal, and price indexes do not beat simple mean reversion for margins.</li>
-<li><strong><a href="https://github.com/RasmusCodes/industrial-intelligence/blob/main/docs/case_studies/04_backlog_conversion.md" target="_blank" rel="noopener">Order backlogs and conversion</a>.</strong> Backlogs grew faster than revenue at all ten companies that report them, so every backlog-to-revenue rule fails; the indicators do track implied order intake.</li>
-</ul>
-<h2 id="limits">Limits <a class="header-anchor" href="#limits">#</a></h2>
-<ul>
-<li>No consensus estimates are licensed, so “surprise” means surprise against a statistical baseline, not against the market.</li>
-<li>Some series exist only as revised history (Census data center construction, grid load); for them the backtest assumes a publication lag and cannot replay revisions.</li>
-<li>UN Comtrade’s anonymous quota cut the trade series short, satellite data need accounts the project does not have, and companies outside the SEC’s quarterly XBRL (ABB, Siemens Energy, Schneider) are mapped but not modelled.</li>
-<li>17 companies and about 40 quarters each is a small sample: company-level results are noisy.</li>
-</ul>
-<h2 id="how-its-built">How it’s built <a class="header-anchor" href="#how-its-built">#</a></h2>
-<p>A Python package with one polite HTTP client for every source (robots.txt, throttling, a raw cache with checksums), a point-in-time store, an XBRL replay that derives each quarter in the order filings were accepted, and a walk-forward engine with a leakage audit. 41 tests cover the replay, the as-of feature engine, the statistics and the parsers, and recompute sampled features from raw observations to check the point-in-time logic. The dashboard is static: everything it shows is exported as JSON, so it runs without the repository.</p>
 ]]></content:encoded></item></channel></rss>

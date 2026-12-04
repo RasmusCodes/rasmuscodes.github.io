@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidden factor detector: what is a portfolio really exposed to? · Rasmus Suonio</title>
+<meta name="description" content="Principal components, factor analysis and random-matrix tests written from scratch to find the common drivers behind asset returns, compared with economic factors, and tested on 60 years of stock data with pre-registered questions - plus a terminal below that runs on your own CSV files.">
+<meta name="author" content="Rasmus Suonio">
+<link rel="canonical" href="https://rasmuscodes.github.io/projects/hidden-factor-detector/"><meta property="og:site_name" content="Rasmus Suonio">
+<meta property="og:title" content="Hidden factor detector: what is a portfolio really exposed to?">
+<meta property="og:description" content="Principal components, factor analysis and random-matrix tests written from scratch to find the common drivers behind asset returns, compared with economic factors, and tested on 60 years of stock data with pre-registered questions - plus a terminal below that runs on your own CSV files.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://rasmuscodes.github.io/projects/hidden-factor-detector/"><meta property="og:image" content="https://rasmuscodes.github.io/media/hidden-factor-detector/cover.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121413" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="application/rss+xml" title="Rasmus Suonio" href="/feed.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/fonts/fonts.css?v=298114e5">
+<link rel="stylesheet" href="/static/css/site.css?v=970e20e4">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body class="page-post page-projects">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead" data-masthead>
+  <div class="masthead__bar wrap">
+    <a class="brand" href="/" aria-label="Rasmus Suonio, home">
+      <span class="mark " aria-hidden="true">RS</span>
+      <span class="brand__name">Rasmus Suonio</span>
+    </a>
+    <div class="masthead__actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch light or dark mode" title="Light or dark"><svg class="icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.25"/><path d="M12 3.75a8.25 8.25 0 0 1 0 16.5Z" fill="currentColor" stroke="none"/></svg></button>
+      <a class="btn btn--accent btn--sm" href="/subscribe/">Subscribe</a>
+    </div>
+  </div>
+</header>
+<nav class="tabs" aria-label="Sections">
+  <div class="tabs__inner wrap">
+    <a class="tab" href="/">Home</a>
+    <a class="tab" href="/research/">Research</a>
+    <a class="tab" href="/portfolio/">Portfolio</a>
+    <a class="tab is-active" href="/projects/" aria-current="page">Projects</a>
+    <a class="tab" href="/essays/">Essays</a>
+    <a class="tab" href="/archive/">Archive</a>
+    <a class="tab" href="/about/">About</a>
+  </div>
+</nav>
+<main id="main">
+<div class="progress" aria-hidden="true"><span data-progress></span></div>
+<article class="post">
+  <header class="post__head">
+    <div class="kicker">
+<a href="/projects/">Projects</a></div>
+    <h1 class="post__title">Hidden factor detector: what is a portfolio really exposed to?</h1>
+<p class="post__sub">Principal components, factor analysis and random-matrix tests written from scratch to find the common drivers behind asset returns, compared with economic factors, and tested on 60 years of stock data with pre-registered questions - plus a terminal below that runs on your own CSV files.</p>    <div class="byline">
+      <a class="byline__author" href="/about/">
+        <span class="mark " aria-hidden="true">RS</span>
+        <span><b>Rasmus Suonio</b><div class="meta">
+  <time datetime="2026-12-03">3 Dec 2026</time>
+  <span aria-hidden="true">·</span>
+  <span>4 min read</span>
+</div></span>
+      </a>
+      <div class="share" role="group" aria-label="Share" data-share="https://rasmuscodes.github.io/projects/hidden-factor-detector/" data-title="Hidden factor detector: what is a portfolio really exposed to?">
+  <button class="share__btn" type="button" data-copy aria-label="Copy link"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg></button>
+  <a class="share__btn" data-net="x" href="https://x.com/intent/post?url=https%3A//rasmuscodes.github.io/projects/hidden-factor-detector/&amp;text=Hidden%20factor%20detector%3A%20what%20is%20a%20portfolio%20really%20exposed%20to%3F" target="_blank" rel="noopener" aria-label="Share on X"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.17h1.7L7.4 4.74H5.58l11.09 14.43Z"/></svg></a>
+  <a class="share__btn" data-net="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//rasmuscodes.github.io/projects/hidden-factor-detector/" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C21.4 8.65 22 11 22 14.1V21h-4v-6.1c0-1.45-.03-3.32-2.02-3.32-2.03 0-2.34 1.58-2.34 3.21V21H10V9Z"/></svg></a>
+  <a class="share__btn" data-net="email" href="mailto:?subject=Hidden%20factor%20detector%3A%20what%20is%20a%20portfolio%20really%20exposed%20to%3F&amp;body=https%3A//rasmuscodes.github.io/projects/hidden-factor-detector/" aria-label="Share by email"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></a>
+</div>
+    </div>
+  </header>
+
+  <section class="sheet sheet--project" aria-label="Project summary">
+  <div class="sheet__head">
+    <div class="sheet__id">
+      <span class="pstatus pstatus--done">Done</span>
+<span class="sheet__company">Nov-Dec 2026</span>    </div>
+    <div class="sheet__files">
+<a class="file" href="https://github.com/RasmusCodes/hidden-factor-detector" target="_blank" rel="noopener"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span>Code on GitHub</span></a><a class="file" href="https://github.com/RasmusCodes/hidden-factor-detector/blob/main/reports/REPORT.md" target="_blank" rel="noopener"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span>Research report</span></a><a class="file" href="https://github.com/RasmusCodes/hidden-factor-detector/blob/main/reports/00_preregistration.md" target="_blank" rel="noopener"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span>Pre-registration</span></a><a class="file" href="https://github.com/RasmusCodes/hidden-factor-detector/blob/main/docs/linear_algebra.md" target="_blank" rel="noopener"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span>The linear algebra</span></a><a class="file" href="/apps/hidden-factor-detector/"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span>Terminal, full screen</span></a>    </div>
+  </div>
+  <dl class="sheet__facts">
+<div><dt>Out-of-sample minimum-variance risk, 5 PCA factors vs the market alone</dt><dd class="is-text">-7% volatility over 61 years (t -4.3)</dd></div><div><dt>Components stable from one year to the next</dt><dd class="is-text">Only the first (|cos| 0.97); PC3-PC5 below 0.4</dd></div><div><dt>Spreading risk across factors vs equal weighting</dt><dd class="is-text">-15% volatility, no better than risk parity</dd></div><div><dt>Browser engine vs Python</dt><dd class="is-text">294 of 294 checks match</dd></div>  </dl>
+<ul class="stack stack--sheet"><li>Python</li><li>NumPy</li><li>JavaScript</li><li>Streamlit</li></ul></section>
+
+  <figure class="post__cover"><img src="/media/hidden-factor-detector/cover.png" alt="Left, the correlations between 49 US industry portfolios from 2016 to 2026 after the market factor is removed, ordered so that related industries sit together; blocks of defensives (household products, beverages, food, tobacco, utilities), technology and industrial cyclicals stand out. Right, the eigenvalues of the correlation matrix on a log scale; four rise above the Marchenko-Pastur noise edge of 1.29 and the first, the market, carries 56% of the variance."></figure>
+
+  <div class="post__body">
+    <div class="prose">
+<p>A portfolio spread over ten sectors can still be one bet. I built a tool to find out what a portfolio is really exposed to beyond its sector labels. The linear algebra is written from scratch and checked against numpy, SciPy, scikit-learn and statsmodels: covariance estimators, Householder QR, a symmetric eigensolver, SVD, principal component analysis, the random-matrix and information criteria that count factors, varimax and promax rotations, robust PCA, maximum-likelihood and Bayesian factor analysis, and Kalman-filter dynamic factor models. On top of it sit exposure analysis, risk decomposition, the search for hidden factors left after the market and the sectors, tracking of exposures over time, portfolio construction and a historical shock simulator.</p>
+<p>The terminal below is a JavaScript port of that engine running in your browser. It opens with the 49 US industry portfolios from Ken French’s data library and a 12-industry portfolio; you can change the weights, or load your own returns and holdings as CSV files, which never leave your machine. The Research tab summarises the pre-registered tests.</p>
+<div class="hfd-wrap"><iframe id="hfd-demo" src="/apps/hidden-factor-detector/index.html?embed=1&v=2efdb3abee" title="Hidden factor detector terminal" loading="lazy"></iframe></div>
+<script>
+(function () {
+  var frame = document.getElementById("hfd-demo");
+  if (!frame) return;
+  window.addEventListener("message", function (ev) {
+    if (ev.origin !== window.location.origin || ev.source !== frame.contentWindow) return;
+    var d = ev.data || {};
+    if (d.type === "hfd-height" && d.height > 300) frame.style.height = Math.ceil(d.height) + "px";
+  });
+  function sendTheme() {
+    var t = document.documentElement.getAttribute("data-theme");
+    if (t && frame.contentWindow) frame.contentWindow.postMessage({type: "theme", theme: t}, window.location.origin);
+  }
+  frame.addEventListener("load", sendTheme);
+  new MutationObserver(sendTheme).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
+})();
+</script>
+<style>
+.hfd-wrap { width: min(1240px, calc(100vw - 32px)); position: relative; left: 50%; transform: translateX(-50%); margin: 28px 0 36px; border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; background: var(--bg); }
+.hfd-wrap iframe { display: block; width: 100%; height: 1300px; border: 0; background: transparent; }
+@media (max-width: 640px) { .hfd-wrap { width: calc(100vw - 24px); } }
+</style>
+<h2 id="what-i-found">What I found <a class="header-anchor" href="#what-i-found">#</a></h2>
+<p>The five research questions were written down and committed before any experiment code existed. The tests ran on CRSP daily returns of S&amp;P 500 members from 1962 to 2024 and on Ken French industries back to 1926. Several of my predictions were wrong, and they are reported in the same detail as the rest.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How many factors are meaningful?</td>
+<td>It depends on the job. The strictest criteria find 1-2, random-matrix and permutation tests 7-9. For forecasting risk, a 5-factor covariance cuts the out-of-sample volatility of a minimum-variance portfolio by 7% against the market alone (61 years, t = -4.3), and gains continue to about 13 factors; long-only portfolios gain little beyond 5-7. Only about 3 of the top 10 components are explained by standard economic factors.</td>
+</tr>
+<tr>
+<td>How stable are the components?</td>
+<td>The first, the market, is fixed from year to year (</td>
+</tr>
+<tr>
+<td>Can latent factors predict drawdowns?</td>
+<td>Barely. Concentration measures pass the pre-registered test in the industry data (I predicted they would not), but the gain is 0.27% of explained variance, no era is significant on its own, the stock-level version adds nothing, and large drawdown months are not detected better.</td>
+</tr>
+<tr>
+<td>Does factor-based diversification lower realised risk?</td>
+<td>Against equal weighting, yes: spreading risk across principal factors cuts volatility by 15% on stocks and 20% on industries. But minimum variance is lower still, plain risk parity does as well on stocks, the book turns over ten times a year, and in 1980-1999 it was riskier than equal weight.</td>
+</tr>
+<tr>
+<td>How sensitive is all this to the period?</td>
+<td>The factor structure strengthened: the market’s share of stock variance rose from 17% in 1963-79 to 36% in 2013-24, and the number of useful factors rose with it. The count and stability results hold in every era; the diversification result on stocks does not.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A case study on today’s S&amp;P 500 looked for an AI-infrastructure factor hidden across sectors. After the market and the 11 GICS sectors are removed, the largest residual factor of 2023-2026 joins regional banks with AI hardware, and the second joins power producers and grid builders (Vertiv, Quanta, Vistra, EMCOR, Eaton, Constellation, NRG) with insurers and pipelines. The correlation with a basket of AI-infrastructure stocks rose from 0.1-0.4 before 2021 to 0.5-0.65 since mid-2024, but stayed below the 0.6 I had pre-registered for 2023-2026, so that test failed. A 20-stock portfolio spread over nine sectors carried a power-demand beta of 0.27 (t = 17).</p>
+<h2 id="data">Data <a class="header-anchor" href="#data">#</a></h2>
+<p>CRSP daily stock returns come through WRDS and are licensed, so only aggregate results are published. The factors come from Ken French’s data library, the Federal Reserve’s Treasury zero curve and FRED; the present-day stock panel and theme baskets from public price data, used only to describe today’s exposures, because a list of current index members is biased by survivorship. The terminal ships only Ken French data, the Treasury factor and aggregate research results.</p>
+<h2 id="how-it-is-built">How it is built <a class="header-anchor" href="#how-it-is-built">#</a></h2>
+<p>A Python package (<code>hfd</code>) with the engine, the portfolio layer (CSV import, exposures, dynamics, an ADMM quadratic-programming solver, six portfolio constructions with costs and constraints, a backtester with delistings) and the experiments, plus a Streamlit dashboard. The browser terminal is a JavaScript port of the parts it needs, checked against the Python on the same data (294 checks). The repository documents the linear algebra and the economic reading of the factors.</p>
+<h2 id="limits">Limits <a class="header-anchor" href="#limits">#</a></h2>
+<ul>
+<li>Stock-level research ends in 2024 and covers S&amp;P 500 members only.</li>
+<li>The AI-infrastructure and power baskets were named with hindsight; the 2017-2019 placebo window is the guard against that, and it held.</li>
+<li>Statistical components are only defined up to rotation; beyond the first two, interpret rotated factors or whole subspaces rather than single eigenvectors.</li>
+<li>Nothing here is a trading signal.</li>
+</ul>
+
+    </div>
+  </div>
+
+  <footer class="post__foot">
+    <div class="tags"><a class="tag" href="/tags/factor-models/">factor models</a><a class="tag" href="/tags/pca/">pca</a><a class="tag" href="/tags/portfolio-risk/">portfolio risk</a><a class="tag" href="/tags/linear-algebra/">linear algebra</a><a class="tag" href="/tags/python/">python</a><a class="tag" href="/tags/javascript/">javascript</a></div>
+    <div class="post__share"><span class="label">Share</span><div class="share" role="group" aria-label="Share" data-share="https://rasmuscodes.github.io/projects/hidden-factor-detector/" data-title="Hidden factor detector: what is a portfolio really exposed to?">
+  <button class="share__btn" type="button" data-copy aria-label="Copy link"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg><span>Copy link</span></button>
+  <a class="share__btn" data-net="x" href="https://x.com/intent/post?url=https%3A//rasmuscodes.github.io/projects/hidden-factor-detector/&amp;text=Hidden%20factor%20detector%3A%20what%20is%20a%20portfolio%20really%20exposed%20to%3F" target="_blank" rel="noopener" aria-label="Share on X"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.17h1.7L7.4 4.74H5.58l11.09 14.43Z"/></svg></a>
+  <a class="share__btn" data-net="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//rasmuscodes.github.io/projects/hidden-factor-detector/" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C21.4 8.65 22 11 22 14.1V21h-4v-6.1c0-1.45-.03-3.32-2.02-3.32-2.03 0-2.34 1.58-2.34 3.21V21H10V9Z"/></svg></a>
+  <a class="share__btn" data-net="email" href="mailto:?subject=Hidden%20factor%20detector%3A%20what%20is%20a%20portfolio%20really%20exposed%20to%3F&amp;body=https%3A//rasmuscodes.github.io/projects/hidden-factor-detector/" aria-label="Share by email"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></a>
+</div></div>
+
+    <section class="cta">
+      <span class="mark mark--lg" aria-hidden="true">RS</span>
+      <h2>Rasmus Suonio</h2>
+      <p>New research and essays by email. No spam, and you can unsubscribe at any time.</p>
+      <div class="subscribe subscribe--rss">
+  <a class="btn btn--accent" href="/feed.xml"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8"/><path d="M5 4a15 15 0 0 1 15 15"/><circle cx="6" cy="18" r="1.2"/></svg><span>Follow via RSS</span></a>
+</div>
+
+    </section>
+
+    <nav class="pager" aria-label="More projects">
+<a class="pager__item" href="/projects/hawkes-detective/"><span>Previous</span><b>Hawkes Market Detective: do market events trigger more events?</b></a><a class="pager__item pager__item--next" href="/projects/optimal-execution/"><span>Next</span><b>How should you buy $50,000 of an illiquid stock?</b></a>    </nav>
+  </footer>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand">
+      <span class="mark mark--sm" aria-hidden="true">RS</span>
+      <div><strong>Rasmus Suonio</strong><span>Investment research, quant projects and portfolio notes.</span></div>
+    </div>
+    <nav class="site-footer__nav" aria-label="Footer">
+<a href="/research/">Research</a><a href="/portfolio/">Portfolio</a><a href="/projects/">Projects</a><a href="/essays/">Essays</a><a href="/archive/">Archive</a><a href="/about/">About</a>      <a href="/subscribe/">Subscribe</a>
+      <a href="/feed.xml">RSS</a>
+      <a href="https://github.com/RasmusCodes" rel="me noopener" target="_blank">GitHub</a>
+    </nav>
+    <p class="site-footer__legal">© 2026 Rasmus Suonio. Nothing on this site is investment advice. I am not a licensed financial adviser, and I may hold positions in securities I write about.</p>
+  </div>
+</footer>
+<script src="/static/js/site.js?v=760444fd" defer></script>
+</body>
+</html>
