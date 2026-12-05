@@ -1532,7 +1532,7 @@ const data_1 = require("../data");
 const ui_1 = require("../components/ui");
 const QUESTIONS = [
     { id: "RQ1", q: "How many observations are needed to identify a tendency?", exps: ["RQ1-REAL", "RQ1-SYN"], tab: "real" },
-    { id: "RQ2", q: "When does a hidden-Markov model beat static opponent statistics?", exps: ["RQ2-REAL", "RQ2-SYN", "EXP-HYBRID", "REP-HYBRID-50NL", "REP-DECOMP-50NL"], tab: "lab" },
+    { id: "RQ2", q: "When does a hidden-Markov model beat static opponent statistics?", exps: ["RQ2-REAL", "RQ2-SYN", "EXP-HYBRID", "REP-HYBRID-50NL", "REP-DECOMP-50NL", "EXP-FIXED-SHARE"], tab: "lab" },
     { id: "RQ3", q: "How quickly should an opponent model adapt?", exps: ["RQ3-REAL", "RQ3-SYN", "EXP-TILT"], tab: "lab" },
     { id: "RQ4", q: "How do we avoid over-fitting to small samples?", exps: ["RQ4-REAL", "RQ4-SYN", "PLU-SHOWDOWN"], tab: "real" },
     { id: "RQ5", q: "Can exploitative strategies earn more than a baseline against simulated opponents?", exps: ["RQ5-SYN"], tab: "strategy" },
@@ -1650,6 +1650,152 @@ function ProfileCard({ d, player }) {
                     { key: "raw", label: "raw", num: true, render: (r) => (0, data_1.pct)(r.raw) }, { key: "mean", label: "posterior", num: true, render: (r) => (0, data_1.pct)(r.mean) },
                     { key: "ci", label: "90% interval", num: true, render: (r) => `${(0, data_1.pct)(r.lo)} – ${(0, data_1.pct)(r.hi)}` }, { key: "weight", label: "own weight", num: true, render: (r) => (0, data_1.pct)(r.weight, 0) }] })),
         react_1.default.createElement(ui_1.Legend, { items: [["player (posterior, 90% interval)", "var(--s1)"], ["pool mean", "var(--muted)"]] })));
+}
+// EXP-FIXED-SHARE: the checks drawn in the chart (the rest are in the tables)
+const FS_DRAWN = ["as tested", "HMMs swapped", "thinned histories", "states fitted as fixed types"];
+const shareCi = (v, c) => v === null || v === undefined ? "–" : (react_1.default.createElement("span", null,
+    (0, data_1.pct)(v, 0),
+    c && react_1.default.createElement(react_1.default.Fragment, null,
+        react_1.default.createElement("br", null),
+        react_1.default.createElement("span", { style: { fontSize: 11, color: "var(--muted)" } },
+            (0, data_1.pct)(c[0], 0),
+            " to ",
+            (0, data_1.pct)(c[1], 0)))));
+const fsLow = (r) => String(r.players_from).startsWith("$0.10");
+const fsLabel = (r) => {
+    const who = fsLow(r) ? "$0.10/$0.25" : String(r.players_from).replace(", ", " ");
+    if (r.group === "as tested")
+        return `as tested · ${who}`;
+    if (r.group === "HMMs swapped")
+        return `other stake's states · ${who}`;
+    if (r.group === "states fitted as fixed types")
+        return `states fitted as types · ${who}`;
+    if (r.group === "thinned histories")
+        return `${String(r.detail).split(" ")[0]} of hands kept · ${String(r.detail).split(", ")[1] ?? ""}`;
+    return `${r.group} · ${who} · ${r.detail}`;
+};
+const FS_COLS = [
+    { key: "group", label: "check" },
+    { key: "players_from", label: "players scored" },
+    { key: "hmm_from", label: "states from" },
+    { key: "detail", label: "detail" },
+    { key: "hybrid_minus_static", label: "hybrid minus static", num: true, render: (r) => withCi(r.hybrid_minus_static, r.hybrid_ci95) },
+    { key: "fixed_minus_static", label: "fixed type minus static", num: true, render: (r) => withCi(r.fixed_minus_static, r.fixed_ci95) },
+    { key: "switching_minus_fixed", label: "switching minus fixed type", num: true, render: (r) => withCi(r.switching_minus_fixed, r.switching_minus_fixed_ci95) },
+    { key: "share_fixed", label: "share kept by the fixed type", num: true, render: (r) => shareCi(r.share_fixed, r.share_ci95) },
+];
+function FixedSharePanel({ d }) {
+    const fs = d.fixed_share;
+    const rec = d.records["EXP-FIXED-SHARE"];
+    if (!fs || fs.shares.length === 0 || !rec)
+        return null;
+    const listed = fs.shares.filter((r) => FS_DRAWN.includes(r.group) && (r.group !== "states fitted as fixed types" || String(r.detail).startsWith("rho 0.5")));
+    // a share means nothing where the fixed type is worse than static: such rows stay in the table only
+    const drawn = listed.filter((r) => r.fixed_minus_static < 0);
+    const left = listed.filter((r) => !(r.fixed_minus_static < 0));
+    const labels = drawn.map(fsLabel);
+    const m = (rec.metrics ?? {});
+    const p = (v) => (typeof v === "number" ? (0, data_1.pct)(v, 0) : "–");
+    const n4 = (v) => (typeof v === "number" ? Math.abs(v).toFixed(4) : "–");
+    const pts = (k) => (typeof m[k] === "number" ? (0, data_1.signed)(100 * m[k], 0) : "–");
+    const xlo = Math.min(0, ...drawn.map((r) => r.share_ci95[0])) - 0.05;
+    const xhi = Math.max(1, ...drawn.map((r) => r.share_ci95[1])) + 0.05;
+    const trace = (c, low) => {
+        const rows = drawn.filter((r) => fsLow(r) === low);
+        const color = low ? c.series[0] : c.series[1];
+        return {
+            type: "scatter", mode: "markers", name: low ? "$0.10/$0.25 players" : "$0.25/$0.50 players",
+            x: rows.map((r) => r.share_fixed), y: rows.map(fsLabel),
+            error_x: { type: "data", symmetric: false, array: rows.map((r) => r.share_ci95[1] - r.share_fixed),
+                arrayminus: rows.map((r) => r.share_fixed - r.share_ci95[0]), color, thickness: 2, width: 0 },
+            marker: { size: 10, color, line: { color: c.surface, width: 2 } },
+            text: rows.map((r) => `95% CI ${(0, data_1.pct)(r.share_ci95[0], 0)} to ${(0, data_1.pct)(r.share_ci95[1], 0)}; ${r.players} players, ${Number(r.test_decisions).toLocaleString()} test decisions`),
+            hovertemplate: "%{y}: %{x:.0%}<br>%{text}<extra></extra>",
+        };
+    };
+    return (react_1.default.createElement("div", { style: { marginTop: 14 } },
+        react_1.default.createElement(ui_1.Panel, { title: "Why one fixed state kept less of the gain at $0.10/$0.25", sub: react_1.default.createElement("span", null,
+                "Exploratory: designed after the H7-H9 result, not pre-registered. Share of the hybrid's gain over the static model that one fixed state per player keeps, with 95% intervals that resample players. ",
+                react_1.default.createElement(ui_1.KindBadge, { kind: "historical-oos" })) },
+            react_1.default.createElement("p", { className: "ps", style: { margin: "2px 0 8px" } }, rec.headline),
+            react_1.default.createElement(ui_1.Plot, { height: 70 + drawn.length * 28, deps: [d], data: (c) => [trace(c, true), trace(c, false)], layout: (c) => ({
+                    xaxis: { range: [xlo, xhi], tickformat: ".0%", title: { text: "share of the hybrid's gain kept by one fixed state per player" }, zeroline: false },
+                    yaxis: { type: "category", categoryorder: "array", categoryarray: labels, autorange: "reversed", automargin: true },
+                    shapes: [0, 1].map((x) => ({ type: "line", x0: x, x1: x, yref: "paper", y0: 0, y1: 1, line: { color: c.axis, width: 1 } })),
+                    margin: { l: 10, r: 18, t: 6, b: 44 }, showlegend: false, hovermode: "closest",
+                }) }),
+            react_1.default.createElement(ui_1.Legend, { items: [["$0.10/$0.25 players", "var(--s1)"], ["$0.25/$0.50 players", "var(--s2)"]] }),
+            left.length > 0 && (react_1.default.createElement("p", { className: "note" },
+                "Not drawn: ",
+                left.map(fsLabel).join("; "),
+                ". There the fixed type was worse than the static model, so a share of the gain means nothing; the table has the differences.")),
+            react_1.default.createElement("p", { className: "ps", style: { margin: "6px 0 8px" } },
+                "Reading (exploratory). Against 7-18 July the gap is clear: ",
+                pts("share_diff_25_minus_w23"),
+                " points (95% CI",
+                " ",
+                pts("share_diff_25_minus_w23_ci_lo"),
+                " to ",
+                pts("share_diff_25_minus_w23_ci_hi"),
+                "). Against 1-6 July, with 33 players, it is not: ",
+                pts("share_diff_25_minus_w1"),
+                " points (",
+                pts("share_diff_25_minus_w1_ci_lo"),
+                " to ",
+                pts("share_diff_25_minus_w1_ci_hi"),
+                "). The gap is in the pooling part: one fixed state gains ",
+                n4(m.pooling_25),
+                " nats per decision over static at $0.10/$0.25 against",
+                " ",
+                n4(m.pooling_w23),
+                " on 7-18 July, while switching adds about the same at both (",
+                n4(m.switching_25),
+                " and ",
+                n4(m.switching_w23),
+                "). Two things go with a small pooling part. Long histories: $0.10/$0.25 players have about twice as many decisions each before the test days. Keeping 40% of their hands raises the share to ",
+                p(m.thin40_share_mean),
+                ", keeping 20% to ",
+                p(m.thin20_share_mean),
+                ", and within each stake the players with the longest histories gain least from the fixed type. A likely reason, not tested directly: one fixed state shifts every decision the same way, and a long history already shows that shift in the player's own statistics. The tilt: \u03C1 = 0.5 was chosen on validation for the switching hybrid. Chosen for the fixed type it is 0.25 at both stakes, and one fixed state then keeps ",
+                p(m.rho_share_25),
+                " of the gain at $0.10/$0.25 and ",
+                p(m.rho_share_w23),
+                " on 7-18 July. The ",
+                p(m.share_fixed_25),
+                " itself is fragile: with the HMM refitted from two other EM seeds it was ",
+                p(m.seed_share_25_min),
+                " and ",
+                p(m.seed_share_25_max),
+                "."),
+            react_1.default.createElement(ui_1.Table, { rows: listed, cols: FS_COLS }),
+            react_1.default.createElement(ui_1.TableView, { rows: fs.shares, cols: FS_COLS, label: "Every check, including other EM seeds and rho chosen on validation" }),
+            react_1.default.createElement(ui_1.TableView, { rows: fs.history, label: "Players split into thirds by their decisions before the test days", cols: [
+                    { key: "stake", label: "players" }, { key: "third", label: "third", num: true, digits: 0 },
+                    { key: "players", label: "players", num: true, digits: 0 },
+                    { key: "pre_test_decisions_median", label: "decisions before the test days (median)", num: true, digits: 0 },
+                    { key: "fixed_minus_static", label: "fixed type minus static", num: true, render: (r) => withCi(r.fixed_minus_static, r.fixed_ci95) },
+                    { key: "switching_minus_fixed", label: "switching minus fixed type", num: true, render: (r) => withCi(r.switching_minus_fixed, r.switching_minus_fixed_ci95) },
+                    { key: "share_fixed", label: "share kept by the fixed type", num: true, render: (r) => shareCi(r.share_fixed, r.share_ci95) }
+                ] }),
+            react_1.default.createElement(ui_1.TableView, { rows: fs.differences, label: "Differences between the stakes", cols: [
+                    { key: "comparison", label: "comparison" },
+                    { key: "share_fixed", label: "share kept", num: true, render: (r) => react_1.default.createElement("span", null,
+                            (0, data_1.signed)(100 * r.share_fixed, 0),
+                            " points",
+                            react_1.default.createElement("br", null),
+                            react_1.default.createElement("span", { style: { fontSize: 11, color: "var(--muted)" } },
+                                (0, data_1.signed)(100 * r.share_fixed_ci95[0], 0),
+                                " to ",
+                                (0, data_1.signed)(100 * r.share_fixed_ci95[1], 0))) },
+                    { key: "fixed_minus_static", label: "fixed type minus static", num: true, render: (r) => withCi(r.fixed_minus_static, r.fixed_minus_static_ci95) },
+                    { key: "switching_minus_fixed", label: "switching minus fixed type", num: true, render: (r) => withCi(r.switching_minus_fixed, r.switching_minus_fixed_ci95) }
+                ] }),
+            react_1.default.createElement(ui_1.TableView, { rows: fs.structure, label: "How much of each HMM's state signal lies between players", cols: [
+                    { key: "hmm", label: "HMM" }, { key: "players", label: "players", num: true, digits: 0 },
+                    { key: "between_player_share", label: "between-player share", num: true, render: (r) => (0, data_1.pct)(r.between_player_share, 0) },
+                    { key: "modal_state_share", label: "time in a player's main state", num: true, render: (r) => (0, data_1.pct)(r.modal_state_share, 0) },
+                    { key: "median_expected_duration_hands", label: "median state duration (hands)", num: true, digits: 0 }
+                ] }))));
 }
 function RealInner({ d, plu }) {
     const [stat, setStat] = react_1.default.useState("vpip");
@@ -1785,6 +1931,7 @@ function RealInner({ d, plu }) {
                         { key: "share_of_gain", label: "share of the gain kept", num: true, render: (r) => withShare(r.share_of_gain, r.share_ci95) },
                         { key: "players", label: "players", num: true, digits: 0 }
                     ] }))))),
+        react_1.default.createElement(FixedSharePanel, { d: d }),
         react_1.default.createElement("h3", null, "The hidden states the HMM found in real players"),
         react_1.default.createElement("div", { className: "grid g2" },
             react_1.default.createElement(ui_1.Panel, { title: `States of the selected model (${tl?.model ?? ""})`, sub: "Family-level frequencies of each state and how long it lasts once entered. Labels are relative to the pool and describe behaviour, not people." },
