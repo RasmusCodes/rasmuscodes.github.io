@@ -578,6 +578,363 @@ platform; and the terminal above in plain JavaScript with Plotly, running the sa
 <li>The valuation shows how outcome uncertainty carries into value through explicit, editable assumptions. It is not a price target.</li>
 <li>Trading costs are quoted half-spreads plus 2 basis points, the hedge against the index is assumed to be free, and capacity was not tested.</li>
 </ul>
+]]></content:encoded></item><item><title>Netflix: the share price assumes its prices only keep up with inflation</title><link>https://rasmuscodes.github.io/research/netflix-investment-memo/</link><guid isPermaLink="true">https://rasmuscodes.github.io/research/netflix-investment-memo/</guid><pubDate>Tue, 01 Dec 2026 12:00:00 +0000</pubDate><description>BUY with a target of $77.76, the probability-weighted DCF value (+27% from the 1 December close of $61.02). At $61.02 the market implies every future price increase is 35% of the size on my list, which follows the 2014-26 record: US Standard at $25.20 by September 2034, against $34.99.</description><category>media</category><category>streaming</category><category>valuation</category><content:encoded><![CDATA[<p><em>Brief for the Wharton Investment and Trading Group’s TMT committee, 1 December 2026, on version 7 of my model. Prices at the 1 December 2026 close; per-share figures after the 10-for-1 split of November 2025. This replaces version 2 of 17 November (BUY, target $71 at $60.75); see <a href="#what-changed-since-version-2">what changed</a>.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Snapshot</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Recommendation</strong></td>
+<td><strong>BUY</strong></td>
+</tr>
+<tr>
+<td><strong>Price (1-Dec-2026 close)</strong></td>
+<td>$61.02</td>
+</tr>
+<tr>
+<td><strong>Price target</strong></td>
+<td><strong>$77.76</strong>, the probability-weighted DCF value: +27%, against a BUY threshold of +15%</td>
+</tr>
+<tr>
+<td><strong>Bear / Base / Bull</strong></td>
+<td>$44.76 / $75.09 / $116.09 (the DCF value of each case), weighted 25/50/25 at one 9.70% WACC</td>
+</tr>
+<tr>
+<td><strong>Skew</strong></td>
+<td>The upside to the bull case is 3.4 times the downside to the bear</td>
+</tr>
+<tr>
+<td><strong>What the price implies</strong></td>
+<td>Any one of: every future price increase at 35% of the size on my list; international members falling from 251M to 223M by 2035; an 11.2% cost of capital</td>
+</tr>
+<tr>
+<td><strong>What would make me downgrade</strong></td>
+<td>A US step under ~5%, or none by February 2028; US churn above 2.5% for four months after a step; international members falling in a year, excluding currency; a cost of capital above ~11%</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="recent-price-movement">Recent price movement <a class="header-anchor" href="#recent-price-movement">#</a></h2>
+<figure class="figure" id="exhibit-1"><img src="https://rasmuscodes.github.io/media/netflix-investment-memo/v7_01_price_events.png" alt="Line chart of the NFLX daily close from December 2024 to December 2026 against the S&amp;P 500 rebased to NFLX, with thirteen numbered moves explained in a key below the chart" loading="lazy" decoding="async"><figcaption>Exhibit 1. NFLX daily close and the S&amp;P 500 (SPY) rebased to NFLX on 2-Dec-2024; numbered moves explained in the key. Other moves of 4.5% or more either moved with the market (the April-2025 tariff sell-off and rebound) or had no single company cause I could verify.</figcaption></figure>
+<ul>
+<li><strong>$61.02: down 35% this year and 44% over twelve months</strong>, while the S&amp;P 500 (SPY) is up 8.4% this year. The stock is 54% below its all-time high ($133.91 at the close on 30 June 2025). Over two years it is down 32%; SPY is up 22%.</li>
+<li><strong>Earnings days did most of the damage.</strong> The stock fell the day after each of the last six prints (Q2-25 to Q3-26: −5%, −10%, −2%, −10%, −7%, −5%; <a href="#exhibit-11">Exhibit 11</a>). Those six days alone compound to −34%. The stock is down 52% since the day before the Q2-25 print, so six trading days account for over half of the fall (56% in log terms).</li>
+<li><strong>The Warner Bros. Discovery (WBD) bid</strong> cost 15% between 2 and 10 December 2025, as Netflix agreed a deal and Paramount went hostile. The stock got 14% back in one day on 27 February 2026, when Netflix walked away with a $2.8B break fee.</li>
+<li><strong>Down 11% since the Q3 print</strong> (SPY −4%), as brokers downgraded (Needham, Wolfe) and cut targets. It closed at a 52-week low of $56.73 on 20 November and has since recovered 8%.</li>
+<li><strong>This is a Netflix problem, not a sector one.</strong> This year Disney is up 15%, Amazon 14% and Spotify 8%; Alphabet (YouTube) is down 4% and Comcast 10% (<a href="#exhibit-2">Exhibit 2</a>).</li>
+</ul>
+<figure class="figure" id="exhibit-2"><img src="https://rasmuscodes.github.io/media/netflix-investment-memo/v7_02_peers.png" alt="Bar chart of the share price change in 2026 for Netflix, Comcast, Alphabet, Spotify, Amazon, Disney, the S&amp;P 500 and the Nasdaq-100" loading="lazy" decoding="async"><figcaption>Exhibit 2. Share price change in 2026 to 1-Dec (price only)</figcaption></figure>
+<h3 id="short-interest">Short interest <a class="header-anchor" href="#short-interest">#</a></h3>
+<figure class="figure" id="exhibit-3"><img src="https://rasmuscodes.github.io/media/netflix-investment-memo/v7_03_short_interest.png" alt="Chart of NFLX short interest in millions of shares and days to cover, by FINRA settlement date, over two years" loading="lazy" decoding="async"><figcaption>Exhibit 3. NFLX short interest and days to cover (FINRA). The split-week report of 14-Nov-2025 is left out.</figcaption></figure>
+<ul>
+<li><strong>90.3M shares were short on 13 November: 2.2% of shares outstanding and 2.4 days of average volume</strong> (FINRA). Days to cover has ranged from 1.1 to 3.6 over two years (median 2.0).</li>
+<li><strong>Short interest is up 49% from its low</strong> (60.5M shares, 1.5%, on 15 October 2025), while the price has fallen 49% since that date.</li>
+<li><strong>Peak:</strong> 104.1M shares (2.5%) on 30 June 2026, two weeks before the Q2-26 print. Shorts covered after the stock fell 7% on the print, down to 92.2M by 31 July.</li>
+<li><strong>After the Q3 print:</strong> shorts added again, from 86.0M (15 October) to 91.6M (30 October). The 13-November reading of 90.3M is close to that level.</li>
+<li><strong>What it means for the call:</strong> positioning is not stretched either way. At 2.2% of shares, short sellers are a small part of the shareholder base; the 54% fall is long holders re-rating the stock, not a crowded short. A squeeze is not part of my case. A move above the June peak into the January print would tell me the bear case is gaining followers (see <a href="#what-i-am-monitoring-and-what-would-change-my-view">what I am monitoring</a>).</li>
+</ul>
+<h2 id="expectations">Expectations <a class="header-anchor" href="#expectations">#</a></h2>
+<ul>
+<li><strong>Company guidance for 2026:</strong>
+<ul>
+<li>revenue ~$51.1B (+13%), operating margin 31.5%;</li>
+<li>free cash flow ~$12.0B (cut from $12.5B), ad revenue ~$2.7B (cut from ~$3.0B);</li>
+<li>Q4: revenue $13.44B, margin 26%, EPS $0.67;</li>
+<li>no 2027 guidance until January; management aims for double-digit revenue growth, a higher margin and more free cash flow.</li>
+</ul>
+</li>
+<li><strong>Street (17 November):</strong> 2027 revenue $56.6B (+10.7%) and EPS $3.77; 2028 EPS $4.50; 2027 ad revenue ~$4.0B (Guggenheim). Mean price target $84.76 (median $82, range $57-126).</li>
+<li><strong>My Base case is below the Street</strong> (<a href="#exhibit-4">Exhibit 4</a>): 2027 revenue $54.9B (+7.4%; 3% below), 2027 EPS $3.49 (7% below), 2028 EPS $4.09 (9% below) and 2027 ad revenue $3.4B (16% below).</li>
+</ul>
+<figure class="figure" id="exhibit-4"><img src="https://rasmuscodes.github.io/media/netflix-investment-memo/v7_04_street_vs_base.png" alt="Bar chart comparing Street consensus with my Base case for 2027 revenue, 2027 and 2028 EPS and 2027 ad revenue" loading="lazy" decoding="async"><figcaption>Exhibit 4. Street consensus (17-Nov; 2027 ads: Guggenheim) vs my Base case</figcaption></figure>
+<ul>
+<li><strong>What the price assumes:</strong> 16.2x 2027 consensus EPS. On my model, $61.02 needs any one of these:
+<ul>
+<li>every future price increase at 35% of the size on my list. US Standard would only reach $25.20 by September 2034 (+2.8% a year), against $34.99 (+6.8% a year) on my list, which follows the 2014-26 record (<a href="#exhibit-5">Exhibit 5</a>);</li>
+<li>international members falling from 251M to 223M by 2035 (my Base case: 370M);</li>
+<li>an 11.2% cost of capital (mine: 9.7%).</li>
+</ul>
+</li>
+</ul>
+<figure class="figure" id="exhibit-5"><img src="https://rasmuscodes.github.io/media/netflix-investment-memo/v7_05_us_price_path.png" alt="Step chart of the US Standard plan price: the 2014-26 record, my Base list to $34.99 and the list the share price implies, to $25.20" loading="lazy" decoding="async"><figcaption>Exhibit 5. US Standard plan price: the 2014-26 record, my Base list, and the list the $61.02 price implies</figcaption></figure>
+<h2 id="key-debates">Key debates <a class="header-anchor" href="#key-debates">#</a></h2>
+<figure class="figure" id="exhibit-6"><img src="https://rasmuscodes.github.io/media/netflix-investment-memo/v7_06_tv_share.png" alt="Line chart of YouTube's and Netflix's monthly shares of US TV time from Nielsen's The Gauge" loading="lazy" decoding="async"><figcaption>Exhibit 6. Share of US TV time, YouTube vs Netflix (Nielsen, The Gauge)</figcaption></figure>
+<figure class="figure" id="exhibit-7"><img src="https://rasmuscodes.github.io/media/netflix-investment-memo/v7_07_churn_spike.png" alt="Chart of US monthly churn around a price rise: Antenna's measurement for January 2025 and my model's step in August 2027" loading="lazy" decoding="async"><figcaption>Exhibit 7. US monthly churn around a price rise: Antenna (January 2025) and my model (August 2027)</figcaption></figure>
+<ol>
+<li><strong>Engagement vs YouTube.</strong>
+<ul>
+<li>YouTube has 15.8% of US TV time against Netflix’s 7.7% (August 2026). In May 2025 the shares were 12.5% and 7.5% (<a href="#exhibit-6">Exhibit 6</a>).</li>
+<li>View hours grew 2% in H1-26 while members grew about 6%.</li>
+<li>Bears (Wells Fargo, HSBC, Needham) see the share loss as structural. Bulls see a gap in the content slate that the new chief content officer, Peter Rice, can fix.</li>
+<li><em>My view:</em> this is the bear’s best point. I already model hours per member falling 3% in 2027.</li>
+</ul>
+</li>
+<li><strong>Pricing power with no US member growth.</strong>
+<ul>
+<li>Antenna measured no US net additions in any month of 2026 through September.</li>
+<li>Yet the March step (Standard $17.99 → $19.99) went through. US &amp; Canada revenue grew 11% in Q3, and Netflix said members reacted as they had to past increases.</li>
+<li><em>My view:</em> the record continues. The next step takes Standard to $21.99 in August 2027. In that month I model US churn rising from 1.8% to 3.4%, a bigger jump than Antenna measured after the January-2025 rise (<a href="#exhibit-7">Exhibit 7</a>).</li>
+</ul>
+</li>
+<li><strong>Advertising.</strong>
+<ul>
+<li>The 2026 ad outlook was cut to $2.7B.</li>
+<li>Netflix sells 2.4 ad minutes an hour against 8 at Hulu, and the upfront CPM is ~$26.</li>
+<li><em>My view:</em> I model $3.4B for 2027 against the Street’s $4.0B. The call does not need ads.</li>
+</ul>
+</li>
+<li><strong>2027 growth.</strong>
+<ul>
+<li>The Street has 10.7%; Needham expects single digits.</li>
+<li><em>My view:</em> 7.4%. My price lists have no international step until 2028, and the dollar has strengthened. The January guide is the test.</li>
+</ul>
+</li>
+<li><strong>M&amp;A.</strong>
+<ul>
+<li>The WBD bid cost the stock 15% in a week, and walking away added 14% in a day. Deal worries (Roku, Lionsgate) hit it again in June (<a href="#exhibit-1">Exhibit 1</a>).</li>
+<li><em>My view:</em> I value Netflix as it is, with no acquisitions. A large deal is a risk to the target, not part of it.</li>
+</ul>
+</li>
+</ol>
+<h2 id="house-view">House view <a class="header-anchor" href="#house-view">#</a></h2>
+<figure class="figure" id="exhibit-8"><img src="https://rasmuscodes.github.io/media/netflix-investment-memo/v7_08_case_values.png" alt="Bar chart of the DCF value of the Bear, Base and Bull cases and the probability-weighted target, against the 1 December price" loading="lazy" decoding="async"><figcaption>Exhibit 8. DCF value by case and the probability-weighted target, vs the 1-Dec price</figcaption></figure>
+<figure class="figure" id="exhibit-9"><img src="https://rasmuscodes.github.io/media/netflix-investment-memo/v7_09_pillars.png" alt="Waterfall chart of the Base-case value: Netflix with none of the three pillars, then pricing power, international growth and AI" loading="lazy" decoding="async"><figcaption>Exhibit 9. What each pillar adds to the Base-case value, $ a share</figcaption></figure>
+<p><strong>BUY, price target $77.76 (+27%).</strong> The target is the probability-weighted DCF: Bear $44.76, Base $75.09 and Bull $116.09, weighted 25/50/25 at one 9.70% WACC. The upside to the bull case is 3.4 times the downside to the bear.</p>
+<ul>
+<li><strong>Pricing power (+$12.88 a share).</strong> I keep the 2014-26 record as a price list. US Standard goes to $21.99 (August 2027) → $23.99 → $26.99 → $28.99 → $31.99 → $34.99 (September 2034). If prices only kept up with inflation, the stock would be worth $60.23, about the $61.02 share price.</li>
+<li><strong>International households (+$9.85).</strong> Members outside the US &amp; Canada grow from 251M to 370M by 2035, mostly because broadband homes there grow from 758M to 1.02B.</li>
+<li><strong>AI (+$2.61).</strong> It lowers content cost (a net $1.2B a year by 2035) and churn.</li>
+<li><strong>My 2027-28 numbers are below the Street.</strong> The call needs Netflix to keep its pricing record, not to beat estimates.</li>
+<li><strong>Positioning is neutral.</strong> Short interest is 2.2% of shares, so neither a squeeze nor heavy shorting is part of the case.</li>
+</ul>
+<h2 id="earnings-q3-26-reported-20-october-2026">Earnings: Q3-26 (reported 20 October 2026) <a class="header-anchor" href="#earnings-q3-26-reported-20-october-2026">#</a></h2>
+<figure class="figure" id="exhibit-10"><img src="https://rasmuscodes.github.io/media/netflix-investment-memo/v7_10_q3_kpis.png" alt="Chart of Q3-26 results and guidance against consensus, and the 2026 ad outlook against the previous outlook" loading="lazy" decoding="async"><figcaption>Exhibit 10. Q3-26: reported and guided vs consensus (2026 ad outlook vs the previous outlook)</figcaption></figure>
+<figure class="figure" id="exhibit-11"><img src="https://rasmuscodes.github.io/media/netflix-investment-memo/v7_11_print_reactions.png" alt="Bar chart of the close-to-close move of NFLX and SPY on the first trading day after each of the last eight prints" loading="lazy" decoding="async"><figcaption>Exhibit 11. Close-to-close move on the first trading day after each print, NFLX vs SPY</figcaption></figure>
+<h3 id="key-kpi-beats-and-misses-vs-consensus-and-my-view-and-why">Key KPI beats and misses vs consensus and my view, and why <a class="header-anchor" href="#key-kpi-beats-and-misses-vs-consensus-and-my-view-and-why">#</a></h3>
+<p>“My view” is my current model, built after this print.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>KPI</th>
+<th>Reported / guided</th>
+<th>Consensus</th>
+<th>Result</th>
+<th>My view, and why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q3 revenue</td>
+<td>$12.87B (+12% year on year; +11% excluding currency)</td>
+<td>$12.87B</td>
+<td>In line</td>
+<td>Led by pricing: US &amp; Canada +11% after the March step, Latin America +17%. Supports my pricing thesis</td>
+</tr>
+<tr>
+<td>Q3 operating margin</td>
+<td>34.6% (28.2% a year ago)</td>
+<td>—</td>
+<td>Beat on timing</td>
+<td>Netflix said expenses shifted into Q4. I keep 2026 at the 31.5% guide</td>
+</tr>
+<tr>
+<td>Q3 EPS</td>
+<td>$0.87</td>
+<td>$0.82</td>
+<td>Beat</td>
+<td>Same timing; Q4 gives it back</td>
+</tr>
+<tr>
+<td>Q3 free cash flow</td>
+<td>$2.88B</td>
+<td>~$3.2B</td>
+<td>Miss</td>
+<td>2026 free cash flow cut to ~$12.0B because of a Q4 real-estate deal. I use $12.0B</td>
+</tr>
+<tr>
+<td>2026 ad revenue</td>
+<td>~$2.7B (from ~$3.0B)</td>
+<td>—</td>
+<td>Cut</td>
+<td>Ad products and partner integrations are rolling out more slowly. I have 2027 ads at $3.4B (Street $4.0B)</td>
+</tr>
+<tr>
+<td>Q4 guide</td>
+<td>Revenue $13.44B, margin 26%, EPS $0.67</td>
+<td>$13.53B, ~28%, $0.73</td>
+<td>Below</td>
+<td>Includes ~120bp of layoff costs; the 2026 margin of 31.5% is unchanged</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="price-movement">Price movement <a class="header-anchor" href="#price-movement">#</a></h3>
+<ul>
+<li><strong>−5.3% on 21 October</strong> ($68.69 → $65.04; −7% intraday), while SPY rose 0.5%.
+<ul>
+<li>Needham downgraded to Hold and Wolfe to Peer Perform.</li>
+<li>Bernstein ($95 → $80), Evercore ($110 → $90) and Barclays ($70 → $65) cut their targets.</li>
+</ul>
+</li>
+<li><strong>The sixth fall after a print in a row</strong> (<a href="#exhibit-11">Exhibit 11</a>).</li>
+<li><strong>−11.2% from the print to 1 December</strong>, against −3.9% for SPY.</li>
+</ul>
+<h3 id="house-view-1">House view <a class="header-anchor" href="#house-view-1">#</a></h3>
+<p>The print did not change my long-run view. Revenue was in line and led by pricing, and members absorbed the 2026 price increases. It did lower the near-term numbers (ads, Q4), which is why my 2027 sits below the Street. <strong>BUY, price target $77.76.</strong></p>
+<h3 id="what-i-am-monitoring-and-what-would-change-my-view">What I am monitoring, and what would change my view <a class="header-anchor" href="#what-i-am-monitoring-and-what-would-change-my-view">#</a></h3>
+<ul>
+<li><strong>January 2027, the Q4 print and first 2027 guide:</strong>
+<ul>
+<li>revenue growth at or above my 7.4% (the Street has 10.7%);</li>
+<li>a margin guide above 31.5%;</li>
+<li>the 2027 ad outlook against my $3.4B.</li>
+</ul>
+</li>
+<li><strong>Early 2027, the engagement report:</strong> whether hours per member keep falling.</li>
+<li><strong>The next US price step</strong> (my Base case: Standard to $21.99 in August 2027): US churn back to ~2% within four months.</li>
+<li><strong>From March 2027:</strong> the ad plan in 15 new countries.</li>
+<li><strong>Short interest</strong> (FINRA, twice a month): a rise above the June peak (104M shares, 2.5%) into the January print.</li>
+<li><strong>I would downgrade on any of these:</strong>
+<ul>
+<li>a US step under ~5%, or none by February 2028;</li>
+<li>US churn above 2.5% for four months after a step;</li>
+<li>international members falling in a year, excluding currency;</li>
+<li>a cost of capital above ~11%.</li>
+</ul>
+</li>
+</ul>
+<h2 id="what-changed-since-version-2">What changed since version 2 <a class="header-anchor" href="#what-changed-since-version-2">#</a></h2>
+<p>Version 2 (17 November, at the 16 November close of $60.75) was also a BUY, with a target of $71.44: Bear $42.62, Base $73.18 and Bull $96.79, weighted 25/50/25 at a 9.87% WACC. It was a households × penetration × price model by region with 19 dials, and its reverse DCF read the share price as international penetration falling from 34% to about 27% by 2035.</p>
+<p>Version 7 is a different model, valued at the 1 December close:</p>
+<ul>
+<li><strong>Prices are list prices.</strong> Each region has a price list in its own currency (US Standard in dollars, UK in pounds, Brazil in reais, Japan in yen), with dated steps in every case. Version 2 grew revenue per member at a steady rate a year.</li>
+<li><strong>Members are monthly.</strong> A monthly engine runs members, churn and revenue by region from 2027 to 2035. Each price step raises churn in its month and moves some members down to the ad plan (<a href="#exhibit-7">Exhibit 7</a>).</li>
+<li><strong>Advertising is built up</strong> as members × hours × sold ad minutes × impressions × CPM.</li>
+<li><strong>AI is explicit:</strong> it lowers content cost and churn, worth $2.61 a share in the Base case.</li>
+<li><strong>The reverse DCF now solves for pricing:</strong> every future price increase at 35% of my list, or 223M international members in 2035, or an 11.2% WACC.</li>
+<li><strong>One WACC for every case:</strong> 9.70%, against 9.87%.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Version 2 (16-Nov close, $60.75)</th>
+<th>Version 7 (1-Dec close, $61.02)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bear</td>
+<td>$42.62</td>
+<td>$44.76</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>$73.18</td>
+<td>$75.09</td>
+</tr>
+<tr>
+<td>Bull</td>
+<td>$96.79</td>
+<td>$116.09</td>
+</tr>
+<tr>
+<td><strong>Target (probability-weighted DCF)</strong></td>
+<td><strong>$71.44 (+17.6%)</strong></td>
+<td><strong>$77.76 (+27%)</strong></td>
+</tr>
+<tr>
+<td>Rating</td>
+<td>BUY</td>
+<td>BUY</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="about-the-model">About the model <a class="header-anchor" href="#about-the-model">#</a></h2>
+<p>The model is an Excel workbook in seven sheets, valued at the 1 December close:</p>
+<ul>
+<li><strong>Summary:</strong> the rating, the target build, what the share price implies, what each part of the thesis is worth, the cases, Street vs my Base case, a live WACC × terminal-growth grid, the US price list with the churn each step causes, and 12 model checks (all pass).</li>
+<li><strong>Assumptions:</strong> every input with a short basis, one column per case, and the four cases’ price lists side by side.</li>
+<li><strong>Base, Bear, Bull and Reverse:</strong> one layout for every case: members and revenue by region, content, the income statement and EPS, the DCF, and the monthly engine that feeds them. Reverse is the case the share price implies.</li>
+<li><strong>Evidence:</strong> the US price-step record, the evidence behind each input, FINRA short interest and sources.</li>
+</ul>
+<p>There is no scenario switch, data table or hidden sheet: each case is calculated on its own sheet, and the target is the weighted DCF value at the price date, not rolled a year forward. The workbook is checked cell by cell against the Python engine that builds it (62,887 cells, 0 failures).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Bear</th>
+<th>Base</th>
+<th>Bull</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Probability</td>
+<td>25%</td>
+<td>50%</td>
+<td>25%</td>
+</tr>
+<tr>
+<td>DCF value per share</td>
+<td>$44.76</td>
+<td>$75.09</td>
+<td>$116.09</td>
+</tr>
+<tr>
+<td>vs $61.02</td>
+<td>−27%</td>
+<td>+23%</td>
+<td>+90%</td>
+</tr>
+<tr>
+<td>US Standard list price, December 2035</td>
+<td>$31.99</td>
+<td>$34.99</td>
+<td>$41.99</td>
+</tr>
+<tr>
+<td>Revenue 2035E</td>
+<td>$70.7B</td>
+<td>$97.8B</td>
+<td>$132.3B</td>
+</tr>
+<tr>
+<td>Operating margin 2035E</td>
+<td>33.7%</td>
+<td>41.2%</td>
+<td>46.1%</td>
+</tr>
+<tr>
+<td>Paid members, end-2035</td>
+<td>436M</td>
+<td>483M</td>
+<td>533M</td>
+</tr>
+<tr>
+<td>Terminal growth</td>
+<td>2.00%</td>
+<td>2.75%</td>
+<td>3.25%</td>
+</tr>
+<tr>
+<td>Terminal value, % of enterprise value</td>
+<td>51%</td>
+<td>60%</td>
+<td>66%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Inputs shared by every case: a risk-free rate of 4.94% (US 10-year Treasury, 27 November 2026), an equity risk premium of 4.41% (Damodaran, November 2026), a beta of 1.15 and a 5.6% pre-tax cost of debt, for the 9.70% WACC; net debt of $7.1B; 4,145M diluted shares.</p>
+<p><strong>Facts, estimates and opinions.</strong></p>
+<ul>
+<li>Share prices are Yahoo Finance daily closes; short interest is FINRA’s consolidated report; TV share is Nielsen’s The Gauge; US churn is Antenna.</li>
+<li>Street estimates for 2027-28 are the Yahoo Finance consensus of 17 November 2026, except 2027 ad revenue (Guggenheim).</li>
+<li>Paid members at the end of 2025 and 2026 are broker estimates (2026: the average of JPMorgan and Guggenheim); broadband homes are World Bank / ITU data.</li>
+<li>Every forecast input is my judgement, with its basis beside it in the workbook.</li>
+</ul>
 ]]></content:encoded></item><item><title>Financial Time Machine: when did the economics change?</title><link>https://rasmuscodes.github.io/projects/financial-time-machine/</link><guid isPermaLink="true">https://rasmuscodes.github.io/projects/financial-time-machine/</guid><pubDate>Tue, 01 Dec 2026 12:00:00 +0000</pubDate><description>Structural-change detection for company fundamentals and markets - CUSUM, Bayesian online change points, PELT and hidden semi-Markov models built from scratch, replayed at the dates the data became public, with pre-registered tests of what works.</description><category>change points</category><category>time series</category><category>bayesian statistics</category><category>fundamentals</category><category>alternative data</category><category>python</category><category>javascript</category><content:encoded><![CDATA[<p>A company’s growth, margins or customer base can change for good, and the question for an investor is when that became knowable. I built a laboratory for structural-change detection: the classical sequential methods (CUSUM, Page-Hinkley, Wald’s SPRT, Shiryaev-Roberts), likelihood-ratio tests, Bayesian online change-point detection, optimal segmentation (PELT), Fearnhead’s exact Bayesian segmentation and a hidden semi-Markov model - every one written from scratch, derived step by step in a tutorial, and checked against brute-force enumeration, exact results or a production library.</p>
 <p>Then I applied them the way they would have been used at the time. Every quarterly figure from SEC filings carries the date it was filed, and the monitor replays each series filing by filing: what a detector would have flagged, and when, without looking ahead. The terminal below shows all of it. Pick a company and a metric, drag the “as known on” slider to any past date, and see what was knowable then next to what the full history says now. The detector lab and the streaming demo run the same algorithms live in your browser.</p>
 <div class="ftm-wrap"><iframe id="ftm-demo" src="https://rasmuscodes.github.io/apps/financial-time-machine/index.html?embed=1&v=d1cc127841" title="Financial Time Machine: structural-change research terminal"></iframe></div>
@@ -1094,94 +1451,4 @@ platform; and the terminal above in plain JavaScript with Plotly, running the sa
 </ul>
 <h2 id="how-its-built">How it’s built <a class="header-anchor" href="#how-its-built">#</a></h2>
 <p>A Python package (NumPy, pandas, scikit-learn, LightGBM) with 41 tests, checkpointed experiment runners and a registry of every run. The lab is a JavaScript port of the methods that runs in a Web Worker; 29 checks confirm it reproduces the Python library’s weights and forecasts to about one part in a trillion. The CRSP, Compustat, I/B/E/S and OptionMetrics data are licensed and not published; the lab shows only portfolio-level results.</p>
-]]></content:encoded></item><item><title>A research operating system that catches the mistakes behind good-looking backtests</title><link>https://rasmuscodes.github.io/projects/research-os/</link><guid isPermaLink="true">https://rasmuscodes.github.io/projects/research-os/</guid><pubDate>Sun, 22 Nov 2026 12:00:00 +0000</pubDate><description>An experiment registry, data-provenance layer and statistical validation framework for quant research, shown on a synthetic market where the right answers are known.</description><category>research infrastructure</category><category>reproducibility</category><category>backtesting</category><category>multiple testing</category><category>python</category><content:encoded><![CDATA[<p>Most backtests that look good are wrong for boring reasons: the researcher tried forty variants and reported the best, joined data on a date before it was published, tested on today’s surviving stocks, kept peeking at the holdout, or rewrote the hypothesis after seeing the result. None of that is visible in a Sharpe ratio. I built a research operating system that records every experiment with its hypothesis, data versions, code, parameters and seed, and then checks the record for exactly these failures.</p>
-<p>The demo below is a real registry, exported to the browser. It replays two months of research on a synthetic market in which I planted the effects, so every verdict can be checked against the truth. A profitability effect is real, momentum is real but fades, short-term reversal is real only before trading costs, and futures trend rules have no edge at all. The research script also makes the classic mistakes on purpose. Everything is synthetic and the dates are simulated.</p>
-<div class="qros-wrap"><iframe id="qros-demo" src="https://rasmuscodes.github.io/apps/research-os/index.html?embed=1" title="Research OS demo: an interactive experiment registry on synthetic data"></iframe></div>
-<script>
-(function () {
-  var frame = document.getElementById("qros-demo");
-  if (!frame) return;
-  window.addEventListener("message", function (ev) {
-    if (ev.origin !== window.location.origin || ev.source !== frame.contentWindow) return;
-    var d = ev.data || {};
-    if (d.type === "qros-height" && d.height > 300) frame.style.height = Math.ceil(d.height) + "px";
-    if (d.type === "qros-navigate") {
-      var top = frame.getBoundingClientRect().top;
-      if (top < 0) window.scrollBy({ top: top - 90, behavior: "smooth" });
-    }
-  });
-})();
-</script>
-<style>
-.qros-wrap { width: min(1100px, calc(100vw - 48px)); position: relative; left: 50%; transform: translateX(-50%); margin: 28px 0 36px; border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; background: var(--bg); }
-.qros-wrap iframe { display: block; width: 100%; height: 1500px; border: 0; background: transparent; }
-@media (max-width: 640px) { .qros-wrap { width: calc(100vw - 24px); } }
-</style>
-<h2 id="what-the-demo-shows">What the demo shows <a class="header-anchor" href="#what-the-demo-shows">#</a></h2>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Lesson</th>
-<th>Evidence in the registry</th>
-<th>Verdict</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>A real effect survives every check</td>
-<td>The pre-registered profitability strategy, deflated for its five trials and confirmed on the sealed 2020-2024 holdout (Sharpe 0.83, p = 0.03 on the first look)</td>
-<td>Robust</td>
-</tr>
-<tr>
-<td>In-sample significance is not robustness</td>
-<td>Momentum: deflated Sharpe ratios near 1 in-sample, but the planted effect fades, and the nine variants’ out-of-sample Sharpe ratios range from -0.61 to 0.65</td>
-<td>Fragile</td>
-</tr>
-<tr>
-<td>The best of many tries looks good by luck</td>
-<td>45 moving-average rules on a contract with nothing to time: the best has a Sharpe of 0.38 but a deflated Sharpe ratio of 0.63, and the probability of backtest overfitting is 0.70</td>
-<td>No edge</td>
-</tr>
-<tr>
-<td>Look-ahead is caught from the rows used</td>
-<td>Fundamentals joined on the quarter end instead of the publication date: an in-sample Sharpe of 2.7, and an audit trail of every row used early</td>
-<td>Invalid</td>
-</tr>
-<tr>
-<td>A hypothesis rewritten after the results proves nothing</td>
-<td>“Continuation” failed, was restated as “reversal” with the prediction flipped, and re-tested on the same data</td>
-<td>Invalid</td>
-</tr>
-<tr>
-<td>A holdout is spent by looking</td>
-<td>Three looks were allowed; looks four to eight, by a researcher checking the best trend rules, are flagged</td>
-<td>Invalid</td>
-</tr>
-<tr>
-<td>Survivors, unadjusted prices and unseeded randomness</td>
-<td>A survivor-only universe, returns computed from raw prices with splits, and a random tie-break that never reproduces</td>
-<td>Invalid</td>
-</tr>
-</tbody>
-</table></div>
-<p>The registry grades 75 experiments: 1 robust, 12 fragile, 52 with no edge and 10 invalid. No experiment without a planted effect was graded robust. Real effects can still be graded fragile or no-edge when the evidence is too weak: reversal, for example, is real before costs but not after them.</p>
-<h2 id="how-it-works">How it works <a class="header-anchor" href="#how-it-works">#</a></h2>
-<ul>
-<li><strong>Experiment registry.</strong> A SQLite database records each experiment’s hypothesis and the version it tested, its family of related trials, parameters, seed, code hash, environment, dataset versions, windows, metrics and artifacts. Finished experiments cannot be edited (database triggers refuse it), and every change appends to a hash-chained audit log. The demo’s Audit log tab re-verifies all 793 events in the browser and shows what one edited event does to the chain.</li>
-<li><strong>Data provenance.</strong> Datasets are stored as content-addressed versions, with the transforms that derived them, the time each version was known, and point-in-time joins that audit the rows a strategy actually used. Corporate-action adjustment and a split detector catch unadjusted prices.</li>
-<li><strong>Validation.</strong> Every strategy gets the same treatment: out-of-sample tests adjusted for every trial evaluated on the same window, the deflated Sharpe ratio, the probability of backtest overfitting, stationary-bootstrap intervals, purged cross-validation, walk-forward selection, parameter-plateau and cost sensitivity, and regime analysis. A transparent scorecard turns these into a verdict anyone can recompute.</li>
-<li><strong>Hygiene rules.</strong> 26 rules flag practices that inflate results, from excessive tuning to a holdout opened without declaring it.</li>
-<li><strong>Reproducibility.</strong> Managed experiments re-run from the record and compare result hashes. In the Reproduce tab, your browser re-runs a recorded experiment with a JavaScript port of the generator and strategy and gets the same SHA-256 as the Python run.</li>
-</ul>
-<h2 id="connecting-my-other-projects">Connecting my other projects <a class="header-anchor" href="#connecting-my-other-projects">#</a></h2>
-<p>Other repositories report runs through a language-agnostic manifest (JSON plus a returns file), a one-file Python writer or a dependency-free Rust crate, so no code bases are merged. I pointed the adapters at three of my projects without changing their code: 672 simulator runs from the Rust market simulator, 192 reinforcement-learning runs and 53 statistical-arbitrage books. qros re-ran one recorded simulator run from its stored command, and the run reproduced its event digest exactly.</p>
-<h2 id="limits">Limits <a class="header-anchor" href="#limits">#</a></h2>
-<ul>
-<li>The demo market is synthetic and its effect sizes were chosen to be detectable; real markets are less kind.</li>
-<li>The thresholds (deflated Sharpe ratio of 0.95, PBO of 0.25, a 5% test after correction) are conventions, recorded with every report, not laws.</li>
-<li>The audit log is tamper-evident, not tamper-proof: anyone with write access to the file could rewrite the whole chain, which would change its published head hash.</li>
-<li>The deflated Sharpe ratio assumes a family’s trials come from one idea; mixing unrelated strategies in a family distorts it.</li>
-</ul>
-<h2 id="how-its-built">How it’s built <a class="header-anchor" href="#how-its-built">#</a></h2>
-<p>A Python package (NumPy, pandas, SQLite) of about 6,800 lines, with a command-line interface and Python API, 104 tests checked against independent references (statsmodels for the multiple-testing corrections and Newey-West statistics, the published deflated-Sharpe example, standard SHA-256 vectors), and continuous integration on Linux and Windows that also runs the browser code under Node and the Rust crate’s tests. The dashboard is plain JavaScript and SVG with no libraries; its colours are checked for colour-blind separation in light and dark mode.</p>
 ]]></content:encoded></item></channel></rss>
