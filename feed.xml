@@ -169,8 +169,8 @@ of daily volume.</p>
 wide-spread markets but about 12 bps dearer than implementation shortfall and the deep Q-network in the medium one.
 The catch is variance and incomplete fills: the passive order left 8% to 44% of itself for the final sweep. Its edge
 also leans on how fills are counted: if a quote that crosses a resting order is not counted as a fill, its cost rises
-from 20.9 to 29.2 bps (11:30 starts), still the lowest, by a thin margin. And history cannot show other traders
-reacting to a large visible order, so I added some to the simulator.</p>
+from 20.9 to 29.2 bps (11:30 starts), still the lowest, by a thin margin. And a replay cannot show other traders
+reacting to my own order, so I added some to the simulator.</p>
 <p><strong>Traders who notice a large visible order can erase the advantage; hiding the size protects it, at a price.</strong> Two kinds of predator
 watch the public book and tape for a large resting bid (three median touch depths shown for five seconds, or absorbed
 within a minute). Penny-jumpers post 100 shares one tick ahead of it; front-runners also buy ahead of it and sell
@@ -184,7 +184,7 @@ twelve market and predator combinations was it significantly dearer than TWAP, i
 Q-network. On real days, where nobody can react to a replayed order, the iceberg had a price: it finished less of
 the order before the final sweep and cost 1.5 to 11.5 bps more than full display for orders up to 10% of daily
 volume (an exploratory check, designed after the simulation). Hiding size is insurance: worth it only if traders
-who react to displayed size are common, which history cannot show and my simulator only assumes.</p>
+who react to displayed size are common, which the replay cannot show and my simulator only assumes.</p>
 <figure class="figure"><img loading="lazy" decoding="async" src="https://rasmuscodes.github.io/media/optimal-execution/e4_predators.png" alt="Mean cost of each strategy in the three simulated markets without predators, with penny-jumpers and with front-runners." /><figcaption>Mean cost of each strategy in the three simulated markets without predators, with penny-jumpers and with front-runners.</figcaption></figure>
 <figure class="figure"><img loading="lazy" decoding="async" src="https://rasmuscodes.github.io/media/optimal-execution/e2_size.png" alt="Cost components against order size in the three calibrated markets." /><figcaption>Cost components against order size in the three calibrated markets.</figcaption></figure>
 <p><strong>Impact takes over above a few percent of daily volume.</strong> Measured exactly in the simulator, impact exceeds the
