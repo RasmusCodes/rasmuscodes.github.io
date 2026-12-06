@@ -57,7 +57,7 @@
         <span><b>Rasmus Suonio</b><div class="meta">
   <time datetime="2026-12-03">3 Dec 2026</time>
   <span aria-hidden="true">·</span>
-  <span>7 min read</span>
+  <span>9 min read</span>
 </div></span>
       </a>
       <div class="share" role="group" aria-label="Share" data-share="https://rasmuscodes.github.io/projects/optimal-execution/" data-title="How should you buy $50,000 of an illiquid stock?">
@@ -78,10 +78,10 @@
 <a class="file" href="https://github.com/RasmusCodes/optimal-execution-lab" target="_blank" rel="noopener"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span>Code on GitHub</span></a><a class="file" href="https://github.com/RasmusCodes/optimal-execution-lab/blob/main/reports/RESULTS.md" target="_blank" rel="noopener"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span>Full results</span></a><a class="file" href="https://github.com/RasmusCodes/optimal-execution-lab/blob/main/docs/tutorial/README.md" target="_blank" rel="noopener"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span>Mathematical tutorial</span></a><a class="file" href="/apps/optimal-execution/"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span>Terminal, full screen</span></a>    </div>
   </div>
   <dl class="sheet__facts">
-<div><dt>Cheapest on 124 test days</dt><dd class="is-text">Passive pegging, all 3 stock groups</dd></div><div><dt>Penny-jumpers vs a displayed peg</dt><dd class="is-text">+27 and +57 bps in two simulated markets</dd></div><div><dt>Imbalance predicts the next tick</dt><dd class="is-text">57% out of sample (63% tick-bound)</dd></div><div><dt>NumPy DQN vs TWAP</dt><dd class="is-text">4.9–12.9 bps cheaper, tied with the best</dd></div>  </dl>
+<div><dt>Cheapest typical order, 124 test days</dt><dd class="is-text">Passive pegging (median), all 3 groups</dd></div><div><dt>Penny-jumpers vs a displayed peg</dt><dd class="is-text">+27 and +57 bps in two simulated markets</dd></div><div><dt>Real large quotes stepped ahead of</dt><dd class="is-text">+3.5 to +4.8 points vs normal size</dd></div><div><dt>Imbalance predicts the next tick</dt><dd class="is-text">57% out of sample (63% tick-bound)</dd></div>  </dl>
 <ul class="stack stack--sheet"><li>Python</li><li>NumPy</li><li>SciPy</li><li>Pyodide</li><li>JavaScript</li></ul></section>
 
-  <figure class="post__cover"><img src="/media/optimal-execution/cover.png" alt="Mean implementation shortfall of four execution strategies for $50,000 orders in 27 illiquid US stocks on 124 out-of-sample days; passive pegging is lowest in all three groups of stocks."></figure>
+  <figure class="post__cover"><img src="/media/optimal-execution/cover.png" alt="Mean and median implementation shortfall of four execution strategies for $50,000 orders in 27 illiquid US stocks on 124 out-of-sample days; TWAP has the lowest mean of the four in all three groups of stocks, passive pegging the lowest median."></figure>
 
   <div class="post__body">
     <div class="prose">
@@ -95,7 +95,7 @@ that trade-off, and this project asks which of them actually saves money, and wh
 implementation shortfall, tabular Q-learning and a deep Q-network written in NumPy, and wrote the hypotheses down
 before running the evaluation. The strategies were then tested twice: on 400 frozen simulator seeds per market, and
 on the real quote and trade sequence of 124 trading days that nothing was tuned on. A third test added traders who
-watch the book for large orders and trade against them.</p>
+watch the book for large orders and trade against them, and a fourth measured how often real traders do that.</p>
 <h2 id="try-it">Try it <a class="header-anchor" href="#try-it">#</a></h2>
 <p>The terminal runs the research code itself (the Python package, compiled to WebAssembly by Pyodide) in a background
 thread of your browser. <strong>Live book</strong>: a simulated market you can trade in, with your queue position. <strong>Execution
@@ -103,21 +103,27 @@ lab</strong>: run any strategy on any seed, optionally against penny-jumpers or 
 with its exact market impact (the same market with and without your order). <strong>Compare</strong>, <strong>Results</strong> and <strong>Math</strong>
 (the formulas, recomputed as you move the sliders).</p>
 <div id="oel-app"></div>
-<link rel="stylesheet" href="/apps/optimal-execution/app/oel.css?v=20261205a">
-<script type="module" src="/apps/optimal-execution/app/oel.js?v=20261205a"></script>
+<link rel="stylesheet" href="/apps/optimal-execution/app/oel.css?v=20261206a">
+<script type="module" src="/apps/optimal-execution/app/oel.js?v=20261206a"></script>
 <h2 id="what-i-found">What I found <a class="header-anchor" href="#what-i-found">#</a></h2>
-<p><em>Correction, 5 December 2026: the first version of this page reported simulator results with a bug. The strategies
-saw their own resting orders as part of the market, which let the simulated passive order follow falling prices by
-accident. The simulator statements below are corrected; the replay results did not change
+<p><em>Correction, 6 December 2026: from 3 November 2025 the TAQ quote sizes I used were 100 times too large. That day the
+consolidated feeds switched from reporting round lots to shares, and the WRDS size columns were scaled up a second
+time. The replay therefore saw far more displayed size than there was, which made sweeps and passive fills look
+cheap; the replay results below are re-run with corrected sizes, and the simulator results did not change
+(<a href="https://github.com/RasmusCodes/optimal-execution-lab/blob/main/reports/RESULTS.md#correction-2026-12-05-nbbo-size-units" target="_blank" rel="noopener">details</a>).
+An earlier correction, on 5 December, fixed a simulator bug: the strategies saw their own resting orders as part of
+the market
 (<a href="https://github.com/RasmusCodes/optimal-execution-lab/blob/main/reports/RESULTS.md#correction-2026-12-03-model-version-oel-2" target="_blank" rel="noopener">details</a>).</em></p>
-<p><strong>On real days, patience paid, and crossing the spread at once was among the most expensive choices.</strong> Resting the
-order at the near touch, one tick inside a wide spread, re-pegging when the price moved away and crossing only what
-was left after 30 minutes had the lowest average cost in the replay of every group of stocks, for orders up to 10%
-of daily volume.</p>
+<p><strong>On real days, patience was cheapest for the typical order and a steady schedule for the average one; crossing the
+spread at once was the most expensive by both measures.</strong> Resting the order at the near touch, one tick inside a
+wide spread, re-pegging when the price moved away and crossing only what was left after 30 minutes had the lowest
+median cost in the replay of every group of stocks, for orders up to 10% of daily volume. But it left 18% to 41% of
+the shares for the final sweep, and a sweep larger than the quoted size walks through the depth the replay has to
+model beyond the best quote, so its average cost was far above TWAP’s.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Stocks (test days)</th>
+<th>Stocks (test days), mean / median</th>
 <th style="text-align:right">Passive, pegged</th>
 <th style="text-align:right">Implementation shortfall</th>
 <th style="text-align:right">Immediate sweep</th>
@@ -127,66 +133,82 @@ of daily volume.</p>
 <tbody>
 <tr>
 <td>Tick-constrained (one-cent spread binds)</td>
-<td style="text-align:right">9.2 bps</td>
-<td style="text-align:right">25.4</td>
-<td style="text-align:right">21.7</td>
-<td style="text-align:right">36.0</td>
+<td style="text-align:right">141.0 / 11.2 bps</td>
+<td style="text-align:right">143.5 / 19.2</td>
+<td style="text-align:right">237.3 / 30.9</td>
+<td style="text-align:right">48.8 / 19.9</td>
 </tr>
 <tr>
 <td>Medium spread</td>
-<td style="text-align:right">24.0</td>
-<td style="text-align:right">36.6</td>
-<td style="text-align:right">38.5</td>
-<td style="text-align:right">46.7</td>
+<td style="text-align:right">119.7 / 43.9</td>
+<td style="text-align:right">131.0 / 69.9</td>
+<td style="text-align:right">221.5 / 102.9</td>
+<td style="text-align:right">61.7 / 50.3</td>
 </tr>
 <tr>
 <td>Wide spread</td>
-<td style="text-align:right">28.1</td>
-<td style="text-align:right">38.3</td>
-<td style="text-align:right">55.1</td>
-<td style="text-align:right">48.5</td>
+<td style="text-align:right">77.1 / 39.6</td>
+<td style="text-align:right">91.3 / 78.0</td>
+<td style="text-align:right">144.1 / 112.7</td>
+<td style="text-align:right">52.7 / 47.6</td>
 </tr>
 </tbody>
 </table></div>
-<p>The corrected simulator agrees only in part: passive pegging was tied for the cheapest in the tick-constrained and
-wide-spread markets but about 12 bps dearer than implementation shortfall and the deep Q-network in the medium one.
-The catch is variance and incomplete fills: the passive order left 8% to 44% of itself for the final sweep. Its edge
-also leans on how fills are counted: if a quote that crosses a resting order is not counted as a fill, its cost rises
-from 20.9 to 29.2 bps (11:30 starts), still the lowest, by a thin margin. And a replay cannot show other traders
-reacting to my own order, so I added some to the simulator.</p>
-<p><strong>Traders who notice a large visible order can erase the advantage; hiding the size protects it, at a price.</strong> Two kinds of predator
-watch the public book and tape for a large resting bid (three median touch depths shown for five seconds, or absorbed
-within a minute). Penny-jumpers post 100 shares one tick ahead of it; front-runners also buy ahead of it and sell
-later. The rules and the tests were written down before the run, and the predators’ sizes and thresholds are my
-assumptions, not estimates of any real trader. Penny-jumpers made a little money in the medium and wide markets and
-raised the fully displayed peg’s cost there by 27 and 57 bps, to 18 and 46 bps more than TWAP: each time a jumper
-steps ahead, the peg steps ahead of the jumper, and the two walk the bid up through the spread. Front-runners raised
-its cost by 40 to 66 bps but lost money in every market, so no profit-seeking trader would keep doing it. An iceberg
-that shows at most one typical touch depth was barely affected by the jumpers (at most 1.1 bps) and in none of the
-twelve market and predator combinations was it significantly dearer than TWAP, implementation shortfall or the deep
-Q-network. On real days, where nobody can react to a replayed order, the iceberg had a price: it finished less of
-the order before the final sweep and cost 1.5 to 11.5 bps more than full display for orders up to 10% of daily
-volume (an exploratory check, designed after the simulation). Hiding size is insurance: worth it only if traders
-who react to displayed size are common, which the replay cannot show and my simulator only assumes.</p>
+<p>My adaptive strategy, a linear schedule that rests at the touch and crosses when it falls behind or the book leans
+against it, had the lowest average cost for tick-constrained and medium stocks (45.6 and 58.9 bps), TWAP for wide
+ones. On the last 15 training days before
+the size error began, the same replay ranks the immediate sweep, the passive peg and TWAP by average cost as the
+corrected test days do in every group; the first published replay did so in none. Since the averages hinge on depth
+that TAQ does not record, which strategy is cheapest on average is partly a statement about the replay’s
+assumptions. The simulator agrees only in part: passive pegging was tied for the cheapest in the tick-constrained
+and wide-spread markets but about 12 bps dearer than implementation shortfall and the deep Q-network in the medium
+one. And a replay cannot show other traders reacting to my own order, so I added some to the simulator.</p>
+<p><strong>In the simulator, traders who notice a large visible order can erase the advantage; hiding the size protects
+it.</strong> Two kinds of predator watch the public book and tape for a large resting bid (three median touch depths shown
+for five seconds, or absorbed within a minute). Penny-jumpers post 100 shares one tick ahead of it; front-runners
+also buy ahead of it and sell later. The rules and the tests were written down before the run, and the predators’
+sizes and thresholds are my assumptions, not estimates of any real trader. Penny-jumpers made a little money in the
+medium and wide markets and raised the fully displayed peg’s cost there by 27 and 57 bps, to 18 and 46 bps more than
+TWAP: each time a jumper steps ahead, the peg steps ahead of the jumper, and the two walk the bid up through the
+spread. Front-runners raised its cost by 40 to 66 bps but lost money in every market, so no profit-seeking trader
+would keep doing it. An iceberg that shows at most one typical touch depth was barely affected by the jumpers (at
+most 1.1 bps) and in none of the twelve market and predator combinations was it significantly dearer than TWAP,
+implementation shortfall or the deep Q-network. On real days, where nobody can react to a replayed order, the
+iceberg had a price: it finished less of the order before the final sweep and cost 8 to 48 bps more than full
+display for orders up to 10% of daily volume (an exploratory check, designed after the simulation).</p>
 <figure class="figure"><img loading="lazy" decoding="async" src="/media/optimal-execution/e4_predators.png" alt="Mean cost of each strategy in the three simulated markets without predators, with penny-jumpers and with front-runners." /><figcaption>Mean cost of each strategy in the three simulated markets without predators, with penny-jumpers and with front-runners.</figcaption></figure>
+<p><strong>Real traders do step ahead of large quotes, but not often enough for hiding to pay.</strong> The replay cannot show
+anyone reacting to my order, but the quote record shows how often other traders’ large displayed quotes are stepped
+ahead of: a better price on the same side while the large quote stands. With the simulated predators’ own trigger
+(three typical touch depths shown for five seconds), a large quote on the test days was stepped ahead of within five
+seconds 15% to 17% of the time, 3.5 to 4.8 percentage points more often than comparable normal-size quotes
+(significant for medium and wide spreads; the tests and the decision rule were written down before the run). The
+same measurement finds the simulated penny-jumpers at once: 75 to 91 points of excess with them, -6 to 3 without.
+Even if every extra step-ahead on real days came from such a trader, at most 13%, 6% and 5% of large displays met
+one, while hiding would pay only above about 14% for wide-spread stocks and 87% or more for the others. So the
+pre-registered rule favours showing the full size in every group. Large displayed size also goes with prices that
+move: size building up at the best quote was followed by a better price 9 to 17 points more often than normal size,
+whoever moved it.</p>
+<figure class="figure"><img loading="lazy" decoding="async" src="/media/optimal-execution/e5_step_ahead.png" alt="Share of large quotes stepped ahead of within a given number of seconds, on the test days and for a displayed order in the simulator with and without penny-jumpers." /><figcaption>Share of large quotes stepped ahead of within a given number of seconds, on the test days and for a displayed order in the simulator with and without penny-jumpers.</figcaption></figure>
 <figure class="figure"><img loading="lazy" decoding="async" src="/media/optimal-execution/e2_size.png" alt="Cost components against order size in the three calibrated markets." /><figcaption>Cost components against order size in the three calibrated markets.</figcaption></figure>
 <p><strong>Impact takes over above a few percent of daily volume.</strong> Measured exactly in the simulator, impact exceeds the
 spread paid once an order passes about 2% of daily volume in tick-constrained and medium-spread markets and about 5%
 in wide-spread ones; for orders of 5% or more, impact exceeded spread cost by 81 bps on average.</p>
-<p><strong>Order-book imbalance predicts the next price move, but was not worth trading on.</strong> Out of sample, the side with
-more displayed size predicts the direction of the next mid move within ten seconds 57% of the time (63% for the
-tick-constrained stocks, 11 million test moves). Rules that crossed the spread when the book leaned against the
-order changed costs by less than 0.2 bps.</p>
-<p><strong>Reinforcement learning beat TWAP and matched the best classical strategy.</strong> The deep Q-network cut costs relative
-to TWAP by 4.9, 12.9 and 9.2 bps in the three simulated markets; tabular Q-learning did not, and a model-based
-dynamic programme was worse than TWAP in two of the three. Against the best classical strategy picked on validation
-seeds, it was 2.1 bps cheaper in the tick-constrained market and tied in the other two. Trained only in the
-simulator and applied to real days, the learned policies beat TWAP for wide-spread stocks, were mixed for the
-tick-constrained ones, and none beat passive pegging.</p>
+<p><strong>Order-book imbalance predicts the next price move, and trading on it saved a little on real days.</strong> Out of sample,
+the side with more displayed size predicts the direction of the next mid move within ten seconds 57% of the time
+(63% for the tick-constrained stocks, 11 million test moves). In the replay, crossing the spread when the book
+leaned against the order saved 0.8 to 2.3 bps; tuning in the simulator switched the rule off.</p>
+<p><strong>Reinforcement learning beat TWAP in the simulator, not on real days.</strong> The deep Q-network cut costs relative to
+TWAP by 4.9, 12.9 and 9.2 bps in the three simulated markets; tabular Q-learning did not, and a model-based dynamic
+programme was worse than TWAP in two of the three. Against the best classical strategy picked on validation seeds,
+it was 2.1 bps cheaper in the tick-constrained market and tied in the other two. Trained only in the simulator and
+applied to real days, the learned policies cost more than TWAP in every group, on average and at the median: like
+the passive peg, they leave much of the order for the final sweep.</p>
 <p><strong>Some expectations failed.</strong> The simulator’s impact grows about linearly with order size in two of three markets,
-not like the square-root law of metaorder studies. My own adaptive rule set lost to plain TWAP everywhere. And a
-two-way peg that also follows falling prices was 3 to 36 bps cheaper than the pre-registered peg in the simulator
-but no better on real days: the simulator is least trustworthy exactly where queue position and fills decide the
+not like the square-root law of metaorder studies. My own adaptive rule set lost to plain TWAP in every simulated
+market. The simulator’s ranking of the classical strategies did not carry over to real days at all, and a two-way
+peg that also follows falling prices was 3 to 36 bps cheaper than the pre-registered peg in the simulator but 10 to
+16 bps dearer on real days: the simulator is least trustworthy exactly where queue position and fills decide the
 result.</p>
 <h2 id="how-it-works">How it works <a class="header-anchor" href="#how-it-works">#</a></h2>
 <ul>
@@ -205,20 +227,23 @@ propagator), the HJB equation of optimal liquidation, the Guéant–Lehalle–Fe
 orders, Bertsimas–Lo dynamic programming, MDPs, Q-learning and a deep Q-network with backpropagation written by
 hand. Each is derived step by step in a nine-chapter tutorial and checked against an independent method: SciPy
 solvers, brute-force dynamic programmes, Monte Carlo, exact Q-values and PyTorch’s gradients.</li>
-<li><strong>The replay.</strong> The same strategy code trades against the real quotes and prints of each test day. Resting orders
-fill only from exchange-printed trades after the displayed queue ahead has traded, and the order’s own impact
-follows the square-root law; the results report how they change under other assumptions.</li>
+<li><strong>The replay.</strong> The same strategy code trades against the real quotes and prints of each test day. A marketable
+order takes the displayed best quote and then walks a modelled book beyond it (TAQ records only the best quotes);
+resting orders fill from exchange-printed trades after the displayed queue ahead has traded, and the order’s own
+impact follows the square-root law; the results report how they change under other assumptions.</li>
 </ul>
 <h2 id="data-and-its-limits">Data and its limits <a class="header-anchor" href="#data-and-its-limits">#</a></h2>
 <p>TAQ is licensed through WRDS and never published: the repository and this page show only aggregates and results in
 basis points. The 30 stocks were drawn before the sample from three dollar-volume buckets and kept until they stopped
-trading (three did, so 27 remain in the test period). Simulator results describe a calibrated model market and
-replay results are backtests with modelled impact; this lab never trades.</p>
+trading (three did, so 27 remain in the test period). From 3 November 2025 the pulled quote sizes are 100 times too
+large, and the code divides them by 100 where the data are loaded. Simulator results describe a calibrated model
+market and replay results are backtests with modelled impact; this lab never trades.</p>
 <h2 id="how-its-built">How it’s built <a class="header-anchor" href="#how-its-built">#</a></h2>
 <p>A Python package (order book, simulator, execution engine and strategies, theory, MDP and RL, data and
-calibration) with 68 tests, run in CI on Linux and Windows; pre-registered experiments over 133,800 simulated and
-120,420 replayed parent orders; machine-readable results, manifests and run records for the rest of my research
-platform; and the terminal above in plain JavaScript with Plotly, running the same package in Pyodide.</p>
+calibration) with 79 tests, run in CI on Linux and Windows; pre-registered experiments over 133,800 simulated and
+120,420 replayed parent orders, and a pre-registered measurement on the test days’ quotes; machine-readable results,
+manifests and run records for the rest of my research platform; and the terminal above in plain JavaScript with
+Plotly, running the same package in Pyodide.</p>
 
     </div>
   </div>
