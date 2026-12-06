@@ -1,7 +1,7 @@
 // Hidden Factor Detector - web terminal. Everything is computed in the browser with engine.js.
-import * as E from "./engine.js?v=2efdb3abee";
-import * as C from "./charts.js?v=2efdb3abee";
-import { BUNDLE } from "./data/bundle.js?v=2efdb3abee";
+import * as E from "./engine.js?v=e09e8aa437";
+import * as C from "./charts.js?v=e09e8aa437";
+import { BUNDLE } from "./data/bundle.js?v=e09e8aa437";
 
 const $ = s => document.querySelector(s);
 const TABS = [["portfolio", "Portfolio"], ["exposures", "Exposures"], ["stats", "Statistical factors"], ["corr", "Correlations"],
