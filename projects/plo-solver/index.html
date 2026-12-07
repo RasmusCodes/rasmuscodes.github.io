@@ -121,9 +121,11 @@
       <span class="mark mark--lg" aria-hidden="true">RS</span>
       <h2>Rasmus Suonio</h2>
       <p>New research and essays by email. No spam, and you can unsubscribe at any time.</p>
-      <div class="subscribe subscribe--rss">
-  <a class="btn btn--accent" href="/feed.xml"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8"/><path d="M5 4a15 15 0 0 1 15 15"/><circle cx="6" cy="18" r="1.2"/></svg><span>Follow via RSS</span></a>
-</div>
+      <form class="subscribe" action="https://buttondown.com/api/emails/embed-subscribe/rasmuscodes" method="post" target="_blank">
+  <label class="sr-only" for="email-post">Email address</label>
+  <input class="subscribe__input" id="email-post" type="email" name="email" placeholder="Type your email…" autocomplete="email" required>
+<input type="hidden" name="embed" value="1">  <button class="btn btn--accent" type="submit">Subscribe</button>
+</form>
 
     </section>
 

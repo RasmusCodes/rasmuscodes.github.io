@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="/static/fonts/fonts.css?v=298114e5">
 <link rel="stylesheet" href="/static/css/site.css?v=970e20e4">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-</head>
+<style>.subpage .subscribe .btn{margin-top:0}.subpage__alt code{font:500 .92em var(--mono);padding:.1em .35em;border-radius:4px;background:var(--surface-2);overflow-wrap:anywhere}</style></head>
 <body class="page-subscribe">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="masthead" data-masthead>
@@ -48,11 +48,13 @@
   <span class="mark mark--xl" aria-hidden="true">RS</span>
   <h1 class="page-title">Rasmus Suonio</h1>
 <p class="page-lede">Investment research, quant projects and portfolio notes.</p>  <p class="subpage__pitch">New research and essays by email. No spam, and you can unsubscribe at any time.</p>
-  <div class="subscribe subscribe--rss subscribe--center">
-  <a class="btn btn--accent" href="/feed.xml"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8"/><path d="M5 4a15 15 0 0 1 15 15"/><circle cx="6" cy="18" r="1.2"/></svg><span>Follow via RSS</span></a>
-</div>
+  <form class="subscribe subscribe--center" action="https://buttondown.com/api/emails/embed-subscribe/rasmuscodes" method="post" target="_blank">
+  <label class="sr-only" for="email-page">Email address</label>
+  <input class="subscribe__input" id="email-page" type="email" name="email" placeholder="Type your email…" autocomplete="email" required>
+<input type="hidden" name="embed" value="1">  <button class="btn btn--accent" type="submit">Subscribe</button>
+</form>
 
-  <p class="subpage__alt">Prefer a feed reader? Use the <a href="/feed.xml">RSS feed</a>.</p>
+<p class="subpage__alt">Buttondown sends a confirmation email first, and every email has a one-click unsubscribe link.</p>  <p class="subpage__alt" id="rss">Use a feed reader instead? Add <code>https://rasmuscodes.github.io/feed.xml</code> to it.</p>
 </section>
 </main>
 <footer class="site-footer">
