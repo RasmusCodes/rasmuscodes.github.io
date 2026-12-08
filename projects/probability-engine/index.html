@@ -87,14 +87,14 @@
     <div class="prose">
 <p>A forecast is only as good as the way its evidence is combined. Two analysts reading the same yield curve are one piece of evidence, not two; three independent signals deserve more confidence than their average. I built an engine that estimates event probabilities from several sources, combines them with Bayes’ rule while discounting the evidence they share, compares the result with prediction-market prices after spreads and fees, sizes positions under explicit risk limits, and keeps score of its own calibration in a hash-chained ledger that cannot be edited after the fact. I used it to learn the mathematics properly: Bayesian updating, Bayesian networks, Markov chains, Monte Carlo, proper scoring rules, calibration and information theory are derived step by step in a twelve-chapter tutorial, implemented from scratch with NumPy, and checked against SciPy, scikit-learn, statsmodels, pgmpy and quantecon.</p>
 <p>The terminal below runs the engine in your browser. The overview answers the five research questions from the study results; the dashboard lists live forecasts next to the Kalshi quotes they were made against; the updating and evidence-tree tabs show every intermediate calculation, including a small Bayesian network for a merger approval; the market tab turns a model probability and a quote into expected value after fees and a position size; the simulator runs correlated events and Markov chains.</p>
-<link rel="stylesheet" href="/apps/probability-engine/terminal.css?v=20261203a">
+<link rel="stylesheet" href="/apps/probability-engine/terminal.css?v=20261208a">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <div id="pe-terminal" class="pe-terminal" data-base="/apps/probability-engine/"><p class="pe-loading">Loading the terminal...</p></div>
-<script src="/apps/probability-engine/pmpe.js?v=20261203a"></script>
-<script src="/apps/probability-engine/data/terminal_data.js?v=20261203a"></script>
+<script src="/apps/probability-engine/pmpe.js?v=20261208a"></script>
+<script src="/apps/probability-engine/data/terminal_data.js?v=20261208a"></script>
 <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script src="/apps/probability-engine/terminal.js?v=20261203a"></script>
+<script src="/apps/probability-engine/terminal.js?v=20261208a"></script>
 <h2 id="what-i-found">What I found <a class="header-anchor" href="#what-i-found">#</a></h2>
 <p>I wrote down every question, data split and hypothesis and pushed it to GitHub before loading any outcome data, then scored each test window once.</p>
 <div class="table-wrap"><table>
@@ -128,7 +128,7 @@
 </tbody>
 </table></div>
 <h2 id="the-live-ledger">The live ledger <a class="header-anchor" href="#the-live-ledger">#</a></h2>
-<p>The engine records real forward forecasts: 33 so far, for the November 2026 payrolls and unemployment-rate markets, each stored next to the Kalshi quote seen at the same moment. Every record carries the hash of the one before it, so changing an old forecast breaks the chain, and each version of the ledger is dated by its commit to the public repository. The forecasts are scored once Kalshi settles the markets. Nothing is traded.</p>
+<p>The engine records real forward forecasts, each stored next to the Kalshi quote seen at the same moment. Every record carries the hash of the one before it, so changing an old forecast breaks the chain, and each version of the ledger is dated by its commit to the public repository. The first 33 forecasts, for the November 2026 payrolls and unemployment-rate markets, settled on 4 December. On the 25 with a two-sided quote, the market’s Brier score was 0.291 against 0.303 for the model, in line with the study. That is one release day, so it is a running record rather than a test. A scheduled job checks for new markets and settlements every day, and the terminal above loads the current ledger from GitHub and recomputes every hash in your browser. Nothing is traded.</p>
 <h2 id="data">Data <a class="header-anchor" href="#data">#</a></h2>
 <p>The recession study uses public data: NBER business-cycle dates, the Philadelphia Fed’s Survey of Professional Forecasters, the New York Fed’s yield-curve file and FRED. The market studies use Kalshi’s public market data, about 16,000 requests covering settled markets in seven forecasting domains. The earnings study uses I/B/E/S consensus forecasts and actuals through WRDS. That dataset is licensed, so the repository and this page carry only aggregated results; Kalshi price histories are not redistributed either. Every downloaded file is stored with its URL, retrieval time and SHA-256, and every result records the hashes of its inputs and the code commit that produced it.</p>
 <h2 id="how-it-is-built">How it is built <a class="header-anchor" href="#how-it-is-built">#</a></h2>
@@ -139,6 +139,7 @@
 <li>Market prices are taken from hourly data at one decision time, and executable size beyond the displayed depth is not modelled.</li>
 <li>The earnings study covers S&amp;P 500 companies and uses the last monthly consensus snapshot before each announcement.</li>
 <li>M&amp;A, regulatory, product-launch and political markets are covered by the engine and a descriptive study of how prices sharpen, but not by an outcome-level forecasting test.</li>
+<li>Market prices come from Kalshi only, and evidence enters as source probabilities or items typed in by hand; there is no news feed.</li>
 </ul>
 
     </div>
