@@ -88,8 +88,8 @@
 <p>Markets are full of events that seem to arrive in bursts: trades, quote changes, large price moves, filings, bankruptcies. A Hawkes process is the standard model for that idea: every event raises the probability of the next one for a while. I implemented the statistics from scratch (likelihood, estimation, simulation, goodness of fit, networks of mutually exciting series) and checked it against the <code>tick</code> library, then asked five questions about real data. The questions, splits and decision rules were committed before any model touched real data.</p>
 <p>The terminal below runs in your browser. Simulate a Hawkes process and watch its family tree form, fit it by maximum likelihood and EM on the spot, then look at what the models found in Nasdaq trades, daily semiconductor moves and SEC filings. Everything on the Simulator, Estimation and Math tabs is computed live by a JavaScript port of the Python engine that is checked against Python’s numbers.</p>
 <div id="hmd-app" class="hmd-breakout"></div>
-<link rel="stylesheet" href="/apps/hawkes-detective/app/hmd.css?v=cbadf872a2">
-<script type="module" src="/apps/hawkes-detective/app/main.js?v=cbadf872a2"></script>
+<link rel="stylesheet" href="/apps/hawkes-detective/app/hmd.css?v=0a860e5025">
+<script type="module" src="/apps/hawkes-detective/app/main.js?v=0a860e5025"></script>
 <h2 id="what-i-found">What I found <a class="header-anchor" href="#what-i-found">#</a></h2>
 <p><strong>Trades and quote changes cluster, strongly and at millisecond speed.</strong> On one full day of Nasdaq order-book messages (30 December 2019), a model fitted on the morning beat a Poisson model with the same intraday activity profile in the afternoon for all 23 symbols, for trades and for quote changes. About 44% of trades were triggered by earlier trades, typically within a third of a millisecond; kernels with longer memory (several time scales, or a power law) fit better still.</p>
 <div class="table-wrap"><table>
