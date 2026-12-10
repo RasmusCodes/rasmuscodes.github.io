@@ -7,7 +7,7 @@
 <meta name="description" content="Rasmus Suonio. This site is being rebuilt.">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000'/%3E%3Cpath d='M5 22l6-7 5 4 6-9 5 5' fill='none' stroke='%23ffb547' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000'/%3E%3Crect x='4' y='4' width='14' height='11' fill='%2330b062'/%3E%3Crect x='20' y='4' width='8' height='11' fill='%23d6382c'/%3E%3Crect x='4' y='17' width='8' height='11' fill='%23742a24'/%3E%3Crect x='14' y='17' width='14' height='11' fill='%2324683f'/%3E%3C/svg%3E">
 <link rel="preload" href="/static/fonts/ibm-plex-mono-normal-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/static/fonts/ibm-plex-mono-normal-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -37,12 +37,33 @@ body {
   -webkit-font-smoothing: antialiased;
   -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
 }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .crt {
   position: fixed; inset: 0; z-index: 40; pointer-events: none;
   background:
     repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0, 0, 0, .16) 2px 3px),
     radial-gradient(120% 90% at 50% 45%, transparent 62%, rgba(0, 0, 0, .55));
 }
+
+/* the lens: a ring that follows the cursor and wakes up whatever is under it */
+.lens {
+  position: fixed; left: 0; top: 0; z-index: 39; pointer-events: none;
+  width: 112px; height: 112px; margin: -56px 0 0 -56px; border-radius: 50%;
+  border: 1px solid rgba(255, 181, 71, .55);
+  background: radial-gradient(circle, rgba(255, 196, 110, .14) 0, rgba(255, 181, 71, .05) 46%, rgba(255, 181, 71, 0) 70%);
+  mix-blend-mode: screen;
+  opacity: 0; transition: opacity .3s ease;
+  will-change: transform;
+}
+.lens::after { content: ''; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; background: var(--amber-hi); box-shadow: 0 0 6px var(--amber); }
+.lens.on { opacity: 1; }
+.ripple {
+  position: fixed; z-index: 39; pointer-events: none;
+  width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%;
+  border: 1px solid rgba(255, 181, 71, .85);
+  animation: ripple .65s cubic-bezier(.2, .7, .3, 1) forwards;
+}
+@keyframes ripple { from { transform: scale(.12); opacity: .9; } to { transform: scale(1); opacity: 0; } }
 
 /* top bar */
 .bar {
@@ -57,41 +78,41 @@ body {
   box-shadow: inset 0 -3px 0 var(--key-edge);
   font: 600 12.5px/1 var(--mono); letter-spacing: .04em;
 }
-.fk { padding: 4px 8px; color: var(--amber); border: 1px solid var(--rule-hi); font: 500 11.5px/1 var(--mono); letter-spacing: .03em; }
+.fk { padding: 4px 8px; color: var(--amber); border: 1px solid var(--rule-hi); font: 500 11.5px/1 var(--mono); letter-spacing: .03em; cursor: default; transition: background-color .15s, border-color .15s; }
+.fk:hover { background: #1a1206; border-color: var(--amber); }
 .fk b { color: var(--white); font-weight: 600; margin-right: 5px; }
 .grow { flex: 1; }
 .feed { color: var(--grey); font-size: 11.5px; letter-spacing: .05em; }
 .feed i { display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: var(--up); box-shadow: 0 0 8px var(--up); vertical-align: 1px; }
 .clock { min-width: 8ch; text-align: right; color: var(--white); font-weight: 600; }
 
-/* hero: the name and the quote line */
-.hero { flex: none; padding: clamp(10px, 2.4vh, 26px) 14px clamp(10px, 2vh, 20px); border-bottom: 1px solid var(--rule); }
-.name {
-  margin: 0;
-  color: var(--amber);
-  font: 600 max(38px, min(12.2vw, 21vh, 190px))/.92 var(--mono);
-  letter-spacing: -.015em;
-  white-space: nowrap;
-  text-shadow: 0 0 .04em rgba(255, 190, 90, .9), 0 0 .28em rgba(255, 150, 40, .38);
+/* workspace: book | map, quote and path | tape */
+.grid {
+  flex: 1; min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(220px, 19%) minmax(0, 1fr) minmax(210px, 17%);
+  grid-template-areas: "depth center tape";
+  gap: 1px; background: var(--rule);
 }
-.name .z { color: var(--white); }
-.quote { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 26px; margin-top: clamp(8px, 1.6vh, 16px); font-size: 13px; color: var(--amber-lo); letter-spacing: .03em; }
+.p-depth { grid-area: depth; }
+.p-tape { grid-area: tape; }
+.center { grid-area: center; display: flex; flex-direction: column; gap: 1px; min-width: 0; min-height: 0; background: var(--rule); }
+.center > * { background: var(--bg); }
+.p-map { flex: 1.25 1 0; }
+.p-chart { flex: 1 1 0; }
+
+.quote { flex: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 22px; padding: 9px 14px 8px; font-size: 12.5px; color: var(--amber-lo); letter-spacing: .03em; }
 .quote b { color: var(--white); font-weight: 600; }
 .quote i { font-style: normal; color: var(--amber); }
-.quote .last b { font-size: 22px; color: var(--amber-hi); text-shadow: 0 0 .4em rgba(255, 170, 60, .35); }
+.quote .sym { color: var(--amber); font-weight: 600; letter-spacing: .06em; }
+.quote .last b { font-size: 20px; color: var(--amber-hi); text-shadow: 0 0 .4em rgba(255, 170, 60, .35); }
 .quote .chg { font-style: normal; margin-left: 8px; }
 .is-up { color: var(--up) !important; }
 .is-down { color: var(--down) !important; }
 .flash-up { background: rgba(66, 215, 125, .22); }
 .flash-down { background: rgba(255, 97, 80, .22); }
 
-/* panels */
-.grid {
-  flex: 1; min-height: 0;
-  display: grid; grid-template-columns: minmax(250px, 23%) minmax(0, 1fr) minmax(220px, 19%);
-  gap: 1px; background: var(--rule);
-}
-.panel { display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; min-height: 0; background: var(--bg); }
+.panel { display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; min-height: 0; background: var(--bg); transition: box-shadow .15s; }
 .panel > header {
   display: flex; justify-content: space-between; gap: 10px;
   padding: 5px 10px 4px; border-bottom: 1px solid var(--rule);
@@ -99,8 +120,14 @@ body {
   white-space: nowrap; overflow: hidden;
 }
 .panel > header b { color: var(--amber); font-weight: 600; }
+.panel.hl { box-shadow: inset 0 0 0 1px var(--amber); }
+.panel.hl > header { background: #140e05; color: var(--amber); }
 .body { position: relative; min-height: 0; overflow: hidden; }
 .body canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.p-map .body, .p-chart .body, .p-depth .body { cursor: crosshair; }
+.lg { display: inline-flex; align-items: center; gap: 2px; }
+.lg i { display: inline-block; width: 12px; height: 9px; }
+.lg em { font-style: normal; margin: 0 4px; }
 
 .tape { list-style: none; margin: 0; padding: 4px 0; }
 .tape li {
@@ -108,13 +135,33 @@ body {
   padding: 1px 10px; font-size: 12px; line-height: 17px;
   transition: background-color .6s ease;
 }
+.tape li:hover { background: #160f05; transition: none; }
 .tape li.new { background: rgba(255, 181, 71, .16); transition: none; }
 .tape time { color: var(--grey); }
 .tape b { font-weight: 600; }
 .tape .buy b, .tape .buy i { color: var(--up); }
 .tape .sell b, .tape .sell i { color: var(--down); }
-.tape span { color: var(--amber); text-align: right; min-width: 6ch; }
+.tape span { color: var(--amber); text-align: right; min-width: 5ch; }
 .tape i { font-style: normal; font-weight: 600; text-align: right; }
+
+/* tooltip for a heatmap tile */
+.tip {
+  position: fixed; left: 0; top: 0; z-index: 41; pointer-events: none;
+  min-width: 168px; padding: 7px 9px 8px;
+  background: rgba(7, 5, 2, .95); border: 1px solid var(--rule-hi);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .65);
+  color: var(--white); font: 500 11px/1.4 var(--mono); letter-spacing: .03em;
+  opacity: 0; transition: opacity .12s;
+}
+.tip.on { opacity: 1; }
+.tip-h { display: flex; justify-content: space-between; gap: 14px; align-items: baseline; }
+.tip-h b { color: var(--amber-hi); font-weight: 600; font-size: 14px; letter-spacing: .04em; }
+.tip-h span { color: var(--grey); }
+.tip-r { display: flex; justify-content: space-between; gap: 14px; align-items: baseline; margin-top: 1px; }
+.tip-r .up { color: var(--up); font-weight: 600; font-size: 13px; }
+.tip-r .down { color: var(--down); font-weight: 600; font-size: 13px; }
+.tip-r small { color: var(--amber-lo); font-size: 10px; }
+.tip canvas { display: block; width: 150px; height: 30px; margin-top: 6px; }
 
 /* status line */
 .status {
@@ -125,27 +172,36 @@ body {
 }
 .status .blk { display: inline-block; width: 8px; height: 13px; background: var(--amber); }
 .status em { font-style: normal; color: var(--amber); }
+.status .hint { display: none; color: var(--amber-lo); }
 @media (prefers-reduced-motion: no-preference) {
   .status .blk { animation: blink 1.06s steps(1) infinite; }
 }
+@media (hover: hover) and (min-width: 1100px) and (prefers-reduced-motion: no-preference) {
+  .status .hint { display: inline; }
+}
 @keyframes blink { 50% { opacity: 0; } }
 
-@media (max-width: 900px) {
+@media (max-width: 1360px) {
+  .quote .vol { display: none; }
+}
+@media (max-width: 1099px) {
+  body { height: auto; min-height: 100svh; overflow: auto; }
+  .grid { flex: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "center center" "depth tape"; grid-template-rows: auto 360px; }
+  .p-map { flex: none; height: clamp(260px, 44vw, 440px); }
+  .p-chart { flex: none; height: 300px; }
+}
+@media (max-width: 820px) {
   .fk { display: none; }
-  .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1.25fr) minmax(0, 1fr); }
-  .p-chart { grid-column: 1 / -1; grid-row: 1; }
 }
 @media (max-width: 560px) {
-  body { height: auto; min-height: 100svh; overflow: auto; }
+  .lens { width: 88px; height: 88px; margin: -44px 0 0 -44px; }
   .bar { gap: 8px; }
-  .hero { padding: 16px 12px 12px; }
-  .name { font-size: 10.6vw; }
-  .quote { gap: 2px 16px; font-size: 12px; }
-  .quote .last { flex-basis: 100%; }
-  .grid { flex: none; grid-template-columns: minmax(0, 1fr); grid-template-rows: 250px 286px; }
-  .p-chart { grid-row: 1; }
-  .p-depth { grid-row: 2; }
+  .grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "center" "depth"; grid-template-rows: auto 286px; }
   .p-tape { display: none; }
+  .p-map { order: -1; height: 212px; }
+  .p-chart { height: 250px; }
+  .quote { gap: 2px 16px; padding: 10px 12px; font-size: 12px; }
+  .quote .last { flex-basis: 100%; }
   .status { justify-content: space-between; }
   .status .wide, .panel .wide { display: none; }
 }
@@ -153,40 +209,49 @@ body {
 </head>
 <body>
 <div class="crt" aria-hidden="true"></div>
+<div class="lens" id="lens" aria-hidden="true"></div>
 
 <header class="bar">
   <span class="tag">SUONIO</span>
-  <span class="fk"><b>F1</b>BOOK</span>
-  <span class="fk"><b>F2</b>TAPE</span>
-  <span class="fk"><b>F3</b>PATH</span>
-  <span class="fk"><b>F4</b>MONTE CARLO</span>
+  <span class="fk" data-p="map"><b>F1</b>MAP</span>
+  <span class="fk" data-p="depth"><b>F2</b>BOOK</span>
+  <span class="fk" data-p="tape"><b>F3</b>TAPE</span>
+  <span class="fk" data-p="chart"><b>F4</b>PATH</span>
+  <span class="fk" data-p="chart"><b>F5</b>MONTE CARLO</span>
   <span class="grow"></span>
   <span class="feed"><i></i>FEED SIMULATED</span>
   <span class="clock" id="clock">--:--:--</span>
 </header>
 
-<section class="hero">
-  <h1 class="name" id="name" aria-label="Rasmus Suonio">RASMUS SUONIO</h1>
-  <div class="quote" aria-hidden="true">
-    <span class="last"><b id="q-last">100.01</b><em class="chg" id="q-chg">+0.00 +0.00%</em></span>
-    <span>BID <b id="q-bid">100.00</b> &times; <i id="q-bsz">0</i></span>
-    <span>ASK <b id="q-ask">100.02</b> &times; <i id="q-asz">0</i></span>
-    <span>SPREAD <b id="q-spr">0.02</b> <i id="q-bp">2.0 bp</i></span>
-    <span>VOLUME <b id="q-vol">0</b></span>
-    <span>MONTE CARLO +30s <b id="q-mc">-</b></span>
-  </div>
-</section>
-
-<main class="grid" aria-hidden="true">
-  <section class="panel p-depth">
+<main class="grid">
+  <section class="panel p-depth" aria-hidden="true">
     <header><span><b>DEPTH</b> &middot; LEVEL 2</span><span>SPREAD <b id="d-spr">0.02</b></span></header>
     <div class="body"><canvas id="depth"></canvas></div>
   </section>
-  <section class="panel p-chart">
-    <header><span><b>PATH</b> &middot; BID/ASK<span class="wide"> &middot; LAST 90s</span></span><span><b>MONTE CARLO</b><span class="wide"> &middot; 400 PATHS</span> &middot; NEXT 30s</span></header>
-    <div class="body"><canvas id="chart"></canvas></div>
-  </section>
-  <section class="panel p-tape">
+
+  <div class="center">
+    <div class="quote" aria-hidden="true">
+      <span class="last"><span class="sym">SUONIO</span> <b id="q-last">100.01</b><em class="chg" id="q-chg">+0.00 +0.00%</em></span>
+      <span>BID <b id="q-bid">100.00</b> &times; <i id="q-bsz">0</i></span>
+      <span>ASK <b id="q-ask">100.02</b> &times; <i id="q-asz">0</i></span>
+      <span>SPREAD <b id="q-spr">0.02</b> <i id="q-bp">2.0 bp</i></span>
+      <span class="vol">VOL <b id="q-vol">0</b></span>
+      <span>MONTE CARLO +30s <b id="q-mc">-</b></span>
+    </div>
+    <section class="panel p-map">
+      <header aria-hidden="true"><span><b>MAP</b> &middot; US EQUITIES<span class="wide"> BY SECTOR &middot; % CHANGE</span></span><span class="lg" id="legend"><em>-3%</em><i></i><i></i><i></i><i></i><i></i><i></i><i></i><em>+3%</em></span></header>
+      <div class="body">
+        <h1 class="sr">Rasmus Suonio</h1>
+        <canvas id="map" aria-hidden="true"></canvas>
+      </div>
+    </section>
+    <section class="panel p-chart" aria-hidden="true">
+      <header><span><b>PATH</b> &middot; BID/ASK<span class="wide"> &middot; LAST 90s</span></span><span><b>MONTE CARLO</b><span class="wide"> &middot; 400 PATHS</span> &middot; NEXT 30s</span></header>
+      <div class="body"><canvas id="chart"></canvas></div>
+    </section>
+  </div>
+
+  <section class="panel p-tape" aria-hidden="true">
     <header><span><b>TIME &amp; SALES</b></span><span id="t-count">0 PRINTS</span></header>
     <div class="body"><ol class="tape" id="tape"></ol></div>
   </section>
@@ -196,18 +261,38 @@ body {
   <span class="blk" aria-hidden="true"></span>
   <span><em>SITE OFFLINE FOR REBUILD</em><span class="wide"> &middot; BACK SOON</span></span>
   <span class="grow"></span>
+  <span class="hint">CLICK THE NAME TO MOVE THE MARKET &middot; CLICK THE BOOK TO TRADE</span>
+  <span class="grow"></span>
   <span>&copy; 2026 RASMUS SUONIO</span>
 </footer>
+
+<div class="tip" id="tip" aria-hidden="true">
+  <div class="tip-h"><b id="tip-sym">-</b><span id="tip-sec">-</span></div>
+  <div class="tip-r"><span id="tip-chg">-</span><small>SIMULATED &middot; 60s</small></div>
+  <canvas id="tip-spark"></canvas>
+</div>
 
 <script>
 (() => {
   'use strict';
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = id => document.getElementById(id);
-
-  /* ---------- simulated limit order book (integer ticks of 0.01) ---------- */
   const rnd = Math.random;
   const expo = m => -Math.log(1 - rnd()) * m;
+  const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+  let spare = null;
+  const gauss = () => {
+    if (spare !== null) { const s = spare; spare = null; return s; }
+    let u = 0, v = 0;
+    while (!u) u = rnd();
+    while (!v) v = rnd();
+    const r = Math.sqrt(-2 * Math.log(u));
+    spare = r * Math.sin(2 * Math.PI * v);
+    return r * Math.cos(2 * Math.PI * v);
+  };
+  const FONT = '"IBM Plex Mono", ui-monospace, monospace';
+
+  /* ---------- simulated limit order book (integer ticks of 0.01) ---------- */
   const M = { bid: new Map(), ask: new Map(), bb: 10000, ba: 10002, last: 10001, open: 10001, vol: 0, prints: 0, trades: [], onTrade: null };
   const lot = d => Math.max(1, Math.round((3 + Math.max(0, d) * 1.5) * (0.3 + rnd() * 1.4)));
   const edge = (map, hi) => { let b = hi ? -Infinity : Infinity; for (const p of map.keys()) if (hi ? p > b : p < b) b = p; return b; };
@@ -230,9 +315,9 @@ body {
     if (cut >= sz) map.delete(px); else map.set(px, sz - cut);
     refresh();
   }
-  function marketOrder(side, t) {
+  function marketOrder(side, t, size) {
     const map = side > 0 ? M.ask : M.bid;
-    let q = 1 + Math.floor(expo(4.5));
+    let q = size || 1 + Math.floor(expo(4.5));
     while (q > 0 && map.size > 3) {
       const px = side > 0 ? M.ba : M.bb, have = map.get(px), take = Math.min(q, have);
       q -= take;
@@ -248,8 +333,8 @@ body {
   function maintain() {
     for (const hi of [true, false]) {
       const map = hi ? M.bid : M.ask, best = hi ? M.bb : M.ba;
-      for (const p of Array.from(map.keys())) if (Math.abs(p - best) > 26) map.delete(p);
-      while (map.size < 15) {
+      for (const p of Array.from(map.keys())) if (Math.abs(p - best) > 30) map.delete(p);
+      while (map.size < 20) {
         const deep = edge(map, !hi);
         const px = hi ? deep - 1 - Math.floor(rnd() * 2) : deep + 1 + Math.floor(rnd() * 2);
         map.set(px, lot(Math.abs(px - best)));
@@ -267,16 +352,6 @@ body {
 
   /* ---------- history and Monte Carlo ---------- */
   const STEP_MS = 100, hist = [];
-  let spare = null;
-  const gauss = () => {
-    if (spare !== null) { const s = spare; spare = null; return s; }
-    let u = 0, v = 0;
-    while (!u) u = rnd();
-    while (!v) v = rnd();
-    const r = Math.sqrt(-2 * Math.log(u));
-    spare = r * Math.sin(2 * Math.PI * v);
-    return r * Math.cos(2 * Math.PI * v);
-  };
   const sigmaStep = () => {
     const n = Math.min(hist.length - 1, 300);
     if (n < 30) return 0.35;
@@ -306,14 +381,195 @@ body {
       const c = cols[k].sort();
       q.p05[k] = at(c, .05); q.p25[k] = at(c, .25); q.p50[k] = at(c, .5); q.p75[k] = at(c, .75); q.p95[k] = at(c, .95);
     }
-    mc = { t, sig, paths, q };
+    mc = { t, sig, paths, q, cols };
   }
+  // share of simulated paths at or above x (ticks from today's mid) after k steps
+  const probAbove = (k, x) => {
+    const c = mc.cols[k];
+    let lo = 0, hi = c.length;
+    while (lo < hi) { const m = (lo + hi) >> 1; if (c[m] < x) lo = m + 1; else hi = m; }
+    return (c.length - lo) / c.length;
+  };
 
   /* ---------- formatting ---------- */
   const px2 = p => (p / 100).toFixed(2);
   const shares = n => (n * 100).toLocaleString('en-US');
   const pad = (n, w) => String(n).padStart(w, '0');
   const wall = t => { const d = new Date(Date.now() - (performance.now() - t)); return pad(d.getHours(), 2) + ':' + pad(d.getMinutes(), 2) + ':' + pad(d.getSeconds(), 2) + '.' + pad(d.getMilliseconds(), 3); };
+  const pct = v => (v >= 0 ? '+' : '') + v.toFixed(2) + '%';
+
+  /* ---------- the pointer and the lens that follows it ---------- */
+  const P = { x: -1e4, y: -1e4, on: false, touch: false, up: 0 };
+  const L = { x: -1e4, y: -1e4 };
+  const lensEl = $('lens');
+  let lensR = 56, requestFrame = () => {};
+  const lensVisible = now => P.on && !(P.touch && P.up && now - P.up > 1600);
+  function ripple(x, y) {
+    if (reduce) return;
+    const r = document.createElement('div');
+    r.className = 'ripple';
+    r.style.left = x + 'px'; r.style.top = y + 'px';
+    document.body.appendChild(r);
+    setTimeout(() => r.remove(), 700);
+  }
+  const onPointer = e => {
+    P.x = e.clientX; P.y = e.clientY; P.on = true; P.touch = e.pointerType !== 'mouse';
+    if (e.type === 'pointerdown') { P.up = 0; if (P.touch) { L.x = P.x; L.y = P.y; } ripple(P.x, P.y); }
+    if (L.x < -1e3) { L.x = P.x; L.y = P.y; }
+    requestFrame();
+  };
+  window.addEventListener('pointermove', onPointer, { passive: true });
+  window.addEventListener('pointerdown', onPointer, { passive: true });
+  const lift = e => { if (e.pointerType !== 'mouse') { P.up = performance.now(); setTimeout(requestFrame, 1700); } };
+  window.addEventListener('pointerup', lift, { passive: true });
+  window.addEventListener('pointercancel', lift, { passive: true });
+  window.addEventListener('mouseout', e => { if (!e.relatedTarget) { P.on = false; requestFrame(); } });
+  window.addEventListener('blur', () => { P.on = false; requestFrame(); });
+  function moveLens(now, dt) {
+    const vis = lensVisible(now);
+    if (vis) {
+      const k = reduce ? 1 : 1 - Math.exp(-dt * 16);
+      L.x += (P.x - L.x) * k; L.y += (P.y - L.y) * k;
+    }
+    lensEl.classList.toggle('on', vis);
+    lensEl.style.transform = 'translate3d(' + L.x.toFixed(1) + 'px,' + L.y.toFixed(1) + 'px,0)';
+    return vis;
+  }
+
+  /* ---------- the name: a heatmap of US equities, one sector per letter ---------- */
+  const GLYPH = {
+    R: ['######.', '#######', '##...##', '##...##', '#######', '######.', '##..##.', '##...##', '##...##'],
+    A: ['.#####.', '#######', '##...##', '##...##', '#######', '#######', '##...##', '##...##', '##...##'],
+    S: ['.######', '#######', '##.....', '######.', '.######', '.....##', '.....##', '#######', '######.'],
+    M: ['##...##', '###.###', '#######', '##.#.##', '##...##', '##...##', '##...##', '##...##', '##...##'],
+    U: ['##...##', '##...##', '##...##', '##...##', '##...##', '##...##', '##...##', '#######', '.#####.'],
+    O: ['.#####.', '#######', '##...##', '##...##', '##...##', '##...##', '##...##', '#######', '.#####.'],
+    N: ['##...##', '###..##', '###..##', '##.#.##', '##.#.##', '##..###', '##..###', '##...##', '##...##'],
+    I: ['#######', '#######', '..###..', '..###..', '..###..', '..###..', '..###..', '#######', '#######'],
+  };
+  // biggest company first: the largest tile of each letter gets the first name
+  const SECTORS = [
+    ['SOFTWARE', 'MSFT ORCL CRM ADBE NOW INTU IBM ACN PANW PLTR SNPS CDNS CRWD ADSK FTNT WDAY DDOG ROP NET ZS'],
+    ['SEMIS & HW', 'NVDA AAPL AVGO AMD QCOM TXN AMAT MU LRCX ADI KLAC INTC MRVL ANET CSCO DELL MCHP ON HPQ MPWR'],
+    ['COMMS', 'GOOGL META NFLX TMUS DIS CMCSA VZ T CHTR EA TTWO WBD OMC LYV FOXA NWSA MTCH PINS IPG NYT'],
+    ['FINANCIALS', 'BRK.B JPM V MA BAC WFC GS MS AXP SPGI BLK C SCHW PGR CB MMC ICE CME PNC USB'],
+    ['HEALTH CARE', 'LLY UNH JNJ ABBV MRK TMO ABT ISRG AMGN DHR PFE BSX SYK GILD VRTX MDT REGN ELV CI ZTS'],
+    ['CONS DISC', 'AMZN TSLA HD MCD BKNG LOW TJX NKE SBUX CMG ORLY MAR ABNB GM HLT AZO ROST YUM F DHI'],
+    ['INDUSTRIALS', 'GE CAT RTX UNP HON ETN BA LMT DE UPS ADP GD NOC WM ITW FDX CSX EMR NSC PH'],
+    ['STAPLES', 'WMT COST PG KO PEP PM MDLZ MO CL TGT KMB GIS KDP KR HSY SYY STZ ADM CHD CLX'],
+    ['ENERGY', 'XOM CVX COP EOG SLB WMB MPC PSX KMI OXY VLO OKE HAL DVN BKR FANG EQT TRGP CTRA APA'],
+    ['UTILITIES', 'NEE SO DUK CEG SRE AEP VST D EXC PCG XEL ED PEG WEC EIX ETR AEE DTE PPL ES'],
+    ['REAL ESTATE', 'PLD AMT EQIX WELL SPG PSA O DLR CCI VICI EXR AVB EQR IRM CBRE ARE SBAC ESS MAA KIM'],
+    ['MATERIALS', 'LIN SHW APD ECL FCX NEM CTVA DOW DD NUE PPG MLM VMC IP BALL STLD CF MOS ALB IFF'],
+  ].map(([name, syms]) => ({ name, syms: syms.split(' '), f: 0 }));
+  const WORDS = ['RASMUS', 'SUONIO'], GW = 47, GH = 20;
+  const SIZES = [[3, 3], [2, 4], [4, 2], [3, 2], [2, 3], [5, 2], [2, 5], [2, 2], [3, 1], [1, 3], [2, 1], [1, 2], [1, 1]];
+
+  // cut one letter's cells into rectangles: mostly large tiles, a few small ones, different on every visit
+  function tileLetter(rows, gx, gy) {
+    const H = rows.length, Wd = rows[0].length;
+    const used = rows.map(r => new Uint8Array(r.length));
+    const free = (c, r) => r < H && c < Wd && rows[r][c] === '#' && !used[r][c];
+    const fits = (c, r, w, h) => { for (let y = r; y < r + h; y++) for (let x = c; x < c + w; x++) if (!free(x, y)) return false; return true; };
+    const out = [];
+    for (let r = 0; r < H; r++) {
+      for (let c = 0; c < Wd; c++) {
+        if (!free(c, r)) continue;
+        let best = [1, 1], score = -1;
+        for (const [w, h] of SIZES) {
+          if (!fits(c, r, w, h)) continue;
+          const s = Math.pow(w * h, 1.35) * (0.6 + rnd() * 0.8);
+          if (s > score) { score = s; best = [w, h]; }
+        }
+        const [w, h] = best;
+        for (let y = r; y < r + h; y++) for (let x = c; x < c + w; x++) used[y][x] = 1;
+        out.push({ x: gx + c, y: gy + r, w, h });
+      }
+    }
+    return out;
+  }
+  const tiles = [], letters = [];
+  WORDS.forEach((word, line) => {
+    [...word].forEach((ch, i) => {
+      const li = letters.length, gx = i * 8, gy = line * 11, sec = SECTORS[li];
+      const lt = tileLetter(GLYPH[ch], gx, gy);
+      for (const t of lt) t.key = t.w * t.h + rnd() * 0.9;
+      lt.sort((a, b) => b.key - a.key);
+      lt.forEach((t, k) => Object.assign(t, {
+        sym: sec.syms[k % sec.syms.length], sec: li, idio: gauss() * 0.85, chg: 0, base: 0, sv: 0, sf: 0,
+        hist: new Float32Array(60), flash: -1e9, appear: 0, scr: 0, lens: false, fs: 0,
+      }));
+      letters.push({ gx, gy, sec: li });
+      tiles.push(...lt);
+    });
+  });
+  // a market factor, a factor per sector and a name-specific part, in percent
+  const mkt = { f: 0.25 + gauss() * 0.45 };
+  for (const s of SECTORS) s.f = gauss() * 0.75;
+  function stepMarket(now) {
+    mkt.f += gauss() * 0.035 - mkt.f * 0.003;
+    for (const s of SECTORS) s.f += gauss() * 0.045 - s.f * 0.004;
+    for (const t of tiles) {
+      if (rnd() < 0.3) t.idio += gauss() * 0.08 - t.idio * 0.004;
+      const c = clamp(mkt.f + SECTORS[t.sec].f + t.idio, -6, 6);
+      if (now && Math.abs(c - t.base) > 0.18) t.flash = now;
+      t.base = c;
+      t.chg = clamp(c + t.sv, -6, 6);
+    }
+  }
+  function recordHist() { for (const t of tiles) { t.hist.copyWithin(0, 1); t.hist[59] = t.chg; } }
+
+  // a click on the map is news: a shock runs out from the click through the name and into the stock's order flow
+  const SHOCK_V = 55, shocks = [], orderQ = [];
+  let shockLive = false;
+  function shockAt(gx, gy, now) {
+    const s = (rnd() < 0.5 ? -1 : 1) * (1.3 + rnd() * 1.1);
+    shocks.push({ x: gx, y: gy, t: now, s });
+    if (shocks.length > 8) shocks.shift();
+    const side = s > 0 ? 1 : -1, n = 5 + Math.floor(rnd() * 5);
+    for (let i = 0; i < n; i++) orderQ.push({ at: now + 120 + i * 90 + rnd() * 60, side, sz: 3 + Math.floor(rnd() * 8) });
+  }
+  function applyShocks(now) {
+    while (shocks.length && now - shocks[0].t > 16000) shocks.shift();
+    if (!shocks.length && !shockLive) return;
+    shockLive = shocks.length > 0;
+    for (const t of tiles) {
+      let v = 0, f = 0;
+      const cx = t.x + t.w / 2, cy = t.y + t.h / 2;
+      for (const s of shocks) {
+        const d = Math.hypot(cx - s.x, cy - s.y), age = now - s.t - d / SHOCK_V * 1000;
+        if (age < 0) continue;
+        const amp = s.s * Math.exp(-d / 30);
+        v += amp * Math.exp(-age / 3200);
+        if (age < 300) f = Math.max(f, (1 - age / 300) * Math.min(1, 0.35 + Math.abs(amp) / 2));
+      }
+      t.sv = v; t.sf = f; t.chg = clamp(t.base + v, -6, 6);
+    }
+  }
+  // a click on the ladder takes every share between the touch and that price
+  function sweepTo(p, t) {
+    for (let n = 0; n < 40; n++) {
+      if (p >= M.ba && M.ask.size > 3) marketOrder(1, t, M.ask.get(M.ba));
+      else if (p <= M.bb && M.bid.size > 3) marketOrder(-1, t, M.bid.get(M.bb));
+      else break;
+    }
+    maintain();
+  }
+  for (let s = 0; s < 60; s++) { for (let k = 0; k < 5; k++) stepMarket(0); recordHist(); }
+
+  // diverging scale; even a flat name stays clearly lighter than the black page, so the letters hold their shape
+  const STOPS = [[-3, [228, 58, 48]], [-2, [188, 50, 44]], [-1, [142, 46, 42]], [-0.25, [102, 54, 49]], [0, [78, 73, 68]],
+                 [0.25, [54, 96, 64]], [1, [44, 132, 78]], [2, [44, 168, 94]], [3, [54, 206, 114]]];
+  const LUT = [];
+  for (let i = 0; i <= 120; i++) {
+    const v = -3 + i * 0.05;
+    let j = 1;
+    while (j < STOPS.length - 1 && v > STOPS[j][0]) j++;
+    const [v0, a] = STOPS[j - 1], [v1, b] = STOPS[j], f = clamp((v - v0) / (v1 - v0), 0, 1);
+    LUT.push(a.map((x, k) => Math.round(x + (b[k] - x) * f)));
+  }
+  const colourOf = v => LUT[Math.round((clamp(v, -3, 3) + 3) / 0.05)];
+  [...$('legend').querySelectorAll('i')].forEach((el, i) => { el.style.background = 'rgb(' + colourOf(i - 3).join(',') + ')'; });
 
   /* ---------- canvases ---------- */
   const fitCanvas = (cv, st) => {
@@ -326,6 +582,7 @@ body {
   };
   const depth = { cv: $('depth'), ctx: null, w: 1, h: 1, center: 0, prevB: new Map(), prevA: new Map(), flB: new Map(), flA: new Map() };
   const chart = { cv: $('chart'), ctx: null, w: 1, h: 1, lo: 0, hi: 0 };
+  const mapS = { cv: $('map'), ctx: null, w: 1, h: 1, m: 8, ox: 0, oy: 0, labels: false, hover: null };
   const hatch = (() => {
     const c = document.createElement('canvas'); c.width = c.height = 6;
     const g = c.getContext('2d');
@@ -333,9 +590,155 @@ body {
     g.beginPath(); g.moveTo(0, 6); g.lineTo(6, 0); g.stroke();
     return c;
   })();
-  const FONT = '"IBM Plex Mono", ui-monospace, monospace';
+  // a small framed label, kept inside the canvas
+  function tag(ctx, text, x, y, maxW, font) {
+    ctx.font = font || '600 10.5px ' + FONT;
+    const w = ctx.measureText(text).width + 12;
+    const bx = clamp(x, 2, Math.max(2, maxW - w - 2));
+    ctx.fillStyle = 'rgba(0, 0, 0, .88)'; ctx.fillRect(bx, y, w, 18);
+    ctx.strokeStyle = 'rgba(255, 181, 71, .75)'; ctx.lineWidth = 1; ctx.strokeRect(bx + 0.5, y + 0.5, w - 1, 17);
+    ctx.fillStyle = '#ffd79a'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(text, bx + 6, y + 9.5);
+  }
+  const local = (cv, w, h) => {
+    const r = cv.getBoundingClientRect(), x = P.x - r.left, y = P.y - r.top;
+    return x >= 0 && y >= 0 && x < w && y < h ? { x, y } : null;
+  };
 
-  function drawDepth(now) {
+  function layoutMap() {
+    const narrow = mapS.w < 560;
+    const padX = narrow ? 10 : 22, padT = narrow ? 10 : 26, padB = narrow ? 10 : 14;
+    mapS.m = Math.max(2, Math.min((mapS.w - 2 * padX) / GW, (mapS.h - padT - padB) / GH));
+    mapS.ox = Math.round((mapS.w - GW * mapS.m) / 2);
+    mapS.oy = Math.round(padT + (mapS.h - padT - padB - GH * mapS.m) / 2);
+    mapS.labels = !narrow && mapS.m >= 12;
+    // one-letter tickers (V, T, O) are sized like three-letter ones, so no lone giant letter sits in the name
+    for (const t of tiles) t.fs = Math.min(15, (t.w * mapS.m - 7) / (Math.max(3, t.sym.length) * 0.62), t.h * mapS.m * 0.4);
+  }
+
+  const GLITCH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&';
+  const scramble = n => { let s = ''; for (let i = 0; i < n; i++) s += GLITCH[Math.floor(rnd() * GLITCH.length)]; return s; };
+  function drawMap(now, lensOn) {
+    const S = mapS, ctx = S.ctx;
+    if (!ctx) return;
+    const { w, h, m, ox, oy } = S;
+    applyShocks(now);
+    ctx.clearRect(0, 0, w, h);
+    const r = S.cv.getBoundingClientRect();
+    const lx = L.x - r.left, ly = L.y - r.top, px = P.x - r.left, py = P.y - r.top, R = lensR;
+    const lensHere = lensOn && lx > -R && ly > -R && lx < w + R && ly < h + R;
+    const ptrHere = lensOn && px >= 0 && py >= 0 && px < w && py < h;
+    // a faint grid of points; inside the lens they grow into small crosses
+    const gx0 = ox - Math.floor(ox / m) * m, gy0 = oy - Math.floor(oy / m) * m;
+    ctx.fillStyle = 'rgba(255, 181, 71, .1)';
+    for (let y = gy0; y < h; y += m) for (let x = gx0; x < w; x += m) ctx.fillRect(x - 0.5, y - 0.5, 1, 1);
+    if (lensHere) {
+      for (let y = gy0; y < h; y += m) {
+        if (Math.abs(y - ly) > R) continue;
+        for (let x = gx0; x < w; x += m) {
+          const d = Math.hypot(x - lx, y - ly);
+          if (d > R) continue;
+          const f = 1 - d / R, s = 1 + 3 * f;
+          ctx.fillStyle = 'rgba(255, 200, 120, ' + (0.15 + 0.6 * f).toFixed(3) + ')';
+          ctx.fillRect(x - s / 2, y - 0.5, s, 1);
+          ctx.fillRect(x - 0.5, y - s / 2, 1, s);
+        }
+      }
+    }
+    if (S.labels) {
+      ctx.font = '500 ' + Math.min(10, m * 0.56).toFixed(1) + 'px ' + FONT;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = 'rgba(141, 138, 131, .95)';
+      for (const lt of letters) ctx.fillText(SECTORS[lt.sec].name, ox + (lt.gx + 3.5) * m, oy + lt.gy * m - Math.max(4, m * 0.3));
+    }
+    const gap = m >= 10 ? 2 : 1;
+    let hover = null;
+    for (const t of tiles) {
+      const age = now - t.appear;
+      if (age < 0) continue;
+      const x = ox + t.x * m, y = oy + t.y * m, tw = t.w * m, th = t.h * m;
+      let lf = 0;
+      if (lensHere) lf = clamp(1 - (Math.hypot(x + tw / 2 - lx, y + th / 2 - ly) - Math.min(tw, th) * 0.4) / R, 0, 1);
+      if (lf > 0.08) { if (!t.lens) { t.lens = true; if (!reduce) t.scr = Math.max(t.scr, now + 260); } } else t.lens = false;
+      const c = colourOf(t.chg);
+      const k = Math.min(0.75, 0.3 * lf + 0.22 * Math.max(0, 1 - (now - t.flash) / 240) + 0.5 * t.sf + (age < 220 ? 0.6 * (1 - age / 220) : 0));
+      ctx.fillStyle = 'rgb(' + ((c[0] + (255 - c[0]) * k) | 0) + ',' + ((c[1] + (240 - c[1]) * k) | 0) + ',' + ((c[2] + (220 - c[2]) * k) | 0) + ')';
+      ctx.fillRect(x + gap / 2, y + gap / 2, tw - gap, th - gap);
+      if (ptrHere && px >= x && px < x + tw && py >= y && py < y + th) hover = t;
+      const fs = t.fs, small = fs < 7.5;
+      if (small && !(lf > 0.3 && fs >= 4.6)) continue;
+      const a = small ? Math.min(1, (lf - 0.3) / 0.35) : 1;
+      const sym = now < t.scr ? scramble(t.sym.length) : t.sym;
+      const two = !small && th - gap >= fs * 2.45 && tw - gap >= 28;
+      const cx = x + tw / 2, cy = y + th / 2;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = '600 ' + fs.toFixed(1) + 'px ' + FONT;
+      ctx.fillStyle = 'rgba(255, 255, 255, ' + (0.94 * a).toFixed(3) + ')';
+      ctx.fillText(sym, cx, two ? cy - fs * 0.5 : cy + 0.5);
+      if (two) {
+        ctx.font = '500 ' + (fs * 0.8).toFixed(1) + 'px ' + FONT;
+        ctx.fillStyle = 'rgba(255, 255, 255, .76)';
+        ctx.fillText(pct(t.chg), cx, cy + fs * 0.62);
+      }
+    }
+    S.hover = hover;
+    if (hover) {
+      const x = ox + hover.x * m, y = oy + hover.y * m;
+      ctx.strokeStyle = '#ffe9c4'; ctx.lineWidth = 1.5;
+      ctx.strokeRect(x + 0.75, y + 0.75, hover.w * m - 1.5, hover.h * m - 1.5);
+    }
+    // the shock's wave front, and what it was
+    for (const s of shocks) {
+      const age = now - s.t;
+      if (age > 1500) continue;
+      const sx = ox + s.x * m, sy = oy + s.y * m;
+      ctx.strokeStyle = (s.s > 0 ? 'rgba(66, 215, 125, ' : 'rgba(255, 97, 80, ') + (0.6 * (1 - age / 1500)).toFixed(3) + ')';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(sx, sy, age / 1000 * SHOCK_V * m, 0, Math.PI * 2); ctx.stroke();
+      ctx.globalAlpha = Math.min(1, (1500 - age) / 400);
+      tag(ctx, 'SHOCK ' + pct(s.s), sx + 14, sy - 30 < 2 ? sy + 14 : sy - 30, w);
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  const tip = $('tip'), tipSym = $('tip-sym'), tipSec = $('tip-sec'), tipChg = $('tip-chg'), tipCv = $('tip-spark');
+  let tipT = null, tipAt = 0;
+  function drawSpark(t) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2), W = 150, H = 30;
+    if (tipCv.width !== W * dpr) { tipCv.width = W * dpr; tipCv.height = H * dpr; }
+    const g = tipCv.getContext('2d');
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, W, H);
+    let lo = Math.min(0, t.chg), hi = Math.max(0, t.chg);
+    for (const v of t.hist) { if (v < lo) lo = v; if (v > hi) hi = v; }
+    const span = Math.max(0.2, hi - lo), Yv = v => 2 + (hi - v) / span * (H - 4);
+    g.strokeStyle = 'rgba(141, 138, 131, .55)'; g.lineWidth = 1; g.setLineDash([2, 3]);
+    g.beginPath(); g.moveTo(0, Yv(0)); g.lineTo(W, Yv(0)); g.stroke(); g.setLineDash([]);
+    g.strokeStyle = t.chg >= 0 ? '#42d77d' : '#ff6150'; g.lineWidth = 1.4;
+    g.beginPath();
+    for (let i = 0; i <= 60; i++) { const x = i / 60 * W, y = Yv(i === 60 ? t.chg : t.hist[i]); if (i) g.lineTo(x, y); else g.moveTo(x, y); }
+    g.stroke();
+  }
+  function updateTip(now, lensOn) {
+    const t = lensOn ? mapS.hover : null;
+    if (!t) { tip.classList.remove('on'); tipT = null; return; }
+    if (t !== tipT || now - tipAt > 250) {
+      tipSym.textContent = t.sym;
+      tipSec.textContent = SECTORS[t.sec].name;
+      tipChg.textContent = pct(t.chg);
+      tipChg.className = t.chg >= 0 ? 'up' : 'down';
+      drawSpark(t);
+      tipT = t; tipAt = now;
+    }
+    tip.classList.add('on');
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    let x = P.x + 20, y = P.y + 20;
+    if (x + tw > window.innerWidth - 6) x = P.x - tw - 20;
+    if (y + th > window.innerHeight - 6) y = P.y - th - 20;
+    tip.style.transform = 'translate3d(' + Math.max(6, x).toFixed(0) + 'px,' + Math.max(6, y).toFixed(0) + 'px,0)';
+  }
+
+  function drawDepth(now, lensOn) {
     const { ctx, w, h } = depth;
     if (!ctx) return;
     ctx.clearRect(0, 0, w, h);
@@ -345,7 +748,7 @@ body {
     if (!depth.center || Math.abs(mid - depth.center) > rows * 0.18) depth.center = Math.round(mid);
     const top = depth.center + Math.floor(rows / 2);
     const y0 = Math.floor((h - rows * rowH) / 2);
-    // flashes when a level's size changes
+    depth.top = top; depth.y0 = y0; depth.rowH = rowH; depth.rows = rows;
     for (const [map, prev, fl] of [[M.bid, depth.prevB, depth.flB], [M.ask, depth.prevA, depth.flA]]) {
       for (const [p, s] of map) if (prev.get(p) !== s) fl.set(p, now);
       for (const p of prev.keys()) if (!map.has(p)) fl.set(p, now);
@@ -368,10 +771,11 @@ body {
       if (p === M.ba) { ctx.fillStyle = 'rgba(255, 97, 80, .12)'; ctx.fillRect(0, y, w, rowH); }
       const fb = Math.max(0, 1 - (now - (depth.flB.get(p) || -1e9)) / 320);
       const fa = Math.max(0, 1 - (now - (depth.flA.get(p) || -1e9)) / 320);
+      ctx.font = '500 12px ' + FONT;
       if (b) {
-        const L = Math.max(2, barMax * b / maxSz);
+        const Lb = Math.max(2, barMax * b / maxSz);
         ctx.fillStyle = 'rgba(66, 215, 125, ' + (0.32 + 0.55 * fb) + ')';
-        ctx.fillRect(cx - pw / 2 - L, y + 3, L, rowH - 6);
+        ctx.fillRect(cx - pw / 2 - Lb, y + 3, Lb, rowH - 6);
         ctx.textAlign = 'left';
         ctx.fillStyle = fb > 0.05 ? '#d8ffe6' : '#42d77d';
         ctx.fillText(shares(b), 8, yc);
@@ -380,9 +784,9 @@ body {
         ctx.fillRect(cx - pw / 2 - 18, y + 3, 18, rowH - 6);
       }
       if (a) {
-        const L = Math.max(2, barMax * a / maxSz);
+        const La = Math.max(2, barMax * a / maxSz);
         ctx.fillStyle = 'rgba(255, 97, 80, ' + (0.32 + 0.55 * fa) + ')';
-        ctx.fillRect(cx + pw / 2, y + 3, L, rowH - 6);
+        ctx.fillRect(cx + pw / 2, y + 3, La, rowH - 6);
         ctx.textAlign = 'right';
         ctx.fillStyle = fa > 0.05 ? '#ffe0da' : '#ff6150';
         ctx.fillText(shares(a), w - 8, yc);
@@ -394,7 +798,6 @@ body {
       ctx.fillStyle = (p === M.bb || p === M.ba) ? '#f2f0ea' : inSpread ? '#b07a2c' : '#ffb547';
       ctx.fillText(px2(p), cx, yc);
     }
-    // the spread: amber rules under the best ask and over the best bid, across the whole ladder
     const ra = top - M.ba, rb = top - M.bb;
     if (ra >= 0 && rb < rows) {
       const ya = y0 + ra * rowH + rowH, yb = y0 + rb * rowH;
@@ -404,9 +807,21 @@ body {
       if (yb > ya) { ctx.moveTo(0, yb + 0.5); ctx.lineTo(w, yb + 0.5); }
       ctx.stroke();
     }
+    // the lens: depth summed from the touch to the level under the pointer, which a click takes
+    const q = lensOn ? local(depth.cv, w, h) : null;
+    if (q && q.y >= y0 && q.y < y0 + rows * rowH) {
+      const row = Math.floor((q.y - y0) / rowH), p = top - row, yy = y0 + row * rowH;
+      ctx.strokeStyle = '#ffd79a'; ctx.lineWidth = 1; ctx.strokeRect(0.5, yy + 0.5, w - 1, rowH - 1);
+      const verb = reduce ? '' : P.touch ? 'TAP: ' : 'CLICK: ';
+      let label;
+      if (p <= M.bb) { let s = 0; for (const [k, v] of M.bid) if (k >= p) s += v; label = verb + 'SELL ' + shares(s) + ' DOWN TO ' + px2(p); }
+      else if (p >= M.ba) { let s = 0; for (const [k, v] of M.ask) if (k <= p) s += v; label = verb + 'BUY ' + shares(s) + ' UP TO ' + px2(p); }
+      else label = 'INSIDE THE SPREAD ' + px2(M.ba - M.bb);
+      tag(ctx, label, q.x - 40, yy > 30 ? yy - 22 : yy + rowH + 4, w);
+    }
   }
 
-  function drawChart(now) {
+  function drawChart(now, lensOn) {
     const { ctx, w, h } = chart;
     if (!ctx) return;
     ctx.clearRect(0, 0, w, h);
@@ -430,7 +845,6 @@ body {
     const span = Math.max(4, chart.hi - chart.lo);
     const Y = p => padT + ((chart.lo + span) - p) / span * plotH;
 
-    // grid and price axis
     const steps = [1, 2, 5, 10, 20, 25, 50, 100, 200];
     let g = steps[steps.length - 1];
     for (const s of steps) if (span / s <= 7) { g = s; break; }
@@ -444,7 +858,6 @@ body {
       ctx.fillStyle = '#8d8a83';
       ctx.fillText(px2(p), plotW + 8, y);
     }
-    // time axis
     ctx.textAlign = 'center';
     ctx.textBaseline = 'alphabetic';
     const marks = narrow ? [-60, -30, 0, 30] : [-90, -60, -30, 0, 15, 30];
@@ -457,7 +870,6 @@ body {
       ctx.fillStyle = s === 0 ? '#ffb547' : '#8d8a83';
       ctx.fillText(s === 0 ? 'NOW' : (s > 0 ? '+' : '') + s + 's', Math.min(Math.max(x, 16), plotW - 16), h - 5);
     }
-    // the spread over time: band between the best ask and the best bid
     if (hist.length - i0 > 1) {
       ctx.beginPath();
       ctx.moveTo(X(hist[i0].t), Y(hist[i0].ba));
@@ -477,7 +889,6 @@ body {
         ctx.stroke();
       }
     }
-    // prints
     for (let i = M.trades.length - 1; i >= 0; i--) {
       const tr = M.trades[i];
       if (tr.t < tL) break;
@@ -485,7 +896,6 @@ body {
       ctx.fillStyle = tr.side > 0 ? 'rgba(66, 215, 125, .55)' : 'rgba(255, 97, 80, .55)';
       ctx.beginPath(); ctx.arc(X(tr.t), Y(tr.px), r, 0, Math.PI * 2); ctx.fill();
     }
-    // Monte Carlo from the current mid
     if (mc) {
       const FX = k => nowX + (k / MC_STEPS) * (plotW - nowX);
       const band = (a, b, fill) => {
@@ -520,7 +930,6 @@ body {
       ctx.fillText('P50', plotW - 4, Y(mid + mc.q.p50[MC_STEPS]) - 8);
       ctx.fillText('P5', plotW - 4, Y(mid + mc.q.p05[MC_STEPS]) + 9);
     }
-    // the live price tag on the axis
     const yl = Y(M.last);
     ctx.fillStyle = '#ffb547';
     ctx.fillRect(plotW + 2, yl - 8, padR - 4, 16);
@@ -531,6 +940,33 @@ body {
     ctx.shadowColor = 'rgba(255, 181, 71, .9)'; ctx.shadowBlur = 10;
     ctx.beginPath(); ctx.arc(nowX, Y(mid), 3, 0, Math.PI * 2); ctx.fill();
     ctx.shadowBlur = 0;
+
+    // the lens: crosshair; in the past the quote at that moment, in the future the Monte Carlo odds
+    const q = lensOn ? local(chart.cv, w, h) : null;
+    if (q && q.x <= plotW && q.y >= padT && q.y <= padT + plotH) {
+      const price = Math.round((chart.lo + span) - (q.y - padT) / plotH * span);
+      ctx.strokeStyle = 'rgba(255, 215, 154, .55)'; ctx.lineWidth = 1; ctx.setLineDash([3, 4]);
+      ctx.beginPath();
+      ctx.moveTo(0, Math.round(q.y) + 0.5); ctx.lineTo(plotW, Math.round(q.y) + 0.5);
+      ctx.moveTo(Math.round(q.x) + 0.5, padT); ctx.lineTo(Math.round(q.x) + 0.5, padT + plotH);
+      ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#000'; ctx.fillRect(plotW + 2, q.y - 8, padR - 4, 16);
+      ctx.strokeStyle = '#ffd79a'; ctx.strokeRect(plotW + 2.5, q.y - 7.5, padR - 5, 15);
+      ctx.fillStyle = '#ffd79a'; ctx.font = '600 11px ' + FONT; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillText(px2(price), plotW + 7, q.y + 0.5);
+      let label;
+      if (q.x > nowX && mc) {
+        const k = clamp(Math.round((q.x - nowX) / (plotW - nowX) * MC_STEPS), 1, MC_STEPS);
+        label = 'P(ABOVE ' + px2(price) + ' IN ' + (k * STEP_MS / 1000).toFixed(1) + 's) ' + Math.round(probAbove(k, price - mid) * 100) + '%';
+      } else if (hist.length) {
+        const t = tL + q.x / nowX * SPAN;
+        let a = 0, b = hist.length - 1;
+        while (a < b) { const m = (a + b + 1) >> 1; if (hist[m].t <= t) a = m; else b = m - 1; }
+        const s = hist[a];
+        label = ((t - now) / 1000).toFixed(1) + 's  BID ' + px2(s.bb) + '  ASK ' + px2(s.ba);
+      }
+      if (label) tag(ctx, label, q.x + 12, q.y - 28 < padT ? q.y + 10 : q.y - 28, plotW, '600 11px ' + FONT);
+    }
   }
 
   /* ---------- quote line and tape ---------- */
@@ -574,22 +1010,12 @@ body {
     tCount.textContent = M.prints.toLocaleString('en-US') + ' PRINTS';
   }
 
-  /* ---------- the name: decodes once, glitches now and then ---------- */
-  const nameEl = $('name'), NAME = 'RASMUS SUONIO', GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&';
-  function decode(indices, dur) {
-    const t0 = performance.now();
-    const lock = NAME.split('').map((c, i) => indices.includes(i) ? t0 + dur * (0.35 + 0.65 * (indices.indexOf(i) / Math.max(1, indices.length - 1))) + rnd() * 120 : 0);
-    const tick = () => {
-      const t = performance.now();
-      let html = '', done = true;
-      for (let i = 0; i < NAME.length; i++) {
-        if (NAME[i] === ' ' || t >= lock[i]) html += NAME[i];
-        else { html += '<span class="z">' + GLYPHS[Math.floor(rnd() * GLYPHS.length)] + '</span>'; done = false; }
-      }
-      nameEl.innerHTML = html;
-      if (!done) setTimeout(tick, 42);
-    };
-    tick();
+  /* ---------- function keys light up their panels ---------- */
+  for (const fk of document.querySelectorAll('.fk[data-p]')) {
+    const panel = document.querySelector('.p-' + fk.dataset.p);
+    if (!panel) continue;
+    fk.addEventListener('pointerenter', () => panel.classList.add('hl'));
+    fk.addEventListener('pointerleave', () => panel.classList.remove('hl'));
   }
 
   /* ---------- clock ---------- */
@@ -612,29 +1038,56 @@ body {
     runMC(t1);
   })();
 
-  const resize = () => { fitCanvas(depth.cv, depth); fitCanvas(chart.cv, chart); };
+  const measureLens = () => { lensR = (lensEl.offsetWidth || 112) / 2; };
+  const resize = () => { fitCanvas(depth.cv, depth); fitCanvas(chart.cv, chart); fitCanvas(mapS.cv, mapS); layoutMap(); measureLens(); };
   resize();
-  if ('ResizeObserver' in window) {
-    const ro = new ResizeObserver(() => { resize(); if (reduce) { drawDepth(performance.now()); drawChart(performance.now()); } });
-    ro.observe(depth.cv); ro.observe(chart.cv);
-  } else window.addEventListener('resize', resize);
 
   if (reduce) {
-    const now = performance.now();
-    updateQuote(); flushTape(); drawDepth(now); drawChart(now);
-    if (document.fonts) document.fonts.ready.then(() => { drawDepth(performance.now()); drawChart(performance.now()); });
+    let queued = false;
+    const drawAll = () => {
+      queued = false;
+      const now = performance.now(), on = moveLens(now, 1);
+      drawMap(now, on); drawDepth(now, on); drawChart(now, on); updateTip(now, on);
+    };
+    requestFrame = () => { if (!queued) { queued = true; requestAnimationFrame(drawAll); } };
+    if ('ResizeObserver' in window) {
+      const ro = new ResizeObserver(() => { resize(); requestFrame(); });
+      ro.observe(depth.cv); ro.observe(chart.cv); ro.observe(mapS.cv);
+    } else window.addEventListener('resize', () => { resize(); requestFrame(); });
+    updateQuote(); flushTape(); drawAll();
+    if (document.fonts) document.fonts.ready.then(() => { layoutMap(); requestFrame(); });
     return;
   }
 
-  decode(NAME.split('').map((c, i) => i).filter(i => NAME[i] !== ' '), 1100);
-  setInterval(() => {
-    const k = 1 + Math.floor(rnd() * 2), pick = [];
-    while (pick.length < k) { const i = Math.floor(rnd() * NAME.length); if (NAME[i] !== ' ' && !pick.includes(i)) pick.push(i); }
-    decode(pick, 260);
-  }, 7000 + rnd() * 5000);
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(resize);
+    ro.observe(depth.cv); ro.observe(chart.cv); ro.observe(mapS.cv);
+  } else window.addEventListener('resize', resize);
+  if (document.fonts) document.fonts.ready.then(layoutMap);
+
+  mapS.cv.addEventListener('click', e => {
+    const r = mapS.cv.getBoundingClientRect();
+    shockAt((e.clientX - r.left - mapS.ox) / mapS.m, (e.clientY - r.top - mapS.oy) / mapS.m, performance.now());
+  });
+  depth.cv.addEventListener('click', e => {
+    if (!depth.rows) return;
+    const r = depth.cv.getBoundingClientRect(), row = Math.floor((e.clientY - r.top - depth.y0) / depth.rowH);
+    if (row >= 0 && row < depth.rows) sweepTo(depth.top - row, performance.now());
+  });
+
+  // the name builds itself left to right, tickers decoding as they land
+  const intro = performance.now() + 120;
+  for (const t of tiles) { t.appear = intro + (t.x / GW) * 700 + rnd() * 160; t.scr = t.appear + 300; }
+  // now and then one letter's tickers re-decode
+  const glitch = () => {
+    const li = Math.floor(rnd() * letters.length), now = performance.now();
+    for (const t of tiles) if (t.sec === li) t.scr = now + 160 + rnd() * 260;
+    setTimeout(glitch, 6000 + rnd() * 5000);
+  };
+  setTimeout(glitch, 5000);
 
   live = true;
-  let lastT = performance.now(), acc = 0, burst = 1, lastSample = lastT, lastDraw = 0, lastUI = 0;
+  let lastT = performance.now(), acc = 0, burst = 1, lastSample = lastT, lastDraw = 0, lastUI = 0, lastMkt = lastT, lastHist = lastT;
   const loop = now => {
     const dt = Math.min(0.1, (now - lastT) / 1000);
     lastT = now;
@@ -642,13 +1095,20 @@ body {
     burst += (1 - burst) * Math.min(1, dt * 0.9);
     acc += RATE * burst * dt * (0.5 + rnd());
     while (acc >= 1) { simEvent(now); acc -= 1; }
+    for (let i = orderQ.length - 1; i >= 0; i--) {
+      if (orderQ[i].at > now) continue;
+      marketOrder(orderQ[i].side, now, orderQ[i].sz); orderQ.splice(i, 1); maintain();
+    }
     if (now - lastSample >= STEP_MS) {
       if (now - lastSample > 1000) lastSample = now - STEP_MS;
       while (now - lastSample >= STEP_MS) { lastSample += STEP_MS; hist.push({ t: lastSample, bb: M.bb, ba: M.ba }); }
       while (hist.length > 1400) hist.shift();
     }
+    if (now - lastMkt >= 200) { lastMkt = now; stepMarket(now); }
+    if (now - lastHist >= 1000) { lastHist = now; recordHist(); }
     if (!mc || now - mc.t > 2000) runMC(now);
-    if (now - lastDraw >= 30) { drawDepth(now); drawChart(now); lastDraw = now; }
+    const on = moveLens(now, dt);
+    if (now - lastDraw >= 30) { drawMap(now, on); drawDepth(now, on); drawChart(now, on); updateTip(now, on); lastDraw = now; }
     if (now - lastUI >= 110) { updateQuote(); flushTape(); lastUI = now; }
     requestAnimationFrame(loop);
   };
