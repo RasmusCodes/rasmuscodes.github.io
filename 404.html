@@ -1,70 +1,660 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Not found · Rasmus Suonio</title>
-<meta name="description" content="Company research that states the call, the price and the evidence; the trading bots, simulators and data tools I build; a portfolio shown by weight; and essays.">
-<meta name="author" content="Rasmus Suonio">
-<meta property="og:site_name" content="Rasmus Suonio">
-<meta property="og:title" content="Not found">
-<meta property="og:description" content="Company research that states the call, the price and the evidence; the trading bots, simulators and data tools I build; a portfolio shown by weight; and essays.">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary"><meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121413" media="(prefers-color-scheme: dark)">
-<link rel="alternate" type="application/rss+xml" title="Rasmus Suonio" href="/feed.xml">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/static/fonts/fonts.css?v=298114e5">
-<link rel="stylesheet" href="/static/css/site.css?v=970e20e4">
-<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rasmus Suonio</title>
+<meta name="description" content="Rasmus Suonio. This site is being rebuilt.">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000'/%3E%3Cpath d='M5 22l6-7 5 4 6-9 5 5' fill='none' stroke='%23ffb547' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" href="/static/fonts/ibm-plex-mono-normal-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/static/fonts/ibm-plex-mono-normal-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(/static/fonts/ibm-plex-mono-normal-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url(/static/fonts/ibm-plex-mono-normal-500-latin.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 600; font-display: swap; src: url(/static/fonts/ibm-plex-mono-normal-600-latin.woff2) format('woff2'); }
+
+:root {
+  --bg: #000; --panel: #050402;
+  --amber: #ffb547; --amber-hi: #ffd79a; --amber-lo: #b07a2c;
+  --white: #f2f0ea; --grey: #8d8a83;
+  --rule: #3a2a12; --rule-hi: #5a4119;
+  --up: #42d77d; --down: #ff6150;
+  --key: #f2c230; --key-edge: #9c7a14;
+  --mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); }
+body {
+  height: 100vh; height: 100svh;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+  color: var(--amber);
+  font: 400 12.5px/1.35 var(--mono);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+}
+.crt {
+  position: fixed; inset: 0; z-index: 40; pointer-events: none;
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0, 0, 0, .16) 2px 3px),
+    radial-gradient(120% 90% at 50% 45%, transparent 62%, rgba(0, 0, 0, .55));
+}
+
+/* top bar */
+.bar {
+  flex: none; display: flex; align-items: center; gap: 6px;
+  height: 34px; padding: 0 10px;
+  border-bottom: 1px solid var(--rule);
+  white-space: nowrap; overflow: hidden;
+}
+.tag {
+  padding: 4px 9px 5px; border-radius: 3px;
+  background: var(--key); color: #1b1400;
+  box-shadow: inset 0 -3px 0 var(--key-edge);
+  font: 600 12.5px/1 var(--mono); letter-spacing: .04em;
+}
+.fk { padding: 4px 8px; color: var(--amber); border: 1px solid var(--rule-hi); font: 500 11.5px/1 var(--mono); letter-spacing: .03em; }
+.fk b { color: var(--white); font-weight: 600; margin-right: 5px; }
+.grow { flex: 1; }
+.feed { color: var(--grey); font-size: 11.5px; letter-spacing: .05em; }
+.feed i { display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: var(--up); box-shadow: 0 0 8px var(--up); vertical-align: 1px; }
+.clock { min-width: 8ch; text-align: right; color: var(--white); font-weight: 600; }
+
+/* hero: the name and the quote line */
+.hero { flex: none; padding: clamp(10px, 2.4vh, 26px) 14px clamp(10px, 2vh, 20px); border-bottom: 1px solid var(--rule); }
+.name {
+  margin: 0;
+  color: var(--amber);
+  font: 600 max(38px, min(12.2vw, 21vh, 190px))/.92 var(--mono);
+  letter-spacing: -.015em;
+  white-space: nowrap;
+  text-shadow: 0 0 .04em rgba(255, 190, 90, .9), 0 0 .28em rgba(255, 150, 40, .38);
+}
+.name .z { color: var(--white); }
+.quote { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 26px; margin-top: clamp(8px, 1.6vh, 16px); font-size: 13px; color: var(--amber-lo); letter-spacing: .03em; }
+.quote b { color: var(--white); font-weight: 600; }
+.quote i { font-style: normal; color: var(--amber); }
+.quote .last b { font-size: 22px; color: var(--amber-hi); text-shadow: 0 0 .4em rgba(255, 170, 60, .35); }
+.quote .chg { font-style: normal; margin-left: 8px; }
+.is-up { color: var(--up) !important; }
+.is-down { color: var(--down) !important; }
+.flash-up { background: rgba(66, 215, 125, .22); }
+.flash-down { background: rgba(255, 97, 80, .22); }
+
+/* panels */
+.grid {
+  flex: 1; min-height: 0;
+  display: grid; grid-template-columns: minmax(250px, 23%) minmax(0, 1fr) minmax(220px, 19%);
+  gap: 1px; background: var(--rule);
+}
+.panel { display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; min-height: 0; background: var(--bg); }
+.panel > header {
+  display: flex; justify-content: space-between; gap: 10px;
+  padding: 5px 10px 4px; border-bottom: 1px solid var(--rule);
+  color: var(--amber-lo); font: 500 11px/1.3 var(--mono); letter-spacing: .06em;
+  white-space: nowrap; overflow: hidden;
+}
+.panel > header b { color: var(--amber); font-weight: 600; }
+.body { position: relative; min-height: 0; overflow: hidden; }
+.body canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.tape { list-style: none; margin: 0; padding: 4px 0; }
+.tape li {
+  display: grid; grid-template-columns: 1fr auto auto 14px; gap: 10px;
+  padding: 1px 10px; font-size: 12px; line-height: 17px;
+  transition: background-color .6s ease;
+}
+.tape li.new { background: rgba(255, 181, 71, .16); transition: none; }
+.tape time { color: var(--grey); }
+.tape b { font-weight: 600; }
+.tape .buy b, .tape .buy i { color: var(--up); }
+.tape .sell b, .tape .sell i { color: var(--down); }
+.tape span { color: var(--amber); text-align: right; min-width: 6ch; }
+.tape i { font-style: normal; font-weight: 600; text-align: right; }
+
+/* status line */
+.status {
+  flex: none; display: flex; align-items: center; gap: 10px;
+  height: 26px; padding: 0 12px;
+  border-top: 1px solid var(--rule);
+  color: var(--grey); font-size: 11.5px; letter-spacing: .05em; white-space: nowrap; overflow: hidden;
+}
+.status .blk { display: inline-block; width: 8px; height: 13px; background: var(--amber); }
+.status em { font-style: normal; color: var(--amber); }
+@media (prefers-reduced-motion: no-preference) {
+  .status .blk { animation: blink 1.06s steps(1) infinite; }
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+@media (max-width: 900px) {
+  .fk { display: none; }
+  .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .p-chart { grid-column: 1 / -1; grid-row: 1; }
+}
+@media (max-width: 560px) {
+  body { height: auto; min-height: 100svh; overflow: auto; }
+  .bar { gap: 8px; }
+  .hero { padding: 16px 12px 12px; }
+  .name { font-size: 10.6vw; }
+  .quote { gap: 2px 16px; font-size: 12px; }
+  .quote .last { flex-basis: 100%; }
+  .grid { flex: none; grid-template-columns: minmax(0, 1fr); grid-template-rows: 250px 286px; }
+  .p-chart { grid-row: 1; }
+  .p-depth { grid-row: 2; }
+  .p-tape { display: none; }
+  .status { justify-content: space-between; }
+  .status .wide, .panel .wide { display: none; }
+}
+</style>
 </head>
-<body class="page-404">
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="masthead" data-masthead>
-  <div class="masthead__bar wrap">
-    <a class="brand" href="/" aria-label="Rasmus Suonio, home">
-      <span class="mark " aria-hidden="true">RS</span>
-      <span class="brand__name">Rasmus Suonio</span>
-    </a>
-    <div class="masthead__actions">
-      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch light or dark mode" title="Light or dark"><svg class="icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.25"/><path d="M12 3.75a8.25 8.25 0 0 1 0 16.5Z" fill="currentColor" stroke="none"/></svg></button>
-      <a class="btn btn--accent btn--sm" href="/subscribe/">Subscribe</a>
-    </div>
-  </div>
+<body>
+<div class="crt" aria-hidden="true"></div>
+
+<header class="bar">
+  <span class="tag">SUONIO</span>
+  <span class="fk"><b>F1</b>BOOK</span>
+  <span class="fk"><b>F2</b>TAPE</span>
+  <span class="fk"><b>F3</b>PATH</span>
+  <span class="fk"><b>F4</b>MONTE CARLO</span>
+  <span class="grow"></span>
+  <span class="feed"><i></i>FEED SIMULATED</span>
+  <span class="clock" id="clock">--:--:--</span>
 </header>
-<nav class="tabs" aria-label="Sections">
-  <div class="tabs__inner wrap">
-    <a class="tab" href="/">Home</a>
-    <a class="tab" href="/research/">Research</a>
-    <a class="tab" href="/portfolio/">Portfolio</a>
-    <a class="tab" href="/projects/">Projects</a>
-    <a class="tab" href="/essays/">Essays</a>
-    <a class="tab" href="/archive/">Archive</a>
-    <a class="tab" href="/about/">About</a>
+
+<section class="hero">
+  <h1 class="name" id="name" aria-label="Rasmus Suonio">RASMUS SUONIO</h1>
+  <div class="quote" aria-hidden="true">
+    <span class="last"><b id="q-last">100.01</b><em class="chg" id="q-chg">+0.00 +0.00%</em></span>
+    <span>BID <b id="q-bid">100.00</b> &times; <i id="q-bsz">0</i></span>
+    <span>ASK <b id="q-ask">100.02</b> &times; <i id="q-asz">0</i></span>
+    <span>SPREAD <b id="q-spr">0.02</b> <i id="q-bp">2.0 bp</i></span>
+    <span>VOLUME <b id="q-vol">0</b></span>
+    <span>MONTE CARLO +30s <b id="q-mc">-</b></span>
   </div>
-</nav>
-<main id="main">
-<section class="subpage">
-  <p class="label">404</p>
-  <h1 class="page-title">That page isn’t here.</h1>
-  <p class="page-lede">It may have moved, or it hasn’t been published yet.</p>
-  <p><a class="btn" href="/">Back to the front page</a></p>
 </section>
+
+<main class="grid" aria-hidden="true">
+  <section class="panel p-depth">
+    <header><span><b>DEPTH</b> &middot; LEVEL 2</span><span>SPREAD <b id="d-spr">0.02</b></span></header>
+    <div class="body"><canvas id="depth"></canvas></div>
+  </section>
+  <section class="panel p-chart">
+    <header><span><b>PATH</b> &middot; BID/ASK<span class="wide"> &middot; LAST 90s</span></span><span><b>MONTE CARLO</b><span class="wide"> &middot; 400 PATHS</span> &middot; NEXT 30s</span></header>
+    <div class="body"><canvas id="chart"></canvas></div>
+  </section>
+  <section class="panel p-tape">
+    <header><span><b>TIME &amp; SALES</b></span><span id="t-count">0 PRINTS</span></header>
+    <div class="body"><ol class="tape" id="tape"></ol></div>
+  </section>
 </main>
-<footer class="site-footer">
-  <div class="wrap site-footer__inner">
-    <div class="site-footer__brand">
-      <span class="mark mark--sm" aria-hidden="true">RS</span>
-      <div><strong>Rasmus Suonio</strong><span>Investment research, quant projects and portfolio notes.</span></div>
-    </div>
-    <nav class="site-footer__nav" aria-label="Footer">
-<a href="/research/">Research</a><a href="/portfolio/">Portfolio</a><a href="/projects/">Projects</a><a href="/essays/">Essays</a><a href="/archive/">Archive</a><a href="/about/">About</a>      <a href="/subscribe/">Subscribe</a>
-      <a href="/feed.xml">RSS</a>
-      <a href="https://github.com/RasmusCodes" rel="me noopener" target="_blank">GitHub</a>
-    </nav>
-    <p class="site-footer__legal">© 2026 Rasmus Suonio. Nothing on this site is investment advice. I am not a licensed financial adviser, and I may hold positions in securities I write about.</p>
-  </div>
+
+<footer class="status">
+  <span class="blk" aria-hidden="true"></span>
+  <span><em>SITE OFFLINE FOR REBUILD</em><span class="wide"> &middot; BACK SOON</span></span>
+  <span class="grow"></span>
+  <span>&copy; 2026 RASMUS SUONIO</span>
 </footer>
-<script src="/static/js/site.js?v=760444fd" defer></script>
+
+<script>
+(() => {
+  'use strict';
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = id => document.getElementById(id);
+
+  /* ---------- simulated limit order book (integer ticks of 0.01) ---------- */
+  const rnd = Math.random;
+  const expo = m => -Math.log(1 - rnd()) * m;
+  const M = { bid: new Map(), ask: new Map(), bb: 10000, ba: 10002, last: 10001, open: 10001, vol: 0, prints: 0, trades: [], onTrade: null };
+  const lot = d => Math.max(1, Math.round((3 + Math.max(0, d) * 1.5) * (0.3 + rnd() * 1.4)));
+  const edge = (map, hi) => { let b = hi ? -Infinity : Infinity; for (const p of map.keys()) if (hi ? p > b : p < b) b = p; return b; };
+  const refresh = () => { M.bb = edge(M.bid, true); M.ba = edge(M.ask, false); };
+  for (let d = 0; d < 16; d++) { M.bid.set(M.bb - d, lot(d)); M.ask.set(M.ba + d, lot(d)); }
+  function addOrder(side) {
+    const map = side > 0 ? M.bid : M.ask;
+    let px;
+    if (M.ba - M.bb > 1 && rnd() < 0.45) px = side > 0 ? M.bb + 1 : M.ba - 1;
+    else { const d = Math.floor(expo(3)); px = side > 0 ? M.bb - d : M.ba + d; }
+    map.set(px, (map.get(px) || 0) + lot(side > 0 ? M.bb - px : px - M.ba));
+    refresh();
+  }
+  function cancelOrder(side) {
+    const map = side > 0 ? M.bid : M.ask;
+    if (map.size < 7) return;
+    let i = Math.floor(rnd() * map.size), px = null;
+    for (const p of map.keys()) { if (i-- === 0) { px = p; break; } }
+    const sz = map.get(px), cut = 1 + Math.floor(rnd() * sz);
+    if (cut >= sz) map.delete(px); else map.set(px, sz - cut);
+    refresh();
+  }
+  function marketOrder(side, t) {
+    const map = side > 0 ? M.ask : M.bid;
+    let q = 1 + Math.floor(expo(4.5));
+    while (q > 0 && map.size > 3) {
+      const px = side > 0 ? M.ba : M.bb, have = map.get(px), take = Math.min(q, have);
+      q -= take;
+      if (take === have) map.delete(px); else map.set(px, have - take);
+      M.last = px; M.vol += take; M.prints += 1;
+      const tr = { t, px, sz: take, side };
+      M.trades.push(tr);
+      if (M.trades.length > 700) M.trades.shift();
+      if (M.onTrade) M.onTrade(tr);
+      refresh();
+    }
+  }
+  function maintain() {
+    for (const hi of [true, false]) {
+      const map = hi ? M.bid : M.ask, best = hi ? M.bb : M.ba;
+      for (const p of Array.from(map.keys())) if (Math.abs(p - best) > 26) map.delete(p);
+      while (map.size < 15) {
+        const deep = edge(map, !hi);
+        const px = hi ? deep - 1 - Math.floor(rnd() * 2) : deep + 1 + Math.floor(rnd() * 2);
+        map.set(px, lot(Math.abs(px - best)));
+      }
+    }
+    refresh();
+  }
+  function simEvent(t) {
+    const r = rnd(), side = rnd() < 0.5 ? 1 : -1;
+    if (r < 0.15) marketOrder(side, t);
+    else if (r < 0.64) addOrder(side);
+    else cancelOrder(side);
+    maintain();
+  }
+
+  /* ---------- history and Monte Carlo ---------- */
+  const STEP_MS = 100, hist = [];
+  let spare = null;
+  const gauss = () => {
+    if (spare !== null) { const s = spare; spare = null; return s; }
+    let u = 0, v = 0;
+    while (!u) u = rnd();
+    while (!v) v = rnd();
+    const r = Math.sqrt(-2 * Math.log(u));
+    spare = r * Math.sin(2 * Math.PI * v);
+    return r * Math.cos(2 * Math.PI * v);
+  };
+  const sigmaStep = () => {
+    const n = Math.min(hist.length - 1, 300);
+    if (n < 30) return 0.35;
+    let s = 0, s2 = 0;
+    for (let i = hist.length - n; i < hist.length; i++) {
+      const d = (hist[i].bb + hist[i].ba - hist[i - 1].bb - hist[i - 1].ba) / 2;
+      s += d; s2 += d * d;
+    }
+    return Math.max(0.12, Math.sqrt(Math.max(0, s2 / n - (s / n) * (s / n))));
+  };
+  const MC_STEPS = 300, MC_N = 400, MC_SHOW = 44;
+  let mc = null;
+  function runMC(t) {
+    const sig = sigmaStep();
+    const cols = [];
+    for (let k = 0; k <= MC_STEPS; k++) cols.push(new Float32Array(MC_N));
+    const paths = [];
+    for (let i = 0; i < MC_N; i++) {
+      let x = 0;
+      const keep = i < MC_SHOW ? new Float32Array(MC_STEPS + 1) : null;
+      for (let k = 1; k <= MC_STEPS; k++) { x += sig * gauss(); cols[k][i] = x; if (keep) keep[k] = x; }
+      if (keep) paths.push(keep);
+    }
+    const q = { p05: new Float32Array(MC_STEPS + 1), p25: new Float32Array(MC_STEPS + 1), p50: new Float32Array(MC_STEPS + 1), p75: new Float32Array(MC_STEPS + 1), p95: new Float32Array(MC_STEPS + 1) };
+    const at = (c, p) => c[Math.round(p * (MC_N - 1))];
+    for (let k = 1; k <= MC_STEPS; k++) {
+      const c = cols[k].sort();
+      q.p05[k] = at(c, .05); q.p25[k] = at(c, .25); q.p50[k] = at(c, .5); q.p75[k] = at(c, .75); q.p95[k] = at(c, .95);
+    }
+    mc = { t, sig, paths, q };
+  }
+
+  /* ---------- formatting ---------- */
+  const px2 = p => (p / 100).toFixed(2);
+  const shares = n => (n * 100).toLocaleString('en-US');
+  const pad = (n, w) => String(n).padStart(w, '0');
+  const wall = t => { const d = new Date(Date.now() - (performance.now() - t)); return pad(d.getHours(), 2) + ':' + pad(d.getMinutes(), 2) + ':' + pad(d.getSeconds(), 2) + '.' + pad(d.getMilliseconds(), 3); };
+
+  /* ---------- canvases ---------- */
+  const fitCanvas = (cv, st) => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(1, cv.clientWidth), h = Math.max(1, cv.clientHeight);
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    st.ctx = cv.getContext('2d');
+    st.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    st.w = w; st.h = h;
+  };
+  const depth = { cv: $('depth'), ctx: null, w: 1, h: 1, center: 0, prevB: new Map(), prevA: new Map(), flB: new Map(), flA: new Map() };
+  const chart = { cv: $('chart'), ctx: null, w: 1, h: 1, lo: 0, hi: 0 };
+  const hatch = (() => {
+    const c = document.createElement('canvas'); c.width = c.height = 6;
+    const g = c.getContext('2d');
+    g.strokeStyle = 'rgba(255, 181, 71, .28)'; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(0, 6); g.lineTo(6, 0); g.stroke();
+    return c;
+  })();
+  const FONT = '"IBM Plex Mono", ui-monospace, monospace';
+
+  function drawDepth(now) {
+    const { ctx, w, h } = depth;
+    if (!ctx) return;
+    ctx.clearRect(0, 0, w, h);
+    const rowH = h > 420 ? 19 : 17;
+    const rows = Math.max(9, Math.floor((h - 6) / rowH));
+    const mid = (M.bb + M.ba) / 2;
+    if (!depth.center || Math.abs(mid - depth.center) > rows * 0.18) depth.center = Math.round(mid);
+    const top = depth.center + Math.floor(rows / 2);
+    const y0 = Math.floor((h - rows * rowH) / 2);
+    // flashes when a level's size changes
+    for (const [map, prev, fl] of [[M.bid, depth.prevB, depth.flB], [M.ask, depth.prevA, depth.flA]]) {
+      for (const [p, s] of map) if (prev.get(p) !== s) fl.set(p, now);
+      for (const p of prev.keys()) if (!map.has(p)) fl.set(p, now);
+      prev.clear();
+      for (const [p, s] of map) prev.set(p, s);
+    }
+    let maxSz = 1;
+    for (let r = 0; r < rows; r++) { const p = top - r; maxSz = Math.max(maxSz, M.bid.get(p) || 0, M.ask.get(p) || 0); }
+    const cx = Math.round(w / 2), pw = 68, numW = 46;
+    const barMax = cx - pw / 2 - numW - 6;
+    ctx.font = '500 12px ' + FONT;
+    ctx.textBaseline = 'middle';
+    const pattern = ctx.createPattern(hatch, 'repeat');
+    for (let r = 0; r < rows; r++) {
+      const p = top - r, y = y0 + r * rowH, yc = y + rowH / 2 + 0.5;
+      const b = M.bid.get(p) || 0, a = M.ask.get(p) || 0;
+      const inSpread = p > M.bb && p < M.ba;
+      if (inSpread) { ctx.fillStyle = pattern; ctx.fillRect(0, y, w, rowH); }
+      if (p === M.bb) { ctx.fillStyle = 'rgba(66, 215, 125, .12)'; ctx.fillRect(0, y, w, rowH); }
+      if (p === M.ba) { ctx.fillStyle = 'rgba(255, 97, 80, .12)'; ctx.fillRect(0, y, w, rowH); }
+      const fb = Math.max(0, 1 - (now - (depth.flB.get(p) || -1e9)) / 320);
+      const fa = Math.max(0, 1 - (now - (depth.flA.get(p) || -1e9)) / 320);
+      if (b) {
+        const L = Math.max(2, barMax * b / maxSz);
+        ctx.fillStyle = 'rgba(66, 215, 125, ' + (0.32 + 0.55 * fb) + ')';
+        ctx.fillRect(cx - pw / 2 - L, y + 3, L, rowH - 6);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = fb > 0.05 ? '#d8ffe6' : '#42d77d';
+        ctx.fillText(shares(b), 8, yc);
+      } else if (fb > 0) {
+        ctx.fillStyle = 'rgba(66, 215, 125, ' + (0.3 * fb) + ')';
+        ctx.fillRect(cx - pw / 2 - 18, y + 3, 18, rowH - 6);
+      }
+      if (a) {
+        const L = Math.max(2, barMax * a / maxSz);
+        ctx.fillStyle = 'rgba(255, 97, 80, ' + (0.32 + 0.55 * fa) + ')';
+        ctx.fillRect(cx + pw / 2, y + 3, L, rowH - 6);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = fa > 0.05 ? '#ffe0da' : '#ff6150';
+        ctx.fillText(shares(a), w - 8, yc);
+      } else if (fa > 0) {
+        ctx.fillStyle = 'rgba(255, 97, 80, ' + (0.3 * fa) + ')';
+        ctx.fillRect(cx + pw / 2, y + 3, 18, rowH - 6);
+      }
+      ctx.textAlign = 'center';
+      ctx.fillStyle = (p === M.bb || p === M.ba) ? '#f2f0ea' : inSpread ? '#b07a2c' : '#ffb547';
+      ctx.fillText(px2(p), cx, yc);
+    }
+    // the spread: amber rules under the best ask and over the best bid, across the whole ladder
+    const ra = top - M.ba, rb = top - M.bb;
+    if (ra >= 0 && rb < rows) {
+      const ya = y0 + ra * rowH + rowH, yb = y0 + rb * rowH;
+      ctx.strokeStyle = 'rgba(255, 181, 71, .85)'; ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, ya - 0.5); ctx.lineTo(w, ya - 0.5);
+      if (yb > ya) { ctx.moveTo(0, yb + 0.5); ctx.lineTo(w, yb + 0.5); }
+      ctx.stroke();
+    }
+  }
+
+  function drawChart(now) {
+    const { ctx, w, h } = chart;
+    if (!ctx) return;
+    ctx.clearRect(0, 0, w, h);
+    const padR = 62, padT = 10, padB = 20;
+    const plotW = w - padR, plotH = h - padT - padB;
+    const narrow = w < 560;
+    const nowX = Math.round(plotW * (narrow ? 0.62 : 0.70));
+    const SPAN = narrow ? 60000 : 90000;
+    const tL = now - SPAN;
+    const X = t => ((t - tL) / SPAN) * nowX;
+    let i0 = 0;
+    while (i0 < hist.length - 1 && hist[i0].t < tL) i0++;
+    let lo = Math.min(M.bb, M.ba), hi = Math.max(M.bb, M.ba);
+    for (let i = i0; i < hist.length; i++) { if (hist[i].bb < lo) lo = hist[i].bb; if (hist[i].ba > hi) hi = hist[i].ba; }
+    const mid = (M.bb + M.ba) / 2;
+    if (mc) { lo = Math.min(lo, mid + mc.q.p05[MC_STEPS]); hi = Math.max(hi, mid + mc.q.p95[MC_STEPS]); }
+    const padP = Math.max(2, (hi - lo) * 0.1);
+    const tLo = lo - padP, tHi = hi + padP;
+    if (!chart.hi) { chart.lo = tLo; chart.hi = tHi; }
+    chart.lo += (tLo - chart.lo) * 0.06; chart.hi += (tHi - chart.hi) * 0.06;
+    const span = Math.max(4, chart.hi - chart.lo);
+    const Y = p => padT + ((chart.lo + span) - p) / span * plotH;
+
+    // grid and price axis
+    const steps = [1, 2, 5, 10, 20, 25, 50, 100, 200];
+    let g = steps[steps.length - 1];
+    for (const s of steps) if (span / s <= 7) { g = s; break; }
+    ctx.font = '500 11px ' + FONT;
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+    for (let p = Math.ceil(chart.lo / g) * g; p <= chart.lo + span; p += g) {
+      const y = Math.round(Y(p)) + 0.5;
+      ctx.strokeStyle = 'rgba(255, 181, 71, .09)';
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(plotW, y); ctx.stroke();
+      ctx.fillStyle = '#8d8a83';
+      ctx.fillText(px2(p), plotW + 8, y);
+    }
+    // time axis
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+    const marks = narrow ? [-60, -30, 0, 30] : [-90, -60, -30, 0, 15, 30];
+    for (const s of marks) {
+      const x = s <= 0 ? X(now + s * 1000) : nowX + (s / 30) * (plotW - nowX);
+      ctx.strokeStyle = s === 0 ? 'rgba(255, 181, 71, .45)' : 'rgba(255, 181, 71, .07)';
+      ctx.setLineDash(s === 0 ? [] : [2, 4]);
+      ctx.beginPath(); ctx.moveTo(Math.round(x) + 0.5, padT); ctx.lineTo(Math.round(x) + 0.5, padT + plotH); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = s === 0 ? '#ffb547' : '#8d8a83';
+      ctx.fillText(s === 0 ? 'NOW' : (s > 0 ? '+' : '') + s + 's', Math.min(Math.max(x, 16), plotW - 16), h - 5);
+    }
+    // the spread over time: band between the best ask and the best bid
+    if (hist.length - i0 > 1) {
+      ctx.beginPath();
+      ctx.moveTo(X(hist[i0].t), Y(hist[i0].ba));
+      for (let i = i0 + 1; i < hist.length; i++) { ctx.lineTo(X(hist[i].t), Y(hist[i - 1].ba)); ctx.lineTo(X(hist[i].t), Y(hist[i].ba)); }
+      ctx.lineTo(nowX, Y(M.ba)); ctx.lineTo(nowX, Y(M.bb));
+      for (let i = hist.length - 1; i > i0; i--) { ctx.lineTo(X(hist[i].t), Y(hist[i].bb)); ctx.lineTo(X(hist[i].t), Y(hist[i - 1].bb)); }
+      ctx.lineTo(X(hist[i0].t), Y(hist[i0].bb));
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(255, 181, 71, .2)';
+      ctx.fill();
+      for (const [key, col] of [['ba', 'rgba(255, 97, 80, .95)'], ['bb', 'rgba(66, 215, 125, .95)']]) {
+        ctx.strokeStyle = col; ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.moveTo(X(hist[i0].t), Y(hist[i0][key]));
+        for (let i = i0 + 1; i < hist.length; i++) { ctx.lineTo(X(hist[i].t), Y(hist[i - 1][key])); ctx.lineTo(X(hist[i].t), Y(hist[i][key])); }
+        ctx.lineTo(nowX, Y(key === 'ba' ? M.ba : M.bb));
+        ctx.stroke();
+      }
+    }
+    // prints
+    for (let i = M.trades.length - 1; i >= 0; i--) {
+      const tr = M.trades[i];
+      if (tr.t < tL) break;
+      const r = narrow ? 0.7 + Math.sqrt(tr.sz) * 0.32 : 1 + Math.sqrt(tr.sz) * 0.5;
+      ctx.fillStyle = tr.side > 0 ? 'rgba(66, 215, 125, .55)' : 'rgba(255, 97, 80, .55)';
+      ctx.beginPath(); ctx.arc(X(tr.t), Y(tr.px), r, 0, Math.PI * 2); ctx.fill();
+    }
+    // Monte Carlo from the current mid
+    if (mc) {
+      const FX = k => nowX + (k / MC_STEPS) * (plotW - nowX);
+      const band = (a, b, fill) => {
+        ctx.beginPath();
+        ctx.moveTo(FX(0), Y(mid));
+        for (let k = 1; k <= MC_STEPS; k += 2) ctx.lineTo(FX(k), Y(mid + a[k]));
+        for (let k = MC_STEPS; k >= 1; k -= 2) ctx.lineTo(FX(k), Y(mid + b[k]));
+        ctx.closePath(); ctx.fillStyle = fill; ctx.fill();
+      };
+      band(mc.q.p95, mc.q.p05, 'rgba(255, 181, 71, .08)');
+      band(mc.q.p75, mc.q.p25, 'rgba(255, 181, 71, .14)');
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(255, 181, 71, .16)';
+      for (const p of mc.paths) {
+        ctx.beginPath(); ctx.moveTo(FX(0), Y(mid));
+        for (let k = 3; k <= MC_STEPS; k += 3) ctx.lineTo(FX(k), Y(mid + p[k]));
+        ctx.stroke();
+      }
+      ctx.strokeStyle = '#ffd79a'; ctx.lineWidth = 1.4; ctx.setLineDash([5, 4]);
+      ctx.beginPath(); ctx.moveTo(FX(0), Y(mid));
+      for (let k = 2; k <= MC_STEPS; k += 2) ctx.lineTo(FX(k), Y(mid + mc.q.p50[k]));
+      ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = 'rgba(255, 181, 71, .55)'; ctx.lineWidth = 1;
+      for (const a of [mc.q.p05, mc.q.p95]) {
+        ctx.beginPath(); ctx.moveTo(FX(0), Y(mid));
+        for (let k = 2; k <= MC_STEPS; k += 2) ctx.lineTo(FX(k), Y(mid + a[k]));
+        ctx.stroke();
+      }
+      ctx.font = '600 10px ' + FONT; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = 'rgba(255, 181, 71, .85)';
+      ctx.fillText('P95', plotW - 4, Y(mid + mc.q.p95[MC_STEPS]) - 8);
+      ctx.fillText('P50', plotW - 4, Y(mid + mc.q.p50[MC_STEPS]) - 8);
+      ctx.fillText('P5', plotW - 4, Y(mid + mc.q.p05[MC_STEPS]) + 9);
+    }
+    // the live price tag on the axis
+    const yl = Y(M.last);
+    ctx.fillStyle = '#ffb547';
+    ctx.fillRect(plotW + 2, yl - 8, padR - 4, 16);
+    ctx.fillStyle = '#000';
+    ctx.font = '600 11px ' + FONT; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(px2(M.last), plotW + 7, yl + 0.5);
+    ctx.fillStyle = '#ffd79a';
+    ctx.shadowColor = 'rgba(255, 181, 71, .9)'; ctx.shadowBlur = 10;
+    ctx.beginPath(); ctx.arc(nowX, Y(mid), 3, 0, Math.PI * 2); ctx.fill();
+    ctx.shadowBlur = 0;
+  }
+
+  /* ---------- quote line and tape ---------- */
+  const q = { last: $('q-last'), chg: $('q-chg'), bid: $('q-bid'), ask: $('q-ask'), bsz: $('q-bsz'), asz: $('q-asz'), spr: $('q-spr'), bp: $('q-bp'), vol: $('q-vol'), mc: $('q-mc') };
+  const prevQ = { bb: 0, ba: 0, last: 0 }, dSpr = $('d-spr');
+  const flash = (el, cls) => { el.classList.remove('flash-up', 'flash-down'); void el.offsetWidth; el.classList.add(cls); setTimeout(() => el.classList.remove(cls), 260); };
+  function updateQuote() {
+    const chg = M.last - M.open;
+    q.last.textContent = px2(M.last);
+    q.last.className = M.last > prevQ.last ? 'is-up' : M.last < prevQ.last ? 'is-down' : q.last.className;
+    q.chg.textContent = (chg >= 0 ? '+' : '-') + px2(Math.abs(chg)) + ' ' + (chg >= 0 ? '+' : '-') + (Math.abs(chg) / M.open * 100).toFixed(2) + '%';
+    q.chg.className = 'chg ' + (chg > 0 ? 'is-up' : chg < 0 ? 'is-down' : '');
+    if (M.bb !== prevQ.bb) { q.bid.textContent = px2(M.bb); if (!reduce && prevQ.bb) flash(q.bid, M.bb > prevQ.bb ? 'flash-up' : 'flash-down'); }
+    if (M.ba !== prevQ.ba) { q.ask.textContent = px2(M.ba); if (!reduce && prevQ.ba) flash(q.ask, M.ba > prevQ.ba ? 'flash-up' : 'flash-down'); }
+    q.bsz.textContent = shares(M.bid.get(M.bb) || 0);
+    q.asz.textContent = shares(M.ask.get(M.ba) || 0);
+    q.spr.textContent = px2(M.ba - M.bb);
+    dSpr.textContent = px2(M.ba - M.bb);
+    q.bp.textContent = ((M.ba - M.bb) / ((M.ba + M.bb) / 2) * 1e4).toFixed(1) + ' bp';
+    q.vol.textContent = shares(M.vol);
+    if (mc) {
+      const mid = (M.bb + M.ba) / 2;
+      q.mc.textContent = px2(mid + mc.q.p05[MC_STEPS]) + ' / ' + px2(mid + mc.q.p50[MC_STEPS]) + ' / ' + px2(mid + mc.q.p95[MC_STEPS]);
+    }
+    prevQ.bb = M.bb; prevQ.ba = M.ba; prevQ.last = M.last;
+  }
+  const tape = $('tape'), tCount = $('t-count'), pending = [];
+  let live = false;
+  M.onTrade = tr => { if (live) pending.push(tr); };
+  const tapeRow = (tr, fresh) => {
+    const li = document.createElement('li');
+    li.className = (tr.side > 0 ? 'buy' : 'sell') + (fresh && !reduce ? ' new' : '');
+    li.innerHTML = '<time>' + wall(tr.t) + '</time><b>' + px2(tr.px) + '</b><span>' + shares(tr.sz) + '</span><i>' + (tr.side > 0 ? 'B' : 'S') + '</i>';
+    if (fresh && !reduce) setTimeout(() => li.classList.remove('new'), 60);
+    return li;
+  };
+  function flushTape() {
+    const max = Math.max(8, Math.floor(tape.parentElement.clientHeight / 18));
+    for (const tr of pending.splice(0)) tape.prepend(tapeRow(tr, true));
+    while (tape.children.length > max) tape.lastElementChild.remove();
+    tCount.textContent = M.prints.toLocaleString('en-US') + ' PRINTS';
+  }
+
+  /* ---------- the name: decodes once, glitches now and then ---------- */
+  const nameEl = $('name'), NAME = 'RASMUS SUONIO', GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&';
+  function decode(indices, dur) {
+    const t0 = performance.now();
+    const lock = NAME.split('').map((c, i) => indices.includes(i) ? t0 + dur * (0.35 + 0.65 * (indices.indexOf(i) / Math.max(1, indices.length - 1))) + rnd() * 120 : 0);
+    const tick = () => {
+      const t = performance.now();
+      let html = '', done = true;
+      for (let i = 0; i < NAME.length; i++) {
+        if (NAME[i] === ' ' || t >= lock[i]) html += NAME[i];
+        else { html += '<span class="z">' + GLYPHS[Math.floor(rnd() * GLYPHS.length)] + '</span>'; done = false; }
+      }
+      nameEl.innerHTML = html;
+      if (!done) setTimeout(tick, 42);
+    };
+    tick();
+  }
+
+  /* ---------- clock ---------- */
+  const clock = $('clock');
+  const tickClock = () => { const d = new Date(); clock.textContent = pad(d.getHours(), 2) + ':' + pad(d.getMinutes(), 2) + ':' + pad(d.getSeconds(), 2); };
+  tickClock();
+  setInterval(tickClock, 1000);
+
+  /* ---------- warm-up: 90 s of history before the first frame ---------- */
+  const RATE = 36;
+  (() => {
+    const t1 = performance.now();
+    for (let t = t1 - 92000; t < t1; t += STEP_MS) {
+      const n = Math.round(RATE * STEP_MS / 1000 * (0.4 + rnd() * 1.2));
+      for (let i = 0; i < n; i++) simEvent(t + rnd() * STEP_MS);
+      hist.push({ t, bb: M.bb, ba: M.ba });
+    }
+    M.open = hist[0] ? (hist[0].bb + hist[0].ba) >> 1 : M.last;
+    for (const tr of M.trades.slice(-40)) tape.prepend(tapeRow(tr, false));
+    runMC(t1);
+  })();
+
+  const resize = () => { fitCanvas(depth.cv, depth); fitCanvas(chart.cv, chart); };
+  resize();
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(() => { resize(); if (reduce) { drawDepth(performance.now()); drawChart(performance.now()); } });
+    ro.observe(depth.cv); ro.observe(chart.cv);
+  } else window.addEventListener('resize', resize);
+
+  if (reduce) {
+    const now = performance.now();
+    updateQuote(); flushTape(); drawDepth(now); drawChart(now);
+    if (document.fonts) document.fonts.ready.then(() => { drawDepth(performance.now()); drawChart(performance.now()); });
+    return;
+  }
+
+  decode(NAME.split('').map((c, i) => i).filter(i => NAME[i] !== ' '), 1100);
+  setInterval(() => {
+    const k = 1 + Math.floor(rnd() * 2), pick = [];
+    while (pick.length < k) { const i = Math.floor(rnd() * NAME.length); if (NAME[i] !== ' ' && !pick.includes(i)) pick.push(i); }
+    decode(pick, 260);
+  }, 7000 + rnd() * 5000);
+
+  live = true;
+  let lastT = performance.now(), acc = 0, burst = 1, lastSample = lastT, lastDraw = 0, lastUI = 0;
+  const loop = now => {
+    const dt = Math.min(0.1, (now - lastT) / 1000);
+    lastT = now;
+    if (rnd() < dt * 0.22) burst = 2 + rnd() * 2.2;
+    burst += (1 - burst) * Math.min(1, dt * 0.9);
+    acc += RATE * burst * dt * (0.5 + rnd());
+    while (acc >= 1) { simEvent(now); acc -= 1; }
+    if (now - lastSample >= STEP_MS) {
+      if (now - lastSample > 1000) lastSample = now - STEP_MS;
+      while (now - lastSample >= STEP_MS) { lastSample += STEP_MS; hist.push({ t: lastSample, bb: M.bb, ba: M.ba }); }
+      while (hist.length > 1400) hist.shift();
+    }
+    if (!mc || now - mc.t > 2000) runMC(now);
+    if (now - lastDraw >= 30) { drawDepth(now); drawChart(now); lastDraw = now; }
+    if (now - lastUI >= 110) { updateQuote(); flushTape(); lastUI = now; }
+    requestAnimationFrame(loop);
+  };
+  updateQuote();
+  requestAnimationFrame(loop);
+})();
+</script>
 </body>
 </html>

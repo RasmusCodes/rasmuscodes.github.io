@@ -1,3 +1,0 @@
-signal,rebalances,gross_mean_4w,net_mean_4w,t_gross,annualized_net
-"gap (Kalman, all channels)",103,0.00033495005,-0.00366505,0.048987523,-0.046611859
-P(price < value) (PF),103,-0.003779601,-0.007779601,-0.67026565,-0.096546159
