@@ -1,0 +1,88 @@
+/* Federal obligations by agency: layout on top of the site's game kit. */
+.ax-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 12px; margin: 0 0 16px; }
+.ax-field { display: flex; flex-direction: column; gap: 3px; min-width: 0; max-width: 100%; color: var(--grey); font-size: 12.5px; }
+.ax-field select {
+  height: 34px; max-width: 100%; padding: 0 8px; border: 1px solid var(--rule-hi); border-radius: 0;
+  background: var(--panel); color: var(--amber); font: 500 13.5px/1 var(--mono);
+}
+.ax-agf { flex: 0 1 290px; }
+.ax-agf select { width: 100%; }
+.ax-filters #clear { margin-left: auto; }
+
+.g-top .g-meta { flex-wrap: wrap; gap: 2px 18px; }
+.ax-grid { align-items: start; }
+.ax-grid > .g-panel { margin-top: 0; }
+.g-panel h2 span:last-child { font-weight: 500; }
+
+/* Chart */
+.ax-cap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin: 6px 0 0; color: var(--grey); font-size: 12.5px; }
+.ax-sw { display: inline-block; width: 10px; height: 10px; margin-right: 6px; }
+.is-nc.ax-sw, .ax-bar .is-nc { background: var(--amber); }
+.is-c.ax-sw, .ax-bar .is-c { background: var(--grey); }
+.g-chart .hit { fill: transparent; cursor: pointer; }
+.g-chart .hit:hover { fill: var(--rule); }
+.g-chart .bar, .g-chart .tot { pointer-events: none; }
+.g-chart .bar.nc { fill: var(--amber); }
+.g-chart .bar.c { fill: var(--grey); }
+.g-chart .is-dim { opacity: .35; }
+.g-chart text.tot { font-size: 10.5px; }
+.g-chart text.is-sel { fill: var(--white); }
+
+/* Agencies */
+.ax-agbody { padding: 8px 10px; }
+.ax-ags { margin: 0; padding: 0; list-style: none; }
+.ax-ag {
+  display: grid; grid-template-columns: 16ch minmax(0, 1fr) 7ch; align-items: center; gap: 8px;
+  width: 100%; padding: 3px 4px; border: 0; background: none; color: var(--white);
+  font: 400 13px/1.4 var(--mono); text-align: left; cursor: pointer;
+}
+.ax-ag:hover { background: var(--bg); }
+.ax-ag[aria-pressed="true"] { background: var(--rule); }
+.ax-agn { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ax-bar { display: flex; height: 9px; min-width: 0; }
+.ax-bar i { display: block; height: 100%; }
+.ax-agv { color: var(--amber); text-align: right; white-space: nowrap; }
+.ax-agmore { margin: 6px 4px 0; color: var(--grey); font-size: 12.5px; }
+.ax-agmore:empty { display: none; }
+
+/* Awards */
+.g-panel.ax-list { margin-top: 20px; }
+.ax-list h2 { flex-wrap: wrap; }
+.ax-list > .g-body { padding-top: 6px; }
+.ax-rows { container-type: inline-size; margin: 0; padding: 0; list-style: none; }
+.ax-row {
+  display: grid; grid-template-columns: 9ch minmax(0, 1fr) auto; grid-template-areas: "amt what how" ". l2 l2";
+  gap: 0 14px; padding: 6px 4px 7px; border-bottom: 1px dotted var(--rule); font-size: 13.5px; line-height: 1.4;
+}
+.ax-row:last-child { border-bottom: 0; }
+.ax-amt { grid-area: amt; color: var(--amber); font-weight: 600; text-align: right; white-space: nowrap; }
+.ax-what { grid-area: what; min-width: 0; overflow: hidden; color: var(--grey); white-space: nowrap; text-overflow: ellipsis; }
+.ax-what b { color: var(--white); font-weight: 500; }
+.ax-how { grid-area: how; font-size: 12.5px; text-align: right; white-space: nowrap; }
+.ax-how.is-nc { color: var(--amber); }
+.ax-how.is-c { color: var(--grey); }
+.ax-l2 { grid-area: l2; display: flex; gap: 14px; min-width: 0; font-size: 12.5px; }
+.ax-desc { flex: 1 1 auto; min-width: 0; overflow: hidden; color: var(--amber-lo); white-space: nowrap; text-overflow: ellipsis; }
+.ax-meta { flex: 0 0 auto; margin-left: auto; color: var(--grey); white-space: nowrap; }
+.ax-meta a { color: var(--amber); }
+.ax-empty { margin: 8px 0 0; color: var(--grey); }
+.ax-empty .g-key { margin-left: 8px; }
+.ax-more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-top: 8px; color: var(--grey); font-size: 13px; }
+.ax-more:has(#shown:empty) { display: none; }
+
+@container (max-width: 640px) {
+  .ax-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "amt how" "what what" "l2 l2"; }
+  .ax-amt { text-align: left; }
+  .ax-what { white-space: normal; }
+  .ax-how { white-space: normal; }
+  .ax-l2 { display: block; }
+  .ax-desc { display: block; white-space: normal; }
+  .ax-meta { display: block; white-space: normal; overflow-wrap: anywhere; }
+}
+
+.ax-source { margin: 16px 0 0; color: var(--grey); font-size: 12.5px; }
+
+@media (max-width: 420px) {
+  .ax-filters { gap: 8px 10px; }
+  .ax-agf { flex-basis: 100%; }
+}

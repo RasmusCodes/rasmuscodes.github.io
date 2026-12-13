@@ -1,0 +1,64 @@
+/* Neocloud recovery waterfall: layout on top of the site's game kit. */
+.nc-grid > .g-panel + .g-panel { margin-top: 0; }
+.nc-wf { margin-top: 20px; }
+.g-panel h2 { flex-wrap: wrap; column-gap: 16px; row-gap: 0; }
+.nc-keys { gap: 6px; margin: 0 0 12px; }
+.nc-keys .g-key { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 0; padding: 0 7px; font-size: 12.5px; }
+
+.nc-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 10px; }
+@media (max-width: 480px) {
+  .nc-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nc-stats .g-stat:last-child { grid-column: 1 / -1; }
+  .nc-stats .g-stat { padding: 8px 10px; }
+  .nc-stats .g-stat b { font-size: 19px; }
+}
+.nc-wfbody { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 10px 24px; align-items: start; }
+@media (max-width: 820px) { .nc-wfbody { grid-template-columns: minmax(0, 1fr); } }
+
+#scale .band { fill: var(--amber); fill-opacity: .18; }
+#scale .track { stroke: var(--rule-hi); stroke-width: 1; }
+#scale .rec { fill: var(--amber); stroke: var(--panel); stroke-width: 2; }
+#scale .mine { fill: none; stroke: var(--grey); stroke-width: 1.5; }
+#scale .be { fill: var(--white); stroke: var(--panel); stroke-width: 1.5; }
+#scale .be-s { fill: var(--panel); stroke: var(--white); stroke-width: 1.5; }
+#scale .be-ask { fill: none; stroke: var(--grey); stroke-width: 1; stroke-dasharray: 2 2; }
+#scale text.l-rec { fill: var(--white); font-size: 12px; font-weight: 600; }
+#scale text.l-be { fill: var(--white); }
+
+.nc-verdict { margin: 6px 0 0; color: var(--white); font-size: 13.5px; }
+.nc-note { margin: 8px 0 0; color: var(--grey); font-size: 12.5px; }
+.nc-note b { color: var(--white); font-weight: 600; }
+.nc-scen { margin: -4px 0 10px; }
+
+.nc-lab { margin: 0 0 6px; color: var(--grey); font-size: 12.5px; }
+.nc-ctl { margin: 0 0 12px; }
+.nc-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.nc-head label { font-size: 13.5px; }
+.nc-head output { color: var(--white); font: 600 16px/1 var(--mono); white-space: nowrap; }
+.nc-ctl input[type="range"] { display: block; width: 100%; margin: 6px 0 3px; accent-color: var(--key); }
+.nc-sub { margin: 0; color: var(--grey); font-size: 12px; line-height: 1.45; }
+.nc-rank { margin: 8px 0 0; }
+
+.nc-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 4px; padding: 0; list-style: none; color: var(--grey); font-size: 12.5px; }
+.nc-legend li { display: inline-flex; align-items: center; gap: 7px; }
+.nc-legend .sw { display: inline-block; width: 12px; height: 10px; }
+.sw-admin { background: var(--grey); }
+.sw-sec { background: var(--amber-lo); }
+.sw-res { background: var(--amber); }
+.sw-unpaid { background: var(--rule-hi); }
+#wf .admin { fill: var(--grey); }
+#wf .sec { fill: var(--amber-lo); }
+#wf .res { fill: var(--amber); }
+#wf .unpaid { fill: var(--rule-hi); }
+#wf .link { stroke: var(--grey); stroke-width: 1; stroke-dasharray: 3 3; }
+#wf text.row { fill: var(--amber); font-size: 12px; }
+#wf text.val { fill: var(--white); font-size: 12px; }
+
+.nc-scroll { overflow-x: auto; }
+.nc-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.nc-table th { color: var(--amber-lo); font-weight: 500; text-align: left; border-bottom: 1px solid var(--rule-hi); padding: 0 10px 5px 0; white-space: nowrap; }
+.nc-table td { padding: 5px 10px 5px 0; border-bottom: 1px dotted var(--rule); color: var(--white); white-space: nowrap; }
+.nc-table td:first-child { color: var(--amber); white-space: normal; }
+.nc-table .num { text-align: right; }
+
+.nc-src { margin: 14px 0 0; color: var(--grey); font-size: 12px; max-width: 110ch; }

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connectedness before crashes · Contagion Lab · Rasmus Suonio</title>
+<meta name="description" content="Scrub through 2005 to 2026 and watch the spillover network between 15 US market series, then test whether it tightens before bear markets.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="/play/kit/kit.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="/projects/contagion-lab/">Contagion Lab</a>
+  <h1>Connectedness before crashes</h1>
+</header>
+<main class="g-main">
+  <p class="g-lede">Drag through 2005–2026 to see how strongly 15 US market series pass shocks to each other. Does the web tighten before crashes? <b>Not reliably</b>: the year before 7 bear-market peaks looks like any other year.</p>
+  <div class="g-grid">
+    <div>
+      <section class="g-panel" aria-labelledby="net-h">
+        <h2 id="net-h"><span>Spillover network</span><span id="net-date"></span></h2>
+        <div class="g-body">
+          <div class="net-wrap" id="net-wrap"><svg class="g-chart net" id="net" role="img" aria-label="Spillover network"></svg></div>
+          <p class="readout" id="readout" aria-live="polite"></p>
+          <div class="tl-wrap" id="tl-wrap"><svg class="g-chart tl" id="tl" role="img" aria-label="Total connectedness from 2005 to 2026, bear markets shaded"></svg></div>
+          <div class="scrub">
+            <label for="scrub" class="sr-only">Date</label>
+            <input type="range" id="scrub" min="0" max="1" step="1" value="0">
+            <button class="g-key g-key--dark g-key--sm" id="play" type="button">Play</button>
+          </div>
+          <p class="legend"><span class="lg-dot lg-dot--on"></span>net transmitter <span class="lg-dot"></span>net receiver <span class="lg-line"></span>link of 5% or more <span class="lg-band"></span>bear market</p>
+        </div>
+      </section>
+    </div>
+    <div>
+      <section class="g-panel" aria-labelledby="pre-h">
+        <h2 id="pre-h"><span>The year before each peak</span></h2>
+        <div class="g-body">
+          <p class="hint">Change in total connectedness in the year before each peak, in points. Pick one to replay it.</p>
+          <div class="onsets" id="onsets" role="group" aria-label="Bear-market peaks"></div>
+          <div class="g-stats sm">
+            <div class="g-stat"><span>Mean change</span><b id="s-mean"></b></div>
+            <div class="g-stat"><span>Rose before</span><b id="s-up"></b></div>
+            <div class="g-stat"><span>Placebo p</span><b id="s-p"></b></div>
+          </div>
+          <p class="hint hist-h">5,000 sets of 7 random non-crisis dates. Shaded sets rose at least as much.</p>
+          <div class="hist-wrap" id="hist-wrap"><svg class="g-chart hist" id="hist" role="img" aria-label="Placebo distribution of the average change"></svg></div>
+          <div class="g-row draw-row">
+            <button class="g-key g-key--go" id="draw" type="button">Draw 7 random dates</button>
+          </div>
+          <p class="draw-out" id="draw-out" aria-live="polite">Your random dates appear on the timeline.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+  <p class="note">Real estimates from my pipeline: Diebold-Yilmaz connectedness (the share of each series' 10-day forecast error that comes from the others) from a 500-day rolling VAR, re-estimated weekly on Yahoo Finance, FRED and Cboe data. A line means shocks to one series explain at least 5% of the other's forecast error, averaged over both directions. Peaks are dated from 15% falls in the S&amp;P 500. The 5,000-set placebo test is the study's own; the button repeats it one set at a time in your browser.</p>
+</main>
+<script src="/play/kit/kit.js"></script>
+<script src="data.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Series against revenue · AAOI alt-data tracker · Rasmus Suonio</title>
+<meta name="description" content="Shift one of the AAOI tracker's public series up to four quarters ahead of or behind AAOI's reported revenue and watch the correlation against the bar it has to clear.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="/play/kit/kit.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="/projects/aaoi-alt-data-tracker/">AAOI alt-data tracker</a>
+  <h1>Series against revenue</h1>
+</header>
+<main class="g-main">
+  <p class="g-lede">Pick one of the tracker's public series and shift it up to four quarters ahead of or behind <b>AAOI's reported revenue</b>. The correlation is recomputed at every step, next to the value it needs to clear on so few quarters.</p>
+
+  <div class="ax-pick">
+    <div class="ax-select"><label for="series">Series</label><select id="series"></select></div>
+    <div class="ax-group" role="group" aria-label="AAOI revenue line">
+      <button class="g-key g-key--sm g-key--dark" type="button" data-t="total" aria-pressed="false">Total</button>
+      <button class="g-key g-key--sm" type="button" data-t="datacenter" aria-pressed="true">Datacenter</button>
+      <button class="g-key g-key--sm g-key--dark" type="button" data-t="catv" aria-pressed="false">CATV</button>
+    </div>
+    <div class="ax-group" role="group" aria-label="What to compare">
+      <button class="g-key g-key--sm" type="button" data-m="growth" aria-pressed="true">Growth on a year earlier</button>
+      <button class="g-key g-key--sm g-key--dark" type="button" data-m="levels" aria-pressed="false">Levels</button>
+    </div>
+  </div>
+
+  <div class="g-grid ax-grid">
+    <section class="g-panel" aria-labelledby="chart-h">
+      <h2 id="chart-h"><span>Quarterly</span><span id="chart-sub"></span></h2>
+      <div class="g-body">
+        <div class="ax-lead">
+          <label for="lead">Shift the series</label>
+          <input type="range" id="lead" min="-4" max="4" step="1" value="0">
+          <output id="lead-out" for="lead">Same quarter</output>
+        </div>
+        <p class="ax-legend" id="legend"></p>
+        <svg class="g-chart" id="chart" role="img" aria-label="Revenue and the chosen series by quarter"></svg>
+        <p class="ax-src" id="src"></p>
+      </div>
+    </section>
+
+    <section class="g-panel" aria-labelledby="corr-h">
+      <h2 id="corr-h"><span>Correlation</span><span id="corr-sub"></span></h2>
+      <div class="g-body">
+        <div class="g-stats ax-stats">
+          <div class="g-stat"><span>Pearson r</span><b id="st-r">0</b></div>
+          <div class="g-stat"><span>Quarters</span><b id="st-n">0</b></div>
+          <div class="g-stat"><span>Needed for 5%</span><b id="st-c">0</b></div>
+        </div>
+        <p class="ax-verdict" id="verdict" aria-live="polite"></p>
+        <svg class="g-chart ax-cgram" id="cgram" role="img" aria-label="Correlation at every shift"></svg>
+        <p class="ax-cap">r at every shift. Dashes mark the r needed for 5% significance with that many quarters. Click a bar to load that shift.</p>
+        <p class="ax-note" id="contrast"></p>
+      </div>
+    </section>
+  </div>
+
+  <details class="ax-more">
+    <summary>How the tracker's seven series are sourced</summary>
+    <div class="ax-scroll">
+      <table class="ax-table">
+        <caption class="sr-only">The tracker's seven data series, their sources and whether this demo plots them</caption>
+        <thead><tr><th scope="col">Series</th><th scope="col">Source</th><th scope="col">Frequency</th><th scope="col">In this demo</th></tr></thead>
+        <tbody id="seven"></tbody>
+      </table>
+    </div>
+  </details>
+
+  <p class="ax-source" id="foot"></p>
+</main>
+<script src="/play/kit/kit.js"></script>
+<script src="data.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

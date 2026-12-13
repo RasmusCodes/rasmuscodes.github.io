@@ -1,0 +1,64 @@
+/* Prices against outcomes: layout on top of the site's game kit. */
+.pm-keys, .pm-buckets { display: flex; flex-wrap: wrap; gap: 6px; }
+.pm-keys { margin: 0 0 12px; }
+.pm-buckets { margin: 0 0 14px; }
+.pm-buckets .g-key { min-width: 0; padding: 0 9px; }
+
+.pm-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 4px; color: var(--grey); font-size: 12.5px; }
+.pm-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.pm-mk { display: inline-block; flex: none; width: 10px; height: 10px; }
+.pm-mk--k { background: var(--amber); border-radius: 50%; }
+.pm-mk--p { background: var(--white); }
+.pm-mk--d { width: 16px; height: 0; border-top: 1px solid var(--grey); }
+.pm-mk--b { width: 12px; height: 12px; background: rgba(255, 181, 71, .14); border: 1px solid var(--rule-hi); }
+
+.pm-chart .diag { stroke: var(--grey); stroke-width: 1; }
+.pm-chart .band { fill: rgba(255, 181, 71, .1); }
+.pm-chart .band-edge { stroke: var(--rule-hi); stroke-width: 1; }
+.pm-chart .wk { stroke-width: 1.5; }
+.pm-chart .k .wk { stroke: var(--amber); }
+.pm-chart .p .wk { stroke: var(--white); }
+.pm-chart .k .dot { fill: var(--amber); stroke: var(--panel); stroke-width: 2; }
+.pm-chart .p .dot { fill: var(--white); stroke: var(--panel); stroke-width: 2; }
+.pm-chart .mark.is-on .dot { stroke: var(--key); }
+.pm-chart .hit { fill: transparent; cursor: crosshair; }
+.pm-chart text.axis-l { fill: var(--grey); }
+
+.pm-readout { min-height: 3em; margin: 8px 0 10px; color: var(--grey); font-size: 13.5px; }
+.pm-readout b { color: var(--white); font-weight: 500; }
+
+.pm-scroll { overflow-x: auto; }
+.pm-stats, .pm-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.pm-stats th, .pm-table th { color: var(--amber-lo); font-weight: 500; text-align: left; border-bottom: 1px solid var(--rule-hi); padding: 0 10px 5px 0; white-space: nowrap; }
+.pm-stats td, .pm-table td { padding: 5px 10px 5px 0; border-bottom: 1px dotted var(--rule); color: var(--white); white-space: nowrap; }
+.pm-stats td:first-child, .pm-table td:first-child { color: var(--amber); }
+.pm-stats .num, .pm-table .num { text-align: right; }
+.pm-stats td:first-child .pm-mk { margin-right: 7px; vertical-align: -1px; }
+.pm-note { margin: 10px 0 0; color: var(--grey); font-size: 12.5px; }
+.pm-help { margin: 0 0 12px; color: var(--grey); font-size: 13px; }
+
+.pm-venue { display: flex; align-items: baseline; gap: 8px; margin: 0 0 6px; color: var(--grey); font-size: 13px; }
+.pm-venue .pm-mk { transform: translateY(1px); }
+.pm-venue b { color: var(--white); font-weight: 600; }
+.pm-forest { margin: 0 0 8px; }
+.pm-forest .zero { stroke: var(--grey); stroke-width: 1; }
+.pm-forest .k { fill: var(--amber); stroke: var(--panel); stroke-width: 2; }
+.pm-forest .p { fill: var(--white); stroke: var(--panel); stroke-width: 2; }
+.pm-forest .kw { stroke: var(--amber); stroke-width: 1.5; }
+.pm-forest .pw { stroke: var(--white); stroke-width: 1.5; }
+
+.pm-details { margin-top: 18px; border: 1px solid var(--rule); background: var(--panel); }
+.pm-details summary { cursor: pointer; padding: 8px 12px; color: var(--amber); font-size: 13.5px; }
+.pm-details[open] summary { border-bottom: 1px solid var(--rule); }
+.pm-details .pm-scroll { padding: 10px 12px 12px; }
+.pm-table caption { caption-side: top; text-align: left; color: var(--grey); font-size: 12.5px; padding-bottom: 8px; }
+.pm-source { margin: 14px 0 0; color: var(--grey); font-size: 12.5px; }
+
+@media (max-width: 520px) {
+  .pm-legend { font-size: 12px; gap: 4px 12px; }
+  .pm-readout { font-size: 13px; }
+  .pm-stats { font-size: 12px; }
+  .pm-stats th { white-space: normal; vertical-align: bottom; }
+  .pm-stats th, .pm-stats td { padding-right: 8px; }
+  .pm-stats td:first-child .pm-mk { margin-right: 5px; }
+}

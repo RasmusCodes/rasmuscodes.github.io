@@ -1,0 +1,107 @@
+/* Shared look for the games: the site's terminal, sized for play. */
+:root {
+  --bg: #000; --panel: #0b0905; --amber: #ffb547; --amber-hi: #ffd79a; --amber-lo: #b07a2c;
+  --white: #f2f0ea; --grey: #8d8a83; --rule: #3a2a12; --rule-hi: #5a4119;
+  --up: #42d77d; --down: #ff6150; --key: #f2c230; --key-hi: #ffd95c; --key-edge: #9c7a14;
+  --go: #2fa84f; --go-edge: #1c6d32;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --serif: "Newsreader", Georgia, serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); }
+body { color: var(--amber); font: 400 15px/1.5 var(--mono); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; min-height: 100vh; }
+a { color: var(--amber); }
+:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[hidden] { display: none !important; }
+
+.g-top { display: flex; align-items: center; gap: 14px 22px; flex-wrap: wrap; padding: 14px max(16px, calc(50% - 560px)); border-bottom: 1px solid var(--rule); }
+.g-top a.g-back { color: var(--amber-lo); text-decoration: none; font-weight: 600; }
+.g-top a.g-back:hover { color: var(--amber); }
+.g-top h1 { margin: 0; color: var(--white); font: 600 18px/1.2 var(--mono); }
+.g-top .g-meta { margin-left: auto; display: flex; gap: 18px; color: var(--grey); font-size: 13px; }
+.g-top .g-meta b { color: var(--amber); font-weight: 600; }
+
+.g-main { width: min(1120px, 100% - 32px); margin: 0 auto; padding: 22px 0 56px; }
+.g-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; }
+.g-panel { border: 1px solid var(--rule); background: var(--panel); min-width: 0; }
+.g-panel + .g-panel { margin-top: 20px; }
+.g-panel h2 { display: flex; justify-content: space-between; gap: 10px; margin: 0; padding: 5px 10px; background: var(--amber); color: #000; font: 600 13.5px/1.35 var(--mono); }
+.g-body { padding: 14px; }
+.g-lede { margin: 0 0 14px; color: var(--grey); max-width: 70ch; }
+.g-lede b { color: var(--white); font-weight: 500; }
+
+/* Keys */
+.g-key {
+  --k: var(--key); --k-edge: var(--key-edge); --k-ink: #1b1400;
+  display: inline-grid; place-items: center; min-width: 44px; height: 42px; padding: 0 14px;
+  border: 0; border-radius: 5px; background: var(--k); color: var(--k-ink);
+  box-shadow: inset 0 -4px 0 var(--k-edge), inset 0 1px 0 rgba(255, 255, 255, .55), 0 1px 0 rgba(0, 0, 0, .6);
+  font: 600 14px/1 var(--mono); cursor: pointer; text-decoration: none; user-select: none;
+}
+.g-key:hover { --k: var(--key-hi); }
+.g-key:active { transform: translateY(2px); box-shadow: inset 0 -2px 0 var(--k-edge), inset 0 1px 3px rgba(0, 0, 0, .35); }
+.g-key[disabled] { opacity: .4; cursor: default; transform: none; }
+.g-key--go { --k: var(--go); --k-edge: var(--go-edge); --k-ink: #f3fff6; }
+.g-key--go:hover { --k: #38bd5c; }
+.g-key--dark { --k: #26231d; --k-edge: #0f0d09; --k-ink: var(--amber); box-shadow: inset 0 -4px 0 var(--k-edge), inset 0 1px 0 rgba(255, 255, 255, .08); }
+.g-key--dark:hover { --k: #322e26; }
+.g-key--sm { height: 34px; min-width: 34px; padding: 0 10px; font-size: 13px; }
+.g-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+/* Numbers */
+.g-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+.g-stat { padding: 10px 12px; background: var(--panel); }
+.g-stat span { display: block; color: var(--grey); font-size: 12px; }
+.g-stat b { display: block; margin-top: 2px; color: var(--white); font: 600 22px/1.2 var(--mono); }
+.up { color: var(--up) !important; }
+.down { color: var(--down) !important; }
+.g-flash-up { animation: g-up .5s ease; }
+.g-flash-down { animation: g-down .5s ease; }
+@keyframes g-up { from { background: rgba(66, 215, 125, .28); } }
+@keyframes g-down { from { background: rgba(255, 97, 80, .28); } }
+
+/* Tape */
+.g-tape { margin: 0; padding: 0; list-style: none; max-height: 260px; overflow: auto; font-size: 13.5px; }
+.g-tape li { display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; gap: 10px; padding: 5px 0; border-bottom: 1px dotted var(--rule); }
+.g-tape li span:first-child { color: var(--grey); }
+.g-tape li span:nth-child(2) { color: var(--white); }
+
+/* Charts */
+.g-chart { display: block; width: 100%; height: auto; }
+.g-chart text { fill: var(--grey); font: 11px var(--mono); }
+.g-chart .axis { stroke: var(--rule-hi); stroke-width: 1; }
+.g-chart .grid { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 2 4; }
+
+/* Result: a printed slip, like the site's notes */
+.g-result { display: none; margin-top: 20px; padding: 22px 22px 20px; background: #fdfdfb; color: #0f1a2b; font: 400 16px/1.55 var(--serif); box-shadow: 0 18px 34px rgba(0, 0, 0, .55); position: relative; }
+.g-result.is-on { display: block; }
+.g-result::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 7px; background: radial-gradient(circle at 5px 0, #000 2.6px, transparent 3px) 0 0 / 14px 7px repeat-x; }
+.g-result h2 { margin: 6px 0 4px; font: 600 26px/1.2 var(--serif); }
+.g-result .g-score { margin: 0 0 12px; font: 600 15px/1.4 var(--mono); color: #0b2a4a; }
+.g-result .g-score b { font-size: 30px; display: block; color: #0f1a2b; }
+.g-result p { margin: 0 0 10px; max-width: 68ch; }
+.g-result table { border-collapse: collapse; margin: 8px 0 14px; font: 400 14px/1.4 var(--mono); }
+.g-result td, .g-result th { padding: 5px 16px 5px 0; border-bottom: 1px solid #d5dbe4; text-align: left; }
+.g-result .num { text-align: right; }
+.g-result .g-learn { padding-top: 12px; border-top: 3px solid #0b2a4a; }
+.g-result .g-learn h3 { margin: 0 0 6px; font: 600 18px/1.3 var(--serif); }
+.g-result .g-key { margin-top: 6px; }
+
+@media (max-width: 820px) {
+  .g-grid { grid-template-columns: minmax(0, 1fr); }
+  .g-top .g-meta { margin-left: 0; width: 100%; }
+}
+
+/* In a frame on a project page: the page around it carries the title and the way back. */
+.g-embed body { min-height: 0; }
+.g-embed .g-top { padding: 10px 14px; }
+.g-embed .g-top .g-back, .g-embed .g-top h1 { display: none; }
+.g-embed .g-top .g-meta { margin-left: 0; }
+.g-embed .g-top:not(:has(.g-meta)) { display: none; }
+.g-embed .g-main { width: calc(100% - 28px); padding: 14px 0 18px; }
+@media (prefers-reduced-motion: reduce) {
+  .g-flash-up, .g-flash-down { animation: none; }
+  .g-key:active { transform: none; }
+}

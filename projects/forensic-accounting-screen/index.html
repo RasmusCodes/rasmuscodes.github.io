@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forensic accounting screen · Rasmus Suonio</title>
+<meta name="description" content="Earnings-manipulation and disclosure-quality models run on AAOI, Coherent and Lumentum straight from SEC data.">
+<meta name="author" content="Rasmus Suonio">
+<link rel="canonical" href="https://rasmuscodes.github.io/projects/forensic-accounting-screen/"><meta property="og:site_name" content="Rasmus Suonio">
+<meta property="og:title" content="Forensic accounting screen">
+<meta property="og:description" content="Earnings-manipulation and disclosure-quality models run on AAOI, Coherent and Lumentum straight from SEC data.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://rasmuscodes.github.io/projects/forensic-accounting-screen/"><meta name="twitter:card" content="summary"><meta name="theme-color" content="#000000">
+<link rel="alternate" type="application/rss+xml" title="Rasmus Suonio" href="/feed.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/fonts/fonts.css?v=298114e5">
+<link rel="stylesheet" href="/static/css/site.css?v=970e20e4">
+<link rel="stylesheet" href="/static/css/terminal.css?v=0a5b20c0">
+<script>try{var t=localStorage.getItem("theme");document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light")}catch(e){}</script>
+</head>
+<body class="tm-site page-post page-projects is-paper">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="tm-head" data-masthead>
+  <div class="tm-wrap tm-bar">
+    <a class="tm-brand" href="/" aria-label="Rasmus Suonio, home">Rasmus Suonio<span class="tm-brand__cursor" aria-hidden="true"></span></a>
+    <div class="tm-cmd-wrap">
+      <form class="tm-cmd" role="search" action="/archive/" method="get" data-cmd>
+        <span class="tm-cmd__prompt" aria-hidden="true">&gt;</span>
+        <label class="sr-only" for="tm-cmd-input">Go to a ticker, project, game or section</label>
+        <input id="tm-cmd-input" name="q" type="text" autocomplete="off" spellcheck="false" placeholder="NFLX, FIGG, PLAY or any word" aria-controls="tm-suggest" aria-autocomplete="list">
+        <button class="kc kc--go" type="submit">GO</button>
+      </form>
+      <ul class="tm-suggest" id="tm-suggest" role="listbox" hidden></ul>
+    </div>
+    <div class="tm-clock" data-clock aria-live="off"><span><b data-clock-time>--:--</b> New York</span><span data-clock-mkt>NYSE</span></div>
+  </div>
+  <nav class="tm-wrap tm-keys" aria-label="Sections">
+<a class="kc" href="/research/" data-code="RSCH"><i>RSCH</i><b>Research</b></a><a class="kc" href="/projects/" aria-current="page" data-code="PROJ"><i>PROJ</i><b>Projects</b></a><a class="kc" href="/play/" data-code="PLAY"><i>PLAY</i><b>Play</b></a><a class="kc" href="/portfolio/" data-code="PORT"><i>PORT</i><b>Portfolio</b></a><a class="kc" href="/essays/" data-code="ESSY"><i>ESSY</i><b>Essays</b></a><a class="kc" href="/archive/" data-code="ARCH"><i>ARCH</i><b>Archive</b></a>      <a class="kc" href="/about/" data-code="ABOUT"><i>ABOUT</i><b>About</b></a>
+      <a class="kc" href="/terminal/" data-code="TERM"><i>TERM</i><b>Terminal</b></a>
+    <span class="tm-keys__end">
+      <a class="kc kc--dark" href="/subscribe/" data-code="SUBS"><i>SUBS</i><b>Subscribe</b></a>
+      <button class="kc kc--dark" type="button" data-theme-toggle data-code="PAPR" aria-label="Switch between light paper and night paper"><i>PAPR</i><b data-theme-word>Night</b></button>
+    </span>
+  </nav>
+</header>
+<main id="main">
+<div class="progress" aria-hidden="true"><span data-progress></span></div>
+<div class="doc-paper">
+  <div class="doc-band"><div class="tm-wrap doc-band__inner">
+    <span><b>Rasmus Suonio</b>, project tear sheet</span>
+    <span><time datetime="2026-10-28">28 October 2026</time>, 1 min read</span>
+  </div></div>
+  <article class="doc">
+    <header class="doc-head">
+      <h1>Forensic accounting screen</h1>
+<p class="doc-sub">Earnings-manipulation and disclosure-quality models run on AAOI, Coherent and Lumentum straight from SEC data.</p>      <div class="doc-by">
+        <a href="/about/">Rasmus Suonio</a>
+        <a href="/projects/">Projects</a>
+        <div class="share" role="group" aria-label="Share" data-share="https://rasmuscodes.github.io/projects/forensic-accounting-screen/" data-title="Forensic accounting screen">
+  <button class="share__btn" type="button" data-copy aria-label="Copy link"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg></button>
+  <a class="share__btn" data-net="x" href="https://x.com/intent/post?url=https%3A//rasmuscodes.github.io/projects/forensic-accounting-screen/&amp;text=Forensic%20accounting%20screen" target="_blank" rel="noopener" aria-label="Share on X"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.17h1.7L7.4 4.74H5.58l11.09 14.43Z"/></svg></a>
+  <a class="share__btn" data-net="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//rasmuscodes.github.io/projects/forensic-accounting-screen/" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C21.4 8.65 22 11 22 14.1V21h-4v-6.1c0-1.45-.03-3.32-2.02-3.32-2.03 0-2.34 1.58-2.34 3.21V21H10V9Z"/></svg></a>
+  <a class="share__btn" data-net="email" href="mailto:?subject=Forensic%20accounting%20screen&amp;body=https%3A//rasmuscodes.github.io/projects/forensic-accounting-screen/" aria-label="Share by email"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></a>
+</div>
+      </div>
+    </header>
+
+<aside class="doc-key" aria-label="Project summary">
+  <div class="doc-key__rating"><span>FRNS, Oct 2026</span><span class="doc-key__stamp doc-key__stamp--done">Done</span></div>
+<dl><div><dt>Scores</dt><dd class="is-text">Beneish, Dechow, Montier, Piotroski, Altman</dd></div><div><dt>Text tests</dt><dd class="is-text">Fog, tone, Lazy Prices, Benford</dd></div></dl><div class="doc-key__links"><a href="/research/optical-forensic-screen/"><span>Read the research note</span><small>opens here</small></a></div><ul class="doc-key__stack"><li>Python</li></ul></aside>
+    <section class="doc-demo" aria-labelledby="demo-title">
+      <div class="doc-demo__bar">
+        <h2 id="demo-title">M-score calculator</h2>
+        <a href="/apps/forensic-accounting-screen/">Full screen</a>
+      </div>
+<p class="doc-demo__blurb">Load the eight Beneish M-score indices for AAOI, Coherent or Lumentum from SEC data, move any of them and watch the score against the −1.78 cutoff.</p>      <iframe class="doc-demo__frame" src="/apps/forensic-accounting-screen/?embed=1" title="M-score calculator" loading="lazy" style="height: 860px" data-autoheight></iframe>
+    </section>
+
+
+
+    <div class="prose">
+<p>A screen for accounting red flags at three optical-networking suppliers, built from SEC XBRL data and the filed documents themselves.</p>
+<ul>
+<li><strong>Accounting scores:</strong> the Beneish M-score (8- and 5-variable), Dechow F-score, Montier C-score, Piotroski F-score and a market-value Altman Z, each per fiscal year and on a trailing-twelve-month basis.</li>
+<li><strong>Text analysis of the 10-Ks:</strong> Fog readability, Loughran–McDonald tone, how much of each report is rewritten from one year to the next (“Lazy Prices”) and a Benford’s-law test on the tagged amounts.</li>
+<li><strong>Checks:</strong> three of the M-scores were recomputed by hand, and the balance sheets and cash-flow statements were checked against the filed text.</li>
+</ul>
+<p>The result: AAOI is the clear outlier. One distributor, Digicomm, was 53% of its 2025 revenue and 67–72% of its receivables. A rerun on the September-quarter filings on 12 November 2026 found Digicomm’s share of receivables down to 57%, with AAOI’s M-score above the cutoff for an eighth straight quarter-end.</p>
+
+    </div>
+
+    <footer class="doc-foot">
+<div class="doc-tags"><a href="/tags/accounting/">accounting</a><a href="/tags/forensics/">forensics</a><a href="/tags/optical/">optical</a></div>      <section class="doc-signup" aria-label="Subscribe">
+        <p><b>Get the next one by email</b>New research and essays by email. No spam, and you can unsubscribe at any time.</p>
+        <form class="subscribe" action="https://buttondown.com/api/emails/embed-subscribe/rasmuscodes" method="post" target="_blank">
+  <label class="sr-only" for="email-post">Email address</label>
+  <input class="subscribe__input" id="email-post" type="email" name="email" placeholder="Type your email…" autocomplete="email" required>
+<input type="hidden" name="embed" value="1">  <button class="btn btn--accent" type="submit">Subscribe</button>
+</form>
+
+      </section>
+      <nav class="doc-pager" aria-label="More projects">
+<a href="/projects/netflix-earnings-volatility/"><span>Previous</span>Netflix earnings-volatility study</a><a class="is-next" href="/projects/gta6-sentiment-model/"><span>Next</span>GTA VI sentiment model</a>      </nav>
+    </footer>
+  </article>
+</div>
+</main>
+<footer class="tm-foot">
+  <div class="tm-wrap tm-foot__inner">
+    <nav aria-label="Footer">
+<a href="/research/">Research</a><a href="/portfolio/">Portfolio</a><a href="/projects/">Projects</a><a href="/play/">Play</a><a href="/essays/">Essays</a><a href="/archive/">Archive</a><a href="/about/">About</a><a href="/terminal/">Terminal</a>      <a href="/subscribe/">Subscribe</a>
+      <a href="/feed.xml">RSS</a>
+      <a href="https://github.com/RasmusCodes" rel="me noopener" target="_blank">GitHub</a>
+    </nav>
+    <span>© 2026 Rasmus Suonio</span>
+<p>Nothing on this site is investment advice. I am not a licensed financial adviser, and I may hold positions in securities I write about.</p>  </div>
+</footer>
+<script src="/static/js/site.js?v=760444fd" defer></script>
+<script src="/static/js/terminal.js?v=5e333154" defer></script>
+</body>
+</html>

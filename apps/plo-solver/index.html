@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solved flop browser · PLO solver · Rasmus Suonio</title>
+<meta name="description" content="Browse 30 Pot-Limit Omaha flops my solver solved exactly in five standard spots: how often each kind of hand bets, at which size, and what it earns.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="/play/kit/kit.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="/projects/plo-solver/">PLO solver</a>
+  <h1>Solved flop browser</h1>
+</header>
+<main class="g-main">
+  <p class="g-lede">Pick a spot and one of 30 flops my solver solved exactly to see how often each kind of hand bets, at which size, and what it earns.</p>
+
+  <div class="fb-pick">
+    <label class="fb-select"><span>Spot</span><select id="spot"></select></label>
+    <div class="fb-group"><span class="fb-lab" id="lab-menu">Flop bets</span><div class="fb-keys" id="menus" role="group" aria-labelledby="lab-menu"></div></div>
+    <div class="fb-group"><span class="fb-lab" id="lab-dec">Decision</span><div class="fb-keys" id="decs" role="group" aria-labelledby="lab-dec"></div></div>
+  </div>
+
+  <section class="g-panel fb-flops" aria-labelledby="flops-h">
+    <h2 id="flops-h"><span>Flop</span><span id="flops-sub">30 representative flops</span></h2>
+    <div class="g-body fb-flop-groups" id="flops" role="radiogroup" aria-labelledby="flops-h"></div>
+  </section>
+
+  <div class="fb-layout">
+    <section class="g-panel fb-grid-panel" aria-labelledby="grid-h">
+      <h2 id="grid-h"><span>Hand classes</span><span id="grid-sub"></span></h2>
+      <div class="g-body">
+        <p class="fb-line" id="line" aria-live="polite"></p>
+        <div class="fb-scroll">
+          <table class="fb-grid" id="grid" role="grid" aria-labelledby="grid-h"></table>
+        </div>
+        <div class="fb-legend" id="legend"></div>
+      </div>
+    </section>
+
+    <section class="g-panel fb-cell-panel" aria-labelledby="cell-h">
+      <h2 id="cell-h"><span>Hand class</span><span id="cell-sub"></span></h2>
+      <div class="g-body">
+        <p class="fb-play" id="cell-play"></p>
+        <div class="fb-bar" id="cell-bar" aria-hidden="true"></div>
+        <dl class="fb-facts" id="cell-facts"></dl>
+        <p class="fb-cell-note" id="cell-note"></p>
+      </div>
+    </section>
+
+    <section class="g-panel fb-stat-panel" aria-labelledby="stat-h">
+      <h2 id="stat-h"><span>This flop</span><span id="stat-sub"></span></h2>
+      <div class="g-body">
+        <div class="g-stats">
+          <div class="g-stat"><span id="s-bet-l">Bets</span><b id="s-bet"></b></div>
+          <div class="g-stat"><span id="s-ev-l">EV here</span><b id="s-ev"></b></div>
+          <div class="g-stat"><span>Exploitability, % of pot</span><b id="s-expl"></b></div>
+          <div class="g-stat"><span>Flops it stands for</span><b id="s-weight"></b></div>
+        </div>
+        <p class="fb-note" id="stat-note"></p>
+      </div>
+    </section>
+  </div>
+
+  <p class="fb-source" id="source"></p>
+  <p class="fb-source">Library label: <span id="label"></span></p>
+</main>
+<script src="/play/kit/kit.js"></script>
+<script src="data.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

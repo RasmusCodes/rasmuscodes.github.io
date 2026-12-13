@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Push/fold chart explorer · NLH solver · Rasmus Suonio</title>
+<meta name="description" content="Push/fold charts from my no-limit hold'em solver for 2, 3, 6 and 9 players at 5 to 20 big blinds, with each hand's EV and the solver's own accuracy label.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="/play/kit/kit.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="/projects/nlh-solver/">NLH solver</a>
+  <h1>Push/fold chart explorer</h1>
+</header>
+<main class="g-main">
+  <p class="g-lede">Pick a table size, stack depth and seat to see which hands my solver goes all in with, or calls an all-in with, when every player can only fold or go all in. Point at a hand, or tab to the chart and use the arrow keys, for its EV and how its play changes with stack depth.</p>
+
+  <div class="pf-layout">
+    <section class="g-panel pf-ctl-panel" aria-labelledby="ctl-h">
+      <h2 id="ctl-h"><span>Table and seat</span></h2>
+      <div class="g-body pf-ctl">
+        <span class="pf-lab" id="lab-n">Players</span>
+        <div class="pf-keys" id="tables" role="group" aria-labelledby="lab-n"></div>
+        <label class="pf-lab" for="stack">Stacks</label>
+        <div class="pf-slider">
+          <div class="pf-track">
+            <input type="range" id="stack" min="0" max="6" step="1" value="3">
+            <div class="pf-ticks" id="ticks" aria-hidden="true"></div>
+          </div>
+          <output id="stack-out" for="stack">10 bb</output>
+        </div>
+        <span class="pf-lab" id="lab-seat">Seat</span>
+        <div class="pf-keys" id="seats" role="group" aria-labelledby="lab-seat"></div>
+        <span class="pf-lab" id="lab-spot">Spot</span>
+        <div class="pf-keys" id="spots" role="group" aria-labelledby="lab-spot"></div>
+      </div>
+    </section>
+
+    <section class="g-panel pf-chart-panel" aria-labelledby="chart-h">
+      <h2 id="chart-h"><span>Hand chart</span><span id="chart-sub"></span></h2>
+      <div class="g-body">
+        <p class="pf-spot-line" id="spot-line" aria-live="polite"></p>
+        <div class="pf-chart" id="chart" role="grid" aria-label="Hand chart: 169 starting hands, pairs on the diagonal, suited above it, offsuit below"></div>
+        <div class="pf-legend" id="legend"></div>
+      </div>
+    </section>
+
+    <section class="g-panel pf-hand-panel" aria-labelledby="hand-h">
+      <h2 id="hand-h"><span>Hand</span><span id="hand-sub"></span></h2>
+      <div class="g-body">
+        <p class="pf-play" id="hand-play"></p>
+        <dl class="pf-evs">
+          <dt id="ev-act-l">EV if all in</dt><dd id="ev-act"></dd>
+          <dt>EV if folding</dt><dd id="ev-fold"></dd>
+          <dt>Difference</dt><dd id="ev-diff"></dd>
+        </dl>
+        <p class="pf-why" id="hand-why"></p>
+        <div class="pf-depth">
+          <p id="depth-cap">The same hand and spot at each stack depth (choose one to switch to it):</p>
+          <div class="pf-strip" id="strip"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="g-panel pf-spot-panel" aria-labelledby="spot-h">
+      <h2 id="spot-h"><span>This spot</span><span id="spot-sub"></span></h2>
+      <div class="g-body">
+        <div class="g-stats">
+          <div class="g-stat"><span id="s-play-l">Hands that go all in</span><b id="s-play"></b></div>
+          <div class="g-stat"><span>How often play gets here</span><b id="s-reach"></b></div>
+          <div class="g-stat"><span id="s-seat-l">Seat EV a hand</span><b id="s-seat"></b></div>
+          <div class="g-stat"><span id="s-gap-l">NashConv, % of pot</span><b id="s-gap"></b></div>
+        </div>
+        <p class="pf-note" id="gap-note"></p>
+        <p class="pf-label">Solver label: <span id="label"></span></p>
+      </div>
+    </section>
+  </div>
+
+  <p class="pf-source">Source: 28 push/fold solves (2, 3, 6 and 9 players at 5, 6, 8, 10, 12, 15 and 20 bb) that I ran with my NLH solver's release build (version 0.1.0) at its default push/fold settings: blinds of 0.5 and 1 bb, no ante, equal stacks, chip EV, at most two players all in (the solver allows three), solved until NashConv is below 0.0001 bb a hand. EVs are in big blinds counted from the start of the hand, so folding the small blind is worth −0.50 bb. Shares are the solver's average strategy, rounded to 0.1%.</p>
+  <details class="pf-model"><summary>How the solver describes its model</summary><p id="model"></p></details>
+</main>
+<script src="/play/kit/kit.js"></script>
+<script src="data.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

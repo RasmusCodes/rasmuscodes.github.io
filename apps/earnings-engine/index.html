@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How far, not whether · Earnings engine · Rasmus Suonio</title>
+<meta name="description" content="Pick a chipmaker and step through its quarters: management's revenue guidance midpoint, my model's forecast and the reported revenue, with the size of each beat.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="/play/kit/kit.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="/projects/earnings-engine/">Earnings engine</a>
+  <h1>How far, not whether</h1>
+</header>
+<main class="g-main">
+  <p class="g-lede" id="lede"></p>
+
+  <div class="g-grid ee-grid">
+    <section class="g-panel" aria-labelledby="co-h">
+      <h2 id="co-h"><span id="co-name"></span><span id="co-sub"></span></h2>
+      <div class="g-body">
+        <div class="ee-pick">
+          <label class="ee-select"><span>Company</span><select id="co"></select></label>
+          <div class="ee-quick" role="group" aria-label="Quick picks">
+            <button class="g-key g-key--sm g-key--dark" type="button" data-t="NVDA" aria-pressed="false">NVIDIA</button>
+            <button class="g-key g-key--sm g-key--dark" type="button" data-t="TXN" aria-pressed="false">Texas Instruments</button>
+            <button class="g-key g-key--sm g-key--dark" type="button" data-t="LRCX" aria-pressed="false">Lam Research</button>
+          </div>
+        </div>
+        <p class="ee-legend" aria-hidden="true"><span><i class="k-up"></i><i class="k-down"></i>reported vs guidance midpoint, %</span><span><i class="k-line"></i>model's forecast of it</span></p>
+        <svg class="g-chart" id="beats" role="img" aria-label=""></svg>
+        <label class="ee-q"><span>Quarter</span><input type="range" id="q" min="0" max="0" step="1" value="0"></label>
+        <div aria-live="polite">
+          <p class="ee-when" id="when"></p>
+          <div class="g-stats ee-vals">
+            <div class="g-stat"><span>Guidance midpoint</span><b id="v-guid"></b><em>&nbsp;</em></div>
+            <div class="g-stat"><span>Model forecast</span><b id="v-model"></b><em id="v-model-b"></em></div>
+            <div class="g-stat"><span>Reported</span><b id="v-rep"></b><em id="v-rep-b"></em></div>
+          </div>
+        </div>
+        <p class="ee-co" id="co-sum"></p>
+      </div>
+    </section>
+
+    <section class="g-panel" aria-labelledby="all-h">
+      <h2 id="all-h"><span>All companies</span><span id="all-sub"></span></h2>
+      <div class="g-body">
+        <div class="ee-table-wrap">
+          <table class="ee-table">
+            <caption class="sr-only">Forecast accuracy before and during the holdout</caption>
+            <thead><tr><th scope="col"><span class="sr-only">Measure</span></th><th scope="col" class="num" id="th-dev"></th><th scope="col" class="num" id="th-hold"></th></tr></thead>
+            <tbody id="all-rows"></tbody>
+          </table>
+        </div>
+        <p class="ee-help" id="all-help"></p>
+        <p class="ee-cap" id="dec-cap"></p>
+        <svg class="g-chart" id="dec" role="img" aria-label=""></svg>
+        <p class="ee-note" id="all-note"></p>
+      </div>
+    </section>
+  </div>
+  <p class="ee-source" id="source"></p>
+</main>
+<script src="/play/kit/kit.js"></script>
+<script src="data.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

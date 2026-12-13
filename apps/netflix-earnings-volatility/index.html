@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What one earnings day carries · Netflix earnings volatility · Rasmus Suonio</title>
+<meta name="description" content="Set the size of Netflix's earnings move and its volatility between prints to see what share of a quarter's variance the reaction day carries, and compare the share year by year with peers.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="/play/kit/kit.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="/projects/netflix-earnings-volatility/">Netflix earnings volatility</a>
+  <h1>What one earnings day carries</h1>
+</header>
+<main class="g-main">
+  <p class="g-lede">Netflix's 44 earnings reaction days, 2015 to 2026, were 1.6% of its trading days and carried 28% of its variance. Change the inputs or start from what options priced in October 2026.</p>
+  <div class="g-grid nv-grid">
+    <section class="g-panel" aria-labelledby="res-h">
+      <h2 id="res-h"><span>Share of a cycle's variance on the reaction day</span><span id="res-src">realized</span></h2>
+      <div class="g-body">
+        <div class="g-stats nv-stats">
+          <div class="g-stat"><span>Share of variance</span><b id="s-share">28.0%</b></div>
+          <div class="g-stat"><span>Share of sessions</span><b id="s-days">1.6%</b></div>
+          <div class="g-stat"><span>Vol with / without it</span><b id="s-vol">42.3% / 36.2%</b></div>
+        </div>
+        <svg class="g-chart" id="budget" role="img" aria-label="One cycle's variance split between the reaction day and the days between prints"></svg>
+        <p class="nv-verdict" id="verdict"></p>
+        <p class="nv-note" id="note"></p>
+        <p class="sr-only" id="live" aria-live="polite"></p>
+      </div>
+    </section>
+    <section class="g-panel" aria-labelledby="in-h">
+      <h2 id="in-h"><span>Inputs</span></h2>
+      <div class="g-body">
+        <div class="g-row nv-keys" role="group" aria-label="Start from">
+          <button class="g-key g-key--sm" type="button" data-p="real" aria-pressed="true">Realized</button>
+          <button class="g-key g-key--dark g-key--sm" type="button" data-p="pre" aria-pressed="false">Options, Jan base</button>
+          <button class="g-key g-key--dark g-key--sm" type="button" data-p="fwd" aria-pressed="false">Options, forward</button>
+        </div>
+        <div class="nv-ctl">
+          <div class="nv-head"><label for="j">Earnings move, one standard deviation</label><output id="j-o" for="j">11.19%</output></div>
+          <input type="range" id="j" min="1" max="25" step="0.1" value="11.2">
+          <p class="nv-sub" id="j-s"></p>
+        </div>
+        <div class="nv-ctl">
+          <div class="nv-head"><label for="sig">Volatility between prints, annualized</label><output id="sig-o" for="sig">36.18%</output></div>
+          <input type="range" id="sig" min="10" max="80" step="0.1" value="36.2">
+          <p class="nv-sub" id="sig-s"></p>
+        </div>
+        <details class="nv-det" id="det">
+          <summary>Back out the move from a straddle price</summary>
+          <div class="nv-fields">
+            <label for="px">Stock price, $<input type="number" id="px" min="0" step="0.01" value="65.78" inputmode="decimal"></label>
+            <label for="sp">Straddle price, $<input type="number" id="sp" min="0" step="0.01" placeholder="at the money" inputmode="decimal"></label>
+            <label for="ns">Sessions to expiry<input type="number" id="ns" min="1" max="600" step="1" value="5" inputmode="numeric"></label>
+          </div>
+          <p class="nv-sub" id="px-s">$65.78 was the NFLX close on 23 Oct 2026. Count the sessions from now to expiry, the reaction day included; the expiry must come after the print.</p>
+          <p class="nv-helper" id="helper" aria-live="polite"></p>
+          <button class="g-key g-key--sm" id="use" type="button" disabled>Use this move</button>
+        </details>
+        <button class="g-key g-key--dark g-key--sm nv-reset" id="reset" type="button">Reset inputs</button>
+      </div>
+    </section>
+  </div>
+  <section class="g-panel nv-yr" aria-labelledby="yr-h">
+    <h2 id="yr-h"><span>Share of variance on reaction days, by year</span><span>bars hold each year's cycles</span></h2>
+    <div class="g-body">
+      <div class="nv-yr-top">
+        <ul class="nv-legend" aria-hidden="true">
+          <li><i class="sw sw-nf"></i>NFLX</li>
+          <li><i class="sw sw-cmp"></i><span id="cmp-lab">Peer median</span></li>
+          <li><i class="ln ln-pool"></i>NFLX, all cycles</li>
+          <li><i class="ln ln-day"></i>Share of sessions</li>
+        </ul>
+        <label class="nv-sel" for="cmp">Compare with <select id="cmp"></select></label>
+      </div>
+      <svg class="g-chart" id="years" role="img" aria-label="Share of variance on earnings reaction days for each year from 2015 to 2026, NFLX against the chosen comparison"></svg>
+      <p class="nv-readout" id="yr-r" aria-live="polite"></p>
+    </div>
+  </section>
+  <p class="nv-src" id="src">Prices to 23 Oct 2026; release times from SEC 8-K filings. 44 cycles, Oct 2015 to Oct 2026, one release in 2015 and three in 2026. Implied moves from the Cboe chain at the 23 Oct 2026 close; no option prices shown.</p>
+</main>
+<script src="/play/kit/kit.js"></script>
+<script src="data.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

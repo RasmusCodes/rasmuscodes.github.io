@@ -1,0 +1,103 @@
+/* Matching engine sandbox: book ladder, event log, order form. Colours from the kit only. */
+.h2-note { font-weight: 500; text-align: right; }
+.g-panel h2 > span:first-child { white-space: nowrap; }
+.flabel { color: var(--grey); font-size: 12px; }
+
+/* Book ladder: bids | size | price | size | asks */
+.book-head, .book .row { display: grid; grid-template-columns: minmax(0, 1fr) 3.4em 4.2em 3.4em minmax(0, 1fr); gap: 8px; align-items: center; }
+.book-head { padding: 0 0 5px; border-bottom: 1px solid var(--rule-hi); color: var(--amber-lo); font-size: 12px; }
+.book-head span:nth-child(1), .book-head span:nth-child(2), .book-head span:nth-child(4) { text-align: right; }
+.book-head span:nth-child(3) { text-align: center; }
+.book-head .wide { color: var(--grey); }
+.book { max-height: 300px; overflow: auto; }
+.book .row { min-height: 34px; padding: 3px 0; border-bottom: 1px dotted var(--rule); }
+.book .row.sep { min-height: 0; padding: 3px 0; color: var(--grey); font-size: 12px; }
+.book .row.sep span { grid-column: 1 / -1; text-align: center; }
+.book .q { display: flex; flex-wrap: wrap; gap: 4px; }
+.book .q.bids { flex-direction: row-reverse; }
+.book .sz { text-align: right; font-weight: 600; }
+.book .sz.b { color: var(--up); }
+.book .sz.a { color: var(--down); }
+.book .px { text-align: center; color: var(--white); font-weight: 600; }
+.book .px small { display: block; color: var(--grey); font-weight: 400; font-size: 10.5px; line-height: 1.1; }
+.book .empty { padding: 14px 0; color: var(--grey); text-align: center; }
+.chip { display: inline-flex; gap: 4px; align-items: baseline; padding: 2px 7px; border: 1px solid var(--rule-hi); border-radius: 3px; background: var(--bg); color: var(--white); font: 500 12.5px/1.4 var(--mono); cursor: pointer; }
+.chip b { color: var(--amber); font-weight: 600; }
+.chip:hover { border-color: var(--amber-lo); }
+.chip[aria-pressed="true"] { border-color: var(--key); background: var(--key); color: var(--bg); }
+.chip[aria-pressed="true"] b { color: var(--bg); }
+.chip.part::after { content: "·"; color: var(--grey); }
+.book-foot { margin: 7px 0 0; color: var(--grey); font-size: 13px; min-height: 1.5em; }
+.book-foot b { color: var(--white); font-weight: 600; }
+
+/* Selected order, cancel-all, phase */
+.sel { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--rule); }
+.sel-text { margin: 0 0 8px; color: var(--grey); font-size: 13px; }
+.sel-text b { color: var(--white); font-weight: 500; }
+.sel-row { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: end; }
+.sel-row .field.num { flex: 0 1 8.5em; }
+.phase { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--rule); }
+.phase .flabel { margin-right: 6px; }
+.phase .g-key[aria-pressed="true"] { --k: var(--key); --k-edge: var(--key-edge); --k-ink: var(--bg); }
+
+/* Event log */
+.check { display: flex; gap: 8px; align-items: center; color: var(--grey); font-size: 13px; cursor: pointer; }
+.check input { accent-color: var(--key); width: 16px; height: 16px; margin: 0; flex: none; }
+.last { margin: 0 0 6px; color: var(--grey); font-size: 13px; min-height: 1.5em; }
+.last b { color: var(--white); font-weight: 600; }
+.log { margin: 0 0 8px; padding: 0; list-style: none; max-height: 240px; overflow: auto; font-size: 12.5px; border-top: 1px solid var(--rule-hi); }
+.log > li { padding: 5px 0 6px; border-bottom: 1px dotted var(--rule); }
+.log .cmd { color: var(--white); font-weight: 500; }
+.log .cmd .src { color: var(--grey); font-weight: 400; }
+.log ul { margin: 2px 0 0; padding: 0; list-style: none; }
+.log ul li { display: grid; grid-template-columns: 2.6em 4.6em minmax(0, 1fr); gap: 6px; padding: 1px 0; color: var(--amber); }
+.log ul li .seq, .log ul li .tag { color: var(--grey); }
+.log ul li.tr .txt { color: var(--white); }
+.log ul li.no .txt { color: var(--down); }
+.log ul li.raw { grid-template-columns: minmax(0, 1fr); color: var(--amber-hi); word-break: break-word; }
+
+/* Fields */
+.field { display: grid; gap: 3px; font-size: 12px; color: var(--grey); min-width: 0; }
+.field input, .field select, .sc-select { width: 100%; min-width: 0; height: 34px; padding: 0 8px; border: 1px solid var(--rule-hi); border-radius: 3px; background: var(--bg); color: var(--white); font: 500 13px var(--mono); }
+.field input:disabled { color: var(--grey); border-color: var(--rule); }
+.form-err { margin: 0; color: var(--down); font-size: 13px; }
+.form-err:empty { display: none; }
+.sel .form-err { margin-top: 6px; }
+
+/* Scenario */
+.sc-text { margin: 8px 0; color: var(--grey); font-size: 13px; }
+.sc-next { margin: 0 0 10px; padding: 7px 10px; border: 1px solid var(--rule-hi); color: var(--white); font-size: 13px; min-height: 2.6em; }
+.sc-next .ok { color: var(--up); }
+.sc-next .bad { color: var(--down); }
+.sc-next code { color: var(--amber-hi); font: inherit; word-break: break-word; }
+
+/* Order form: segmented keys are the kit's dark keys; the chosen one turns into a yellow key */
+.order { display: grid; gap: 10px; }
+.frow { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; }
+.frow .field.num { flex: 1 1 4.5em; }
+.frow .field.pick { flex: 1 1 14em; }
+.fgroup { display: grid; gap: 3px; }
+.seg { display: flex; gap: 5px; }
+.seg label { position: relative; }
+.seg input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.seg input:checked + .g-key { --k: var(--key); --k-edge: var(--key-edge); --k-ink: var(--bg); }
+.seg input:checked + .g-key:hover { --k: var(--key-hi); }
+.seg input:focus-visible + .g-key { outline: 2px solid var(--key); outline-offset: 2px; }
+#send { max-width: 100%; height: auto; min-height: 42px; padding-top: 6px; padding-bottom: 8px; line-height: 1.3; text-align: left; }
+
+/* Phones: book first, then the scenario, the form and the log. */
+@media (max-width: 820px) {
+  .col { display: contents; }
+  .col > .g-panel + .g-panel { margin-top: 0; }
+  .p-book { order: 1; }
+  .p-sc { order: 2; }
+  .p-ord { order: 3; }
+  .p-log { order: 4; }
+}
+@media (max-width: 520px) {
+  .book-head, .book .row { grid-template-columns: minmax(0, 1fr) 2.6em 3.4em 2.6em minmax(0, 1fr); gap: 5px; }
+  .book-head { font-size: 11px; }
+  .book-head .wide { display: none; }
+  .chip { padding: 2px 5px; font-size: 12px; }
+  .log ul li { grid-template-columns: 2.2em 3.8em minmax(0, 1fr); }
+}

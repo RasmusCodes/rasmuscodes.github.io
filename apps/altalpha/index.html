@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margins move, prices barely · AltAlpha · Rasmus Suonio</title>
+<meta name="description" content="Semiconductor and AI-hardware companies sorted by inventory build: what happened next to their gross margins, and to their share prices. Plus the live margin screen of 17 November 2026.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="/play/kit/kit.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="/projects/altalpha/">AltAlpha</a>
+  <h1>Margins move, prices barely</h1>
+</header>
+<main class="g-main">
+  <p class="g-lede">Each quarter I sorted semiconductor and AI-hardware companies into fifths by <b>inventory build</b>: inventory growth minus sales growth, as first reported in SEC filings. Switch between what happened next to their <b>gross margins</b> and to their <b>share prices</b>.</p>
+
+  <div class="g-grid aa-grid">
+    <section class="g-panel" aria-labelledby="sort-h">
+      <h2 id="sort-h"><span>Sorted by inventory build</span><span id="sort-sub"></span></h2>
+      <div class="g-body">
+        <div class="aa-modes" role="group" aria-label="Outcome to show">
+          <button class="g-key g-key--sm" type="button" data-mode="margins" aria-pressed="true">Gross margin next quarter</button>
+          <button class="g-key g-key--sm g-key--dark" type="button" data-mode="returns" aria-pressed="false">Share price next month</button>
+        </div>
+        <p class="aa-what" id="what"></p>
+        <svg class="g-chart" id="bins" role="img" aria-label=""></svg>
+        <p class="aa-cap" id="strip-cap"></p>
+        <svg class="g-chart" id="strip" role="img" aria-label=""></svg>
+        <div aria-live="polite">
+          <div class="g-stats aa-stats">
+            <div class="g-stat"><span id="st-spread-l">Low minus high</span><b id="st-spread"></b></div>
+            <div class="g-stat"><span>t-statistic</span><b id="st-t"></b></div>
+            <div class="g-stat"><span id="st-pos-l"></span><b id="st-pos"></b></div>
+          </div>
+          <p class="aa-note" id="note"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="g-panel" aria-labelledby="screen-h">
+      <h2 id="screen-h"><span>Live margin screen</span><span id="screen-date"></span></h2>
+      <div class="g-body">
+        <p class="aa-help" id="screen-help"></p>
+        <div class="aa-filter" role="group" aria-label="Companies to show">
+          <button class="g-key g-key--sm" type="button" data-f="all" aria-pressed="true" id="f-all"></button>
+          <button class="g-key g-key--sm g-key--dark" type="button" data-f="warn" aria-pressed="false" id="f-warn"></button>
+        </div>
+        <div class="aa-table-wrap" tabindex="0" role="region" aria-labelledby="screen-h">
+          <table class="aa-table">
+            <colgroup><col><col class="c-num"><col class="c-num2"><col class="c-warn"></colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Company</th>
+                <th scope="col" class="num" aria-sort="ascending"><button type="button" data-sort="pred">Forecast</button></th>
+                <th scope="col" class="num" aria-sort="none"><button type="button" data-sort="fromib">From build</button></th>
+                <th scope="col">Warning</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p class="aa-track" id="track"></p>
+        <p class="sr-only" id="live" aria-live="polite"></p>
+      </div>
+    </section>
+  </div>
+  <p class="aa-source" id="source"></p>
+</main>
+<script src="/play/kit/kit.js"></script>
+<script src="data.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

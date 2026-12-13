@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verified deal tracker · Optical intel · Rasmus Suonio</title>
+<meta name="description" content="Search and filter the 149 records I keep by hand on Coherent, AAOI and the optical supply chain, each with a short quote that was found word for word in its source.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="/play/kit/kit.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="/projects/optical-intel/">Optical intel</a>
+  <h1>Verified deal tracker</h1>
+</header>
+<main class="g-main">
+  <p class="g-lede"><b id="l-recs">149 records</b> I keep by hand on Coherent, AAOI and the firms around them, each quote checked <b>word for word</b> against its source every day.</p>
+
+  <div class="oi-filters" role="search" aria-label="Filter the records">
+    <label class="oi-field oi-search"><span>Search</span><input type="search" id="q" placeholder="NVIDIA, 1.6T, warrant" autocomplete="off" spellcheck="false"></label>
+    <label class="oi-field"><span>Type</span><select id="f-k"></select></label>
+    <label class="oi-field"><span>Company</span><select id="f-co">
+      <option value="">Any</option>
+      <option value="c">Coherent</option>
+      <option value="a">AAOI</option>
+      <option value="o">Neither</option>
+    </select></label>
+    <label class="oi-field"><span>Status</span><select id="f-st"></select></label>
+    <label class="oi-field"><span>When</span><select id="f-when"></select></label>
+    <button class="g-key g-key--sm g-key--dark" type="button" id="clear">Clear filters</button>
+  </div>
+
+  <div class="g-grid oi-grid">
+    <section class="g-panel oi-list" aria-labelledby="list-h">
+      <h2 id="list-h"><span>Records, newest first</span><span id="list-sub"></span></h2>
+      <div class="g-body">
+        <p class="oi-hint">Open a record for its quote, its sources and what the last check found.</p>
+        <ol class="oi-recs" id="recs"></ol>
+        <p class="oi-empty" id="empty" hidden>No record matches these filters. <button class="g-key g-key--sm g-key--dark" type="button" id="clear2">Clear filters</button></p>
+        <div class="oi-more"><span id="shown"></span><button class="g-key g-key--sm g-key--dark" type="button" id="more">Show 10 more</button></div>
+        <p class="sr-only" id="live" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <div class="oi-side">
+      <section class="g-panel" aria-labelledby="chart-h">
+        <h2 id="chart-h"><span>Records by quarter</span><span id="chart-sub"></span></h2>
+        <div class="g-body">
+          <svg class="g-chart" id="chart" role="img" aria-label="Records per quarter"></svg>
+          <p class="oi-cap">Bright bars match the filters; click one to keep that quarter. Links count at their latest evidence.</p>
+        </div>
+      </section>
+      <div class="g-stats oi-stats">
+        <div class="g-stat"><span>Records</span><b id="s-recs">149</b></div>
+        <div class="g-stat"><span>Quotes</span><b id="s-quotes">269</b></div>
+        <div class="g-stat"><span>Source documents</span><b id="s-docs">113</b></div>
+        <div class="g-stat"><span>Last check</span><b id="s-check"></b></div>
+      </div>
+      <section class="g-panel" aria-labelledby="key-h">
+        <h2 id="key-h"><span>Who says so</span><span>records</span></h2>
+        <div class="g-body oi-keybody"><ul class="oi-key" id="key"></ul></div>
+      </section>
+    </div>
+  </div>
+  <p class="oi-source" id="source">Source: the curated records of my optical-intel project (SEC filings, company releases, Chinese exchange filings, trade press). Quotes are cut to 25 words or fewer; licensed call transcripts are cited, not quoted.</p>
+</main>
+<script src="/play/kit/kit.js"></script>
+<script src="data.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

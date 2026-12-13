@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blind 10-K · Play · Rasmus Suonio</title>
+<meta name="description" content="Four companies' latest annual numbers with the names blacked out. Match each filing to its company.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+  /* The filing gets most of the width; the reading guide sits beside it, or under it on narrow screens. */
+  .g-grid { grid-template-columns: minmax(0, 2.1fr) minmax(240px, 1fr); }
+  @media (max-width: 920px) { .g-grid { grid-template-columns: minmax(0, 1fr); } }
+
+  /* The filing: a printed page inside the terminal, names under redaction bars. */
+  .sheet { background: #fdfdfb; color: #0f1a2b; padding: 14px 16px 10px; box-shadow: 0 10px 24px rgba(0, 0, 0, .45); }
+  .sheet__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; margin: 0 0 4px; padding-bottom: 6px; border-bottom: 3px solid #0b2a4a; font: 600 17px/1.3 var(--serif); }
+  .sheet__head span { font: 400 12px/1.3 var(--mono); color: #4a5568; }
+  .fil { width: 100%; border-collapse: collapse; table-layout: fixed; font: 400 14px/1.3 var(--mono); }
+  .fil th, .fil td { padding: 6px 0 6px 8px; border-bottom: 1px solid #d5dbe4; text-align: right; }
+  .fil .fil__lab { width: 27%; }
+  .fil tbody th { padding-left: 0; text-align: left; font: 400 15px/1.25 var(--serif); color: #0f1a2b; }
+  .fil td small { display: block; font-size: 11px; color: #5b6573; }
+  .fil td.neg { color: #b3261e; }
+  .fil td.dim { color: #6b7380; }
+  .fil thead th { vertical-align: bottom; padding: 8px 0 8px 8px; border-bottom: 1px solid #0b2a4a; }
+  .fil tbody tr:last-child th, .fil tbody tr:last-child td { border-bottom: 0; }
+  .sheet__src { margin: 8px 0 0; padding-top: 6px; border-top: 1px solid #d5dbe4; color: #5b6573; font: 400 11.5px/1.45 var(--mono); }
+
+  .slot { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: right; cursor: pointer; }
+  .slot[disabled] { cursor: default; }
+  .slot__id { display: block; margin-bottom: 5px; color: #0b2a4a; font: 600 13px/1.2 var(--mono); }
+  .slot__bar { display: flex; align-items: center; justify-content: flex-end; min-height: 38px; padding: 4px 8px; background: #000; color: var(--amber); font: 600 13px/1.2 var(--mono); text-align: right; overflow-wrap: break-word; hyphens: auto; }
+  .slot:hover:not([disabled]) .slot__bar, .slot:focus-visible .slot__bar { box-shadow: 0 0 0 2px var(--key); }
+  .slot:focus-visible { outline: none; }
+  .slot.is-picked .slot__bar { box-shadow: 0 0 0 3px var(--key); background: #26231d; }
+  .slot.is-right .slot__bar, .slot.is-wrong .slot__bar { flex-direction: column; align-items: flex-end; justify-content: center; background: transparent; color: #0f1a2b; box-shadow: inset 0 0 0 2px #1d7a3e; }
+  .slot.is-wrong .slot__bar { box-shadow: inset 0 0 0 2px #b3261e; }
+  .slot.is-right .slot__id { color: #1d7a3e; }
+  .slot.is-wrong .slot__id { color: #b3261e; }
+  .slot s { display: block; margin-top: 2px; color: #b3261e; font-weight: 400; font-size: 11.5px; }
+
+  .names { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 12px; }
+  .g-key.name { display: inline-flex; align-items: center; }
+  .name kbd { margin-right: 9px; color: var(--amber-lo); font: inherit; }
+  .name.is-picked { --k: var(--key); --k-edge: var(--key-edge); --k-ink: #1b1400; }
+  .name.is-picked kbd { color: #5c4a0b; }
+  .name.is-placed { opacity: .5; }
+  .name .at { margin-left: 9px; color: var(--amber-lo); }
+  .hint { color: var(--grey); font-size: 13.5px; }
+  .hint b { color: var(--white); font-weight: 500; }
+
+  .tells { margin: 18px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+  .tells li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 2px 10px; padding: 10px 0; border-bottom: 1px dotted var(--rule); }
+  .tells .lt { color: var(--amber); font-weight: 600; }
+  .tells .lt.ok { color: var(--up); }
+  .tells .lt.bad { color: var(--down); }
+  .tells b { color: var(--white); font-weight: 600; }
+  .tells .what { color: var(--grey); }
+  .tells .tell { display: block; color: var(--amber-hi); }
+  .tells .note, .tells .yours { display: block; color: var(--grey); font-size: 13px; }
+
+  .guide { margin: 0; font-size: 13.5px; }
+  .guide dt { margin-top: 10px; color: var(--white); font-weight: 600; }
+  .guide dt:first-child { margin-top: 0; }
+  .guide dd { margin: 2px 0 0; color: var(--grey); }
+
+  @media (max-width: 640px) {
+    .sheet { padding: 12px 10px 8px; margin: 0 -6px; }
+    .fil { font-size: 12.5px; }
+    .fil .fil__lab { width: 25%; }
+    .fil tbody th { font-size: 13px; }
+    .fil th, .fil td { padding-left: 5px; }
+    .slot__bar { min-height: 44px; padding: 4px 5px; font-size: 11.5px; }
+    .name kbd { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="/play/">Play</a>
+  <h1>Blind 10-K</h1>
+  <div class="g-meta"><span>Round <b id="rn">1</b>/6</span><span>Matched <b id="matched">0</b></span><span>Best <b id="best">none yet</b></span></div>
+</header>
+<main class="g-main">
+  <p class="g-lede">Four companies' latest annual numbers, straight from their 10-K filings, with the names blacked out. <b>Match each filing to its company.</b> Six rounds: the first two mix industries, the last two keep all four in one industry.</p>
+
+  <div class="g-grid">
+    <section class="g-panel" aria-labelledby="round-h">
+      <h2 id="round-h"><span id="round-title">Round 1</span><span id="round-score"></span></h2>
+      <div class="g-body">
+        <div class="sheet">
+          <p class="sheet__head">Selected financial data <span>latest fiscal year</span></p>
+          <table class="fil">
+            <thead id="fil-head"></thead>
+            <tbody id="fil-body"></tbody>
+          </table>
+          <p class="sheet__src" id="src"></p>
+        </div>
+        <div class="names" id="names" role="group" aria-label="Companies"></div>
+        <div class="g-row">
+          <button class="g-key g-key--go" id="check" disabled>Check my matches</button>
+          <button class="g-key g-key--dark" id="clear">Clear</button>
+          <button class="g-key g-key--go" id="next" hidden>Next round</button>
+          <span class="hint" id="hint" aria-live="polite"></span>
+        </div>
+        <ol class="tells" id="tells" hidden aria-live="polite"></ol>
+      </div>
+    </section>
+
+    <section class="g-panel" aria-labelledby="guide-h">
+      <h2 id="guide-h"><span>How to read the numbers</span></h2>
+      <div class="g-body">
+        <dl class="guide">
+          <dt>Year ended</dt>
+          <dd>Most companies close their books in December. Big US retailers close theirs around the end of January, after the holidays; others pick a month that suits their business.</dd>
+          <dt>Operating margin</dt>
+          <dd>Operating profit per dollar of sales. Where a filing has no operating-profit line, the pre-tax margin is shown and marked.</dd>
+          <dt>R&amp;D ÷ revenue</dt>
+          <dd>"No line" means the income statement has no research and development line.</dd>
+          <dt>Capex ÷ revenue</dt>
+          <dd>Cash spent on property and equipment. Utilities, chip factories and data-centre builders spend the most.</dd>
+          <dt>Revenue ÷ assets</dt>
+          <dd>Sales per dollar of assets. Retailers turn their assets over fast; landlords and utilities slowly.</dd>
+          <dt>Equity ÷ assets</dt>
+          <dd>Book equity as a share of assets. Below zero usually means years of buybacks and payouts larger than retained profit, funded with debt.</dd>
+          <dt>Dividends ÷ net income</dt>
+          <dd>Dividends paid over the year's profit. Real-estate trusts often pay out more than they earn, because depreciation keeps their net income low.</dd>
+        </dl>
+        <p class="hint" style="margin: 14px 0 0">Keys: <b>A</b>–<b>D</b> pick a filing, <b>1</b>–<b>4</b> a company, <b>Enter</b> checks.</p>
+      </div>
+    </section>
+  </div>
+  <section class="g-result" id="result" aria-live="polite"></section>
+</main>
+<script src="../kit/kit.js"></script>
+<script src="data.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

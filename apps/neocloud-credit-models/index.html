@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neocloud recovery waterfall · Neocloud credit models · Rasmus Suonio</title>
+<meta name="description" content="Change a neocloud's margin, GPU resale value or new debt and see what its unsecured notes recover in a default, against the breakeven recovery from bonds and puts.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="/play/kit/kit.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="/projects/neocloud-credit-models/">Neocloud credit models</a>
+  <h1>Neocloud recovery waterfall</h1>
+</header>
+<main class="g-main">
+  <p class="g-lede">See what a neocloud's unsecured notes recover in a default as you change its margin, GPU resale value and new debt.</p>
+  <div class="g-grid nc-grid">
+    <section class="g-panel" aria-labelledby="rec-h">
+      <h2 id="rec-h"><span>Recovery on the unsecured notes</span><span id="inst">9.75% 2031 senior notes</span></h2>
+      <div class="g-body">
+        <div class="g-row nc-keys" role="group" aria-label="Company">
+          <button class="g-key" type="button" data-co="crwv" aria-pressed="true">CoreWeave</button>
+          <button class="g-key g-key--dark" type="button" data-co="nbis" aria-pressed="false">Nebius</button>
+          <button class="g-key g-key--dark" type="button" data-co="iren" aria-pressed="false">IREN</button>
+        </div>
+        <div class="g-stats nc-stats">
+          <div class="g-stat"><span>Derived recovery</span><b id="s-rec">34%</b></div>
+          <div class="g-stat"><span>Harsh to mild weights</span><b id="s-range">24–40%</b></div>
+          <div class="g-stat"><span id="s-be-l">Breakeven</span><b id="s-be">21%</b></div>
+        </div>
+        <svg class="g-chart" id="scale" role="img" aria-label="Derived recovery and its range against the breakeven recovery, on a 0 to 100% scale"></svg>
+        <p class="nc-verdict" id="verdict" aria-live="polite"></p>
+        <p class="nc-note" id="per"></p>
+      </div>
+    </section>
+    <section class="g-panel" aria-labelledby="in-h">
+      <h2 id="in-h"><span>Inputs</span><span id="w-lab">weights: liquidity / loss / bust</span></h2>
+      <div class="g-body">
+        <div class="g-row nc-keys" role="group" aria-label="Scenario weights: liquidity default, lose the largest customer, AI-compute bust">
+          <button class="g-key g-key--dark g-key--sm" type="button" data-w="harsh" aria-pressed="false">Harsh 10/45/45</button>
+          <button class="g-key g-key--sm" type="button" data-w="central" aria-pressed="true">Central 25/50/25</button>
+          <button class="g-key g-key--dark g-key--sm" type="button" data-w="mild" aria-pressed="false">Mild 40/45/15</button>
+        </div>
+        <div class="nc-ctl">
+          <div class="nc-head"><label for="dm">Cash margin on the backlog</label><output id="dm-o" for="dm">58.6%</output></div>
+          <input type="range" id="dm" min="-45" max="15" step="0.5" value="0">
+          <p class="nc-sub" id="dm-s"></p>
+        </div>
+        <div class="nc-ctl">
+          <div class="nc-head"><label for="gpu">GPU value when the backlog ends</label><output id="gpu-o" for="gpu">+0 pts</output></div>
+          <input type="range" id="gpu" min="-10" max="10" step="0.5" value="0">
+          <p class="nc-sub" id="gpu-s"></p>
+        </div>
+        <div class="nc-ctl">
+          <div class="nc-head"><label for="debt">New debt raised before default</label><output id="debt-o" for="debt">none</output></div>
+          <input type="range" id="debt" min="0" max="10" step="0.5" value="0">
+          <div class="g-row nc-keys nc-rank" role="group" aria-label="Where the new debt ranks">
+            <button class="g-key g-key--sm" type="button" data-rank="with" aria-pressed="true">Alongside the notes</button>
+            <button class="g-key g-key--dark g-key--sm" type="button" data-rank="ahead" aria-pressed="false">Ahead of the notes</button>
+          </div>
+        </div>
+        <button class="g-key g-key--dark g-key--sm" id="reset" type="button">Reset inputs</button>
+      </div>
+    </section>
+  </div>
+  <section class="g-panel nc-wf" aria-labelledby="wf-h">
+    <h2 id="wf-h"><span>Waterfall for a default around September 2027</span><span id="wf-co">CoreWeave</span></h2>
+    <div class="g-body">
+      <p class="nc-lab" id="s-lab">Scenario, with its recovery averaged over default dates to Jan 2029</p>
+      <div class="g-row nc-keys" role="group" aria-labelledby="s-lab">
+        <button class="g-key g-key--dark g-key--sm" type="button" data-s="0" aria-pressed="false">Liquidity default <span id="p0"></span></button>
+        <button class="g-key g-key--sm" type="button" data-s="1" aria-pressed="true">Lose the largest customer <span id="p1"></span></button>
+        <button class="g-key g-key--dark g-key--sm" type="button" data-s="2" aria-pressed="false">AI-compute bust <span id="p2"></span></button>
+      </div>
+      <p class="nc-note nc-scen" id="scen-d"></p>
+      <div class="nc-wfbody">
+        <div>
+          <ul class="nc-legend" aria-hidden="true">
+            <li><i class="sw sw-admin"></i>Admin costs</li>
+            <li><i class="sw sw-sec"></i>Secured debt paid</li>
+            <li><i class="sw sw-res"></i>Left for unsecured claims</li>
+            <li><i class="sw sw-unpaid"></i>Not paid</li>
+          </ul>
+          <svg class="g-chart" id="wf" role="img" aria-label="Waterfall from value at default through secured debt to the unsecured claims"></svg>
+        </div>
+        <div>
+          <div class="nc-scroll">
+            <table class="nc-table" id="tranches">
+              <thead><tr><th>Tranche</th><th class="num">Claim, $bn</th><th class="num">Recovery</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="nc-note" id="pool"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <p class="nc-src" id="src"></p>
+</main>
+<script src="/play/kit/kit.js"></script>
+<script src="data.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What GTA VI is worth · GTA VI sentiment model · Rasmus Suonio</title>
+<meta name="description" content="Move GTA VI's launch, its net revenue per copy, GTA VI Online and the discount rate, and see Take-Two's value per share against its price.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="/play/kit/kit.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="/projects/gta6-sentiment-model/">GTA VI sentiment model</a>
+  <h1>What GTA VI is worth</h1>
+</header>
+<main class="g-main">
+  <p class="g-lede">Move GTA VI's launch, its revenue per copy, GTA VI Online and the discount rate to see what my Take-Two model makes a share worth. More copies barely move it; Online does.</p>
+  <div class="g-grid gx-grid">
+    <section class="g-panel" aria-labelledby="val-h">
+      <h2 id="val-h"><span>Value per share</span></h2>
+      <div class="g-body">
+        <div class="g-stats gx-stats">
+          <div class="g-stat"><span>Weighted value</span><b id="v-w">$124</b></div>
+          <div class="g-stat"><span>Price, 28 Oct 2026</span><b id="v-p">$195.29</b></div>
+          <div class="g-stat"><span>Value against price</span><b id="v-gap">−36%</b></div>
+        </div>
+        <ul class="gx-legend" aria-hidden="true">
+          <li><i class="sw sw-rest"></i>Rest of Take-Two</li>
+          <li><i class="sw sw-full"></i>GTA VI copies</li>
+          <li><i class="sw sw-online"></i>GTA VI Online</li>
+          <li><i class="sw sw-price"></i>Price</li>
+        </ul>
+        <svg class="g-chart" id="comp" role="img" aria-label="Value per share by part, weighted and for each case, against the price"></svg>
+        <p class="gx-need" id="need"></p>
+        <p class="sr-only" id="live" aria-live="polite"></p>
+      </div>
+    </section>
+    <section class="g-panel" aria-labelledby="in-h">
+      <h2 id="in-h"><span>Inputs</span><span>base case</span></h2>
+      <div class="g-body">
+        <div class="gx-ctl">
+          <div class="gx-head"><label for="units">GTA VI copies sold by March 2027</label><output id="units-o" for="units">38M</output></div>
+          <input type="range" id="units" min="20" max="60" step="1" value="38">
+          <p class="gx-sub" id="units-s">139M over the game's life to FY36</p>
+        </div>
+        <div class="gx-ctl">
+          <div class="gx-head"><label for="nrpu">Net revenue per copy in FY27</label><output id="nrpu-o" for="nrpu">$60</output></div>
+          <input type="range" id="nrpu" min="40" max="80" step="1" value="60">
+          <p class="gx-sub" id="nrpu-s">After store fees; falls to $25 by FY36</p>
+        </div>
+        <div class="gx-ctl">
+          <div class="gx-head"><label for="online">GTA VI Online net bookings in FY30</label><output id="online-o" for="online">$1.30B</output></div>
+          <input type="range" id="online" min="0" max="4000" step="50" value="1300">
+          <p class="gx-sub">My base case ships it in the second half of FY28</p>
+        </div>
+        <div class="gx-ctl">
+          <div class="gx-head"><label for="wacc">Discount rate (WACC)</label><output id="wacc-o" for="wacc">9.03%</output></div>
+          <input type="range" id="wacc" min="7" max="11" step="0.01" value="9.03">
+        </div>
+        <label class="gx-chk"><input type="checkbox" id="sbc" checked><span>Count stock-based pay as a cost<small>I do; the Street convention adds it back</small></span></label>
+        <div class="g-row gx-foot">
+          <button class="g-key g-key--dark g-key--sm" id="reset" type="button">Reset inputs</button>
+          <span class="gx-sub">Bear and bull scale in proportion.</span>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="g-grid gx-grid gx-sent">
+    <section class="g-panel" aria-labelledby="s1-h">
+      <h2 id="s1-h"><span>Google searches before launch</span><span>GTA V launch week = 100</span></h2>
+      <div class="g-body">
+        <ul class="gx-legend" aria-hidden="true">
+          <li><i class="ln ln-g6"></i>GTA VI (2026)</li>
+          <li><i class="ln ln-g5"></i>GTA V (2013)</li>
+          <li><i class="ln ln-oth"></i>RDR2, Cyberpunk 2077, Hogwarts Legacy</li>
+        </ul>
+        <svg class="g-chart" id="search" role="img" aria-label="Weekly Google search interest in the 26 weeks before launch for GTA VI, GTA V and three other big launches"></svg>
+        <p class="gx-readout" id="search-r">Weeks 8 to 4 before launch (shaded): GTA VI averaged <b>6.9</b>, GTA V <b>6.8</b>.</p>
+      </div>
+    </section>
+    <section class="g-panel" aria-labelledby="s2-h">
+      <h2 id="s2-h"><span>Reddit: share saying they will buy</span></h2>
+      <div class="g-body">
+        <svg class="g-chart" id="intent" role="img" aria-label="Share of first-person Reddit purchase statements that say buying, with 95% intervals, for GTA VI and three earlier launches"></svg>
+        <p class="gx-readout">In brackets: purchase statements, sorted by a rule-based classifier. Lines are 95% intervals.</p>
+      </div>
+    </section>
+  </div>
+  <p class="gx-src">DCF from FY27 to FY36 plus a terminal value, less net debt at 30 Jun 2026. Google Trends pulled 28 Oct 2026, four weeks before GTA VI's 19 Nov launch.</p>
+</main>
+<script src="/play/kit/kit.js"></script>
+<script src="data.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

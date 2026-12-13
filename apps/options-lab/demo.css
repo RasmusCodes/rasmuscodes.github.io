@@ -1,0 +1,61 @@
+/* Option strategy builder: layout on top of the site's game kit. */
+.ol-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0 0 12px; }
+.ol-select { display: flex; align-items: center; min-width: 0; color: var(--grey); font-size: 13px; }
+.ol-select select {
+  height: 34px; max-width: 100%; padding: 0 8px; border: 1px solid var(--rule-hi); border-radius: 0; background: var(--panel);
+  color: var(--amber); font: 500 13.5px/1 var(--mono);
+}
+
+.ol-sliders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 22px; margin: 0 0 8px; }
+.ol-ctl { margin: 0 0 6px; }
+.ol-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.ol-head label { font-size: 13.5px; }
+.ol-head output { color: var(--white); font: 600 15px/1 var(--mono); white-space: nowrap; }
+.ol-ctl input[type="range"] { display: block; width: 100%; margin: 5px 0 2px; accent-color: var(--key); }
+
+.ol-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 4px 0 2px; color: var(--grey); font-size: 12.5px; }
+.ol-legend > span { display: inline-flex; align-items: center; gap: 7px; }
+.ol-mk { display: inline-block; flex: none; width: 16px; height: 0; border-top: 2px solid var(--amber); }
+.ol-mk--now, .ol-mk--svi { border-top: 1.5px solid var(--white); }
+.ol-mk--spot { border-top: 1px dashed var(--grey); }
+.ol-mk--band { width: 12px; height: 12px; border: 1px solid var(--rule-hi); background: rgba(255, 181, 71, .1); }
+.ol-table td .ol-mk { margin-right: 8px; vertical-align: 3px; }
+
+.ol-chart .zero { stroke: var(--grey); stroke-width: 1; }
+.ol-chart .spot { stroke: var(--grey); stroke-width: 1; stroke-dasharray: 3 3; }
+.ol-chart .strike { stroke: var(--amber-lo); stroke-width: 2; }
+.ol-chart .exp, .ol-chart .ah { fill: none; stroke: var(--amber); stroke-width: 2; stroke-linejoin: round; }
+.ol-chart .now, .ol-chart .svi { fill: none; stroke: var(--white); stroke-width: 1.5; stroke-linejoin: round; }
+.ol-chart .be { fill: var(--panel); stroke: var(--amber-hi); stroke-width: 1.5; }
+.ol-chart .band { fill: rgba(255, 181, 71, .08); }
+.ol-chart .cross-l { stroke: var(--rule-hi); stroke-width: 1; }
+.ol-chart .exp-dot, .ol-chart .ah-dot { fill: var(--amber); stroke: var(--panel); stroke-width: 2; }
+.ol-chart .now-dot, .ol-chart .svi-dot { fill: var(--white); stroke: var(--panel); stroke-width: 2; }
+.ol-chart .hit { fill: transparent; cursor: crosshair; touch-action: pan-y; }
+
+.ol-readout { min-height: 3em; margin: 6px 0 10px; color: var(--grey); font-size: 13.5px; }
+.ol-readout b { color: var(--white); font-weight: 500; }
+
+.ol-stats { grid-template-columns: repeat(auto-fit, minmax(108px, 1fr)); margin: 0 0 12px; }
+.ol-stats .g-stat { padding: 8px 10px; }
+.ol-stats .g-stat b { font-size: 18px; }
+
+.ol-scroll { overflow-x: auto; }
+.ol-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.ol-table th { color: var(--amber-lo); font-weight: 500; text-align: left; border-bottom: 1px solid var(--rule-hi); padding: 0 10px 5px 0; white-space: nowrap; }
+.ol-table td { padding: 4px 10px 4px 0; border-bottom: 1px dotted var(--rule); color: var(--white); white-space: nowrap; }
+.ol-table td:first-child { color: var(--amber); }
+.ol-table .num { text-align: right; }
+.ol-table th:last-child, .ol-table td:last-child { padding-right: 0; }
+
+.ol-note { margin: 10px 0 0; color: var(--grey); font-size: 12.5px; }
+.ol-source { margin: 14px 0 0; color: var(--grey); font-size: 12.5px; }
+
+@media (max-width: 520px) {
+  .ol-sliders { grid-template-columns: minmax(0, 1fr); }
+  .ol-select { width: 100%; margin-right: 0; }
+  .ol-select select { flex: 1; min-width: 0; }
+  .ol-readout { font-size: 13px; }
+  .ol-table { font-size: 12px; }
+  .ol-table th { white-space: normal; vertical-align: bottom; }
+}

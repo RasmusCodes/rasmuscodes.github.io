@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beat the Filter · Play · Rasmus Suonio</title>
+<meta name="description" content="Track a stock's hidden fair value through noisy trade prints, against a Kalman filter on the same tape.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+  .stage { position: relative; }
+  .stage canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 7; background: #050402; border: 1px solid var(--rule); touch-action: none; cursor: ns-resize; }
+  .stage canvas:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 0; padding: 0; list-style: none; color: var(--grey); font-size: 12.5px; }
+  .legend li::before { content: ""; display: inline-block; width: 16px; height: 2px; margin-right: 7px; vertical-align: middle; background: var(--c); }
+  .legend li.dot::before { width: 6px; height: 6px; border-radius: 50%; }
+  .brief { margin: 0 0 12px; color: var(--grey); font-size: 13.5px; }
+  .brief b { color: var(--white); }
+  .rounds { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .rounds th { color: var(--amber-lo); font-weight: 500; text-align: left; border-bottom: 1px solid var(--rule-hi); padding: 0 8px 6px 0; }
+  .rounds td { padding: 6px 8px 6px 0; border-bottom: 1px dotted var(--rule); color: var(--white); }
+  .rounds .num { text-align: right; }
+  .verdict { margin: 12px 0 0; color: var(--grey); font-size: 13.5px; }
+  .verdict b { color: var(--white); }
+</style>
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="/play/">Play</a>
+  <h1>Beat the Filter</h1>
+  <div class="g-meta"><span>Round <b id="rn">1</b>/3</span><span>Score <b id="score">0</b></span><span>Best <b id="best">none yet</b></span></div>
+</header>
+<main class="g-main">
+  <p class="g-lede">A stock has a <b>fair value</b> nobody sees. It drifts, and every trade prints near it, but each print is off by some noise. Hold your pointer at where you think fair value is while the prints come in, for twenty seconds. A <b>Kalman filter</b> watches the same tape. When the round ends, fair value is shown and both of you are scored on how far off you were. 100 points means you matched the filter.</p>
+  <div class="g-grid">
+    <section class="g-panel" aria-labelledby="tape-h">
+      <h2 id="tape-h"><span>The tape</span><span id="clock">20.0 s</span></h2>
+      <div class="g-body">
+        <p class="brief" id="brief"></p>
+        <div class="stage"><canvas id="cv" width="960" height="420" tabindex="0" role="img" aria-label="Trade prints, your estimate and, after the round, fair value and the filter's estimate"></canvas></div>
+        <ul class="legend">
+          <li class="dot" style="--c: #8d8a83">Prints</li>
+          <li style="--c: #ffb547">You</li>
+          <li style="--c: #f2f0ea">Fair value (shown after)</li>
+          <li style="--c: #42d77d">Kalman filter (shown after)</li>
+        </ul>
+        <div class="g-row" style="margin-top: 14px">
+          <button class="g-key g-key--go" id="go">Start round 1</button>
+          <span class="brief" style="margin:0">Pointer or <b>↑ ↓</b> keys over the chart.</span>
+        </div>
+      </div>
+    </section>
+    <div>
+      <section class="g-panel" aria-labelledby="rounds-h">
+        <h2 id="rounds-h"><span>You against the filter</span></h2>
+        <div class="g-body">
+          <table class="rounds"><thead><tr><th>Round</th><th class="num">Your error</th><th class="num">Filter's</th><th class="num">Points</th></tr></thead><tbody id="rows"></tbody></table>
+          <p class="verdict" id="verdict" aria-live="polite">Error is the root-mean-square distance from fair value, in dollars, over the round's prints.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+  <section class="g-result" id="result" aria-live="polite"></section>
+</main>
+<script src="../kit/kit.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

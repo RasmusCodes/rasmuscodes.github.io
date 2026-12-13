@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model against the close · Sports Quant · Rasmus Suonio</title>
+<meta name="description" content="Bet my NBA model against Kalshi's closing price with and without the taker fee, and compare its forecasts with the close in the NBA and NFL.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="/play/kit/kit.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="/projects/sports-quant/">Sports Quant</a>
+  <h1>Model against the close</h1>
+</header>
+<main class="g-main">
+  <p class="g-lede">My best NBA and NFL models lose to the closing price. The one edge I found, <b>betting a day early on Kalshi, is smaller than the fee</b>.</p>
+  <div class="g-grid">
+    <div>
+      <section class="g-panel" aria-labelledby="bet-h">
+        <h2 id="bet-h"><span>Bet my NBA model on Kalshi</span><span>outcomes simulated</span></h2>
+        <div class="g-body">
+          <div class="g-row when" role="group" aria-label="When to bet">
+            <button class="g-key g-key--sm g-key--dark" type="button" data-when="t24h">24 hours before</button>
+            <button class="g-key g-key--sm g-key--dark" type="button" data-when="t6h">6 hours before</button>
+            <button class="g-key g-key--sm g-key--dark" type="button" data-when="close">At the close</button>
+          </div>
+          <label class="fee"><input type="checkbox" id="fee" checked> Pay Kalshi's taker fee</label>
+          <p class="hint" id="per-h"></p>
+          <div class="chart-wrap" id="per-wrap"><svg class="g-chart per" id="per" role="img" aria-labelledby="per-h"></svg></div>
+          <div class="hist-row">
+            <p class="hint" id="hist-h"></p>
+            <button class="g-key g-key--sm" type="button" id="redraw">New replays</button>
+          </div>
+          <div class="chart-wrap" id="hist-wrap"><svg class="g-chart hist" id="hist" role="img" aria-label="Return on the money staked in each of 1,000 replays"></svg></div>
+          <div class="g-stats" role="group" aria-label="Replay results" aria-live="polite">
+            <div class="g-stat"><span>Bets replayed</span><b id="s-n">–</b></div>
+            <div class="g-stat"><span>Average return</span><b id="s-mean">–</b></div>
+            <div class="g-stat"><span>Replays in profit</span><b id="s-win">–</b></div>
+          </div>
+          <p class="verdict" id="verdict" aria-live="polite"></p>
+        </div>
+      </section>
+    </div>
+    <div>
+      <section class="g-panel" aria-labelledby="cal-h">
+        <h2 id="cal-h"><span>Forecasts against the close</span></h2>
+        <div class="g-body">
+          <div class="g-row league" role="group" aria-label="League">
+            <button class="g-key g-key--sm g-key--dark" type="button" data-league="nba">NBA, Kalshi</button>
+            <button class="g-key g-key--sm g-key--dark" type="button" data-league="nfl">NFL, sportsbooks</button>
+          </div>
+          <p class="hint">Ten equal groups of games by forecast. On the diagonal is calibrated; further toward 0% and 100% is sharper.</p>
+          <div class="chart-wrap" id="cal-wrap"><svg class="g-chart cal" id="cal" role="img" aria-label="Calibration of the closing price and two models"></svg></div>
+          <table class="ll" aria-live="polite">
+            <caption class="sr-only">Log loss of each forecast, lower is better</caption>
+            <thead><tr><th scope="col">Forecast</th><th scope="col" class="num">Log loss</th><th scope="col" class="num">Worse than close</th></tr></thead>
+            <tbody id="ll"></tbody>
+          </table>
+          <p class="hint foot" id="cal-foot"></p>
+        </div>
+      </section>
+    </div>
+  </div>
+  <p class="note" id="note"></p>
+</main>
+<script src="/play/kit/kit.js"></script>
+<script src="data.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

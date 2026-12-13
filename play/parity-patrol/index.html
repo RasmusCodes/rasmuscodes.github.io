@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parity Patrol · Play · Rasmus Suonio</title>
+<meta name="description" content="An option board with one wrong price. Find it before the clock runs out.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+  .terms { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin-bottom: 14px; }
+  .terms div { background: var(--panel); padding: 9px 12px; }
+  .terms span { display: block; color: var(--grey); font-size: 12px; }
+  .terms b { color: var(--white); font: 600 19px/1.25 var(--mono); }
+  .chain { width: 100%; border-collapse: collapse; font-size: 16px; }
+  .chain th { color: var(--amber-lo); font-weight: 500; text-align: right; padding: 0 12px 8px; border-bottom: 1px solid var(--rule-hi); }
+  .chain th:first-child, .chain td:first-child { text-align: left; }
+  .chain td { padding: 0; border-bottom: 1px dotted var(--rule); }
+  .chain button { width: 100%; display: grid; grid-template-columns: 36px 1fr 1fr 1fr; gap: 8px; align-items: center; padding: 11px 12px; border: 0; background: transparent; color: var(--white); font: 500 16px var(--mono); text-align: right; cursor: pointer; }
+  .chain button span:first-child { text-align: left; color: var(--amber-lo); font-size: 13px; }
+  .chain button span:nth-child(2) { text-align: left; color: var(--amber); font-weight: 600; }
+  .chain button:hover, .chain button:focus-visible { background: rgba(255, 181, 71, .1); outline: none; }
+  .chain button.is-right { background: rgba(66, 215, 125, .25); }
+  .chain button.is-wrong { background: rgba(255, 97, 80, .25); }
+  .chain-head { display: grid; grid-template-columns: 36px 1fr 1fr 1fr; gap: 8px; padding: 0 12px 8px; color: var(--amber-lo); font-size: 13px; text-align: right; border-bottom: 1px solid var(--rule-hi); }
+  .chain-head span:nth-child(-n+2) { text-align: left; }
+  .clock { font: 600 30px/1 var(--mono); color: var(--white); }
+  .clock.is-low { color: var(--down); }
+  .note { min-height: 3.2em; margin: 12px 0 0; color: var(--grey); font-size: 13.5px; }
+  .note b { color: var(--white); }
+</style>
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="/play/">Play</a>
+  <h1>Parity Patrol</h1>
+  <div class="g-meta"><span>Score <b id="score">0</b></span><span>Boards <b id="boards">0</b></span><span>Best <b id="best">none yet</b></span></div>
+</header>
+<main class="g-main">
+  <p class="g-lede">For European options on the same stock and expiry, <b>call − put = stock − strike × discount factor</b>. On each board, one row breaks that rule: one price is off. Click it (or press its number) before the 75 seconds run out. Right is +100, wrong is −50.</p>
+  <div class="g-grid">
+    <div>
+      <section class="g-panel" aria-labelledby="board-h">
+        <h2 id="board-h"><span>Option board</span><span id="boardn">Board 1</span></h2>
+        <div class="g-body">
+          <div class="terms" id="terms"></div>
+          <div class="chain-head" aria-hidden="true"><span>#</span><span>Strike</span><span>Call</span><span>Put</span></div>
+          <div class="chain" id="chain" role="group" aria-label="Strikes: choose the mispriced row"></div>
+          <p class="note" id="note" aria-live="polite">Press Start. The clock starts with the first board.</p>
+        </div>
+      </section>
+    </div>
+    <div>
+      <section class="g-panel" aria-labelledby="clock-h">
+        <h2 id="clock-h"><span>Clock</span></h2>
+        <div class="g-body">
+          <div class="clock" id="clock">75.0 s</div>
+          <div class="g-row" style="margin-top:14px"><button class="g-key g-key--go" id="start">Start</button></div>
+        </div>
+      </section>
+      <section class="g-panel" aria-labelledby="how-h">
+        <h2 id="how-h"><span>How to spot it</span></h2>
+        <div class="g-body"><p class="g-lede" style="margin:0">Work out <b>stock − strike × discount factor</b> for each strike, then compare it with <b>call − put</b>. On every good row the two match to the cent; the bad row is off by a dollar or more.</p></div>
+      </section>
+    </div>
+  </div>
+  <section class="g-result" id="result" aria-live="polite"></section>
+</main>
+<script src="../kit/kit.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

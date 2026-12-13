@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kelly's Coin · Play · Rasmus Suonio</title>
+<meta name="description" content="A biased coin and 100 even-money bets. How much of your bankroll do you stake each time?">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+  .coin { width: 120px; height: 120px; margin: 4px auto 12px; display: grid; place-items: center; border-radius: 50%; border: 3px solid var(--amber); background: radial-gradient(circle at 35% 30%, #3a2a10, #120d05 70%); color: var(--white); font: 600 46px/1 var(--mono); }
+  .coin.is-tails { border-color: var(--down); }
+  .coin.is-heads { border-color: var(--up); }
+  .coin.is-flip { animation: flip .35s ease; }
+  @keyframes flip { 50% { transform: scaleX(.08); } }
+  .odds { text-align: center; color: var(--grey); margin: 0 0 6px; }
+  .odds b { color: var(--white); }
+  .last { text-align: center; color: var(--grey); font-size: 13px; min-height: 1.5em; }
+  .slider { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; margin: 8px 0 6px; }
+  .slider input { width: 100%; accent-color: var(--key); }
+  .slider output { color: var(--white); font: 600 28px/1 var(--mono); min-width: 4.2ch; text-align: right; }
+  .stake { color: var(--grey); font-size: 13.5px; margin: 0 0 14px; }
+  .stake b { color: var(--amber); }
+  .bank { font: 600 34px/1.1 var(--mono); color: var(--white); }
+  @media (prefers-reduced-motion: reduce) { .coin.is-flip { animation: none; } }
+</style>
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="/play/">Play</a>
+  <h1>Kelly's Coin</h1>
+  <div class="g-meta"><span>Flip <b id="flipn">0</b>/100</span><span>Best <b id="best">none yet</b></span></div>
+</header>
+<main class="g-main">
+  <p class="g-lede">This coin is biased, and you know by how much. You start with <b>$1,000</b> and get <b>100 flips</b>. Before each flip you choose what share of your money to bet on heads; a win pays the same amount you bet. Go below $1 and you're out. Finish with as much as you can.</p>
+  <div class="g-grid">
+    <div>
+      <section class="g-panel" aria-labelledby="bank-h">
+        <h2 id="bank-h"><span>Bankroll</span><span id="flips-left">100 flips left</span></h2>
+        <div class="g-body">
+          <div class="bank" id="bank" aria-live="polite">$1,000</div>
+          <svg class="g-chart" id="chart" role="img" aria-label="Bankroll after each flip, on a log scale"></svg>
+        </div>
+      </section>
+    </div>
+    <div>
+      <section class="g-panel" aria-labelledby="coin-h">
+        <h2 id="coin-h"><span>The coin</span></h2>
+        <div class="g-body">
+          <div class="coin" id="coin" aria-hidden="true">?</div>
+          <p class="odds">Heads <b id="p">60%</b> of the time. Even money.</p>
+          <p class="last" id="last" aria-live="polite">Set your bet and flip.</p>
+        </div>
+      </section>
+      <section class="g-panel" aria-labelledby="bet-h">
+        <h2 id="bet-h"><span>Your bet on heads</span></h2>
+        <div class="g-body">
+          <label class="slider"><span class="sr-only">Share of bankroll to bet</span><input type="range" id="frac" min="0" max="100" step="1" value="10"><output id="fracv">10%</output></label>
+          <p class="stake">That's <b id="stake">$100</b> on the next flip.</p>
+          <div class="g-row"><button class="g-key g-key--go" id="flip1">Flip</button><button class="g-key" id="flip10">Flip ×10</button></div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <section class="g-result" id="result" aria-live="polite"></section>
+</main>
+<script src="../kit/kit.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+/* Series against revenue: layout on top of the site's game kit. */
+.ax-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin: 0 0 16px; }
+.ax-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.ax-select { display: flex; align-items: center; gap: 8px; min-width: 0; color: var(--grey); font-size: 13px; }
+.ax-select select {
+  min-width: 0; max-width: 100%; height: 34px; padding: 0 8px; border: 1px solid var(--rule-hi); border-radius: 0;
+  background: var(--panel); color: var(--amber); font: 500 13.5px/1 var(--mono);
+}
+
+.ax-grid { align-items: start; }
+.ax-grid > .g-panel { margin-top: 0; }
+.g-panel h2 span:last-child { font-weight: 500; text-align: right; }
+
+/* Chart panel */
+.ax-lead { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 10px; font-size: 13.5px; }
+.ax-lead label { color: var(--grey); }
+.ax-lead input[type="range"] { flex: 1 1 150px; max-width: 240px; margin: 0; accent-color: var(--key); }
+.ax-lead output { color: var(--white); font-weight: 500; }
+.ax-legend { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 0 0 4px; color: var(--grey); font-size: 12.5px; }
+.ax-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.ax-sw { display: inline-block; width: 16px; border-top: 2px solid; }
+.ax-sw--rev { border-color: var(--white); }
+.ax-sw--ser { border-color: var(--amber); }
+.g-chart .hit { fill: transparent; }
+#chart .hit:hover { fill: var(--rule); fill-opacity: .45; }
+#cgram .hit { cursor: pointer; }
+.ax-src, .ax-cap, .ax-note { margin: 8px 0 0; color: var(--grey); font-size: 12.5px; }
+.ax-src b { color: var(--white); font-weight: 500; }
+
+/* Correlation panel */
+.ax-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ax-stats .g-stat { display: flex; flex-direction: column; justify-content: space-between; padding: 8px 10px; }
+.ax-stats .g-stat b { font-size: 20px; }
+.ax-verdict { min-height: 4.5em; margin: 12px 0 8px; color: var(--white); font-size: 13.5px; }
+.ax-verdict b { font-weight: 600; }
+.ax-pass { color: var(--up); }
+.ax-fail { color: var(--amber); }
+.ax-note { padding-top: 8px; border-top: 1px dotted var(--rule-hi); }
+
+/* The seven series */
+.ax-more { margin-top: 20px; border: 1px solid var(--rule); background: var(--panel); }
+.ax-more summary { padding: 8px 12px; color: var(--amber); font-weight: 600; font-size: 13.5px; cursor: pointer; }
+.ax-more[open] summary { border-bottom: 1px solid var(--rule); }
+.ax-scroll { overflow-x: auto; padding: 4px 12px 10px; }
+.ax-table { width: 100%; min-width: 660px; border-collapse: collapse; font-size: 13px; }
+.ax-table th { padding: 8px 14px 6px 0; border-bottom: 1px solid var(--rule-hi); color: var(--grey); font-weight: 500; text-align: left; }
+.ax-table td { padding: 6px 14px 6px 0; border-bottom: 1px dotted var(--rule); color: var(--grey); vertical-align: top; }
+.ax-table td:first-child { color: var(--white); }
+.ax-table tr:last-child td { border-bottom: 0; }
+.ax-source { max-width: 110ch; margin: 16px 0 0; color: var(--grey); font-size: 12.5px; }
+
+@media (max-width: 420px) {
+  .ax-pick { gap: 10px 14px; }
+  .ax-select { width: 100%; }
+  .ax-select select { flex: 1; }
+}

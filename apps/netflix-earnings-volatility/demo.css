@@ -1,0 +1,73 @@
+/* What one earnings day carries: layout on top of the site's game kit. */
+.nv-grid > .g-panel + .g-panel { margin-top: 0; }
+.nv-yr { margin-top: 20px; }
+.g-panel h2 { flex-wrap: wrap; column-gap: 16px; row-gap: 0; }
+
+.nv-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 12px; }
+@media (max-width: 480px) {
+  .nv-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nv-stats .g-stat:last-child { grid-column: 1 / -1; }
+  .nv-stats .g-stat { padding: 8px 10px; }
+  .nv-stats .g-stat b { font-size: 19px; }
+}
+
+/* Variance budget */
+#budget text { font-size: 12px; }
+#budget text.l-r { fill: var(--amber); }
+#budget text.l-o { fill: var(--grey); }
+#budget text .v { fill: var(--white); font-weight: 600; }
+#budget .b-r { fill: var(--amber); }
+#budget .b-o { fill: var(--rule-hi); }
+#budget .ci { stroke: var(--white); stroke-width: 1; fill: none; }
+#budget text.l-ci { fill: var(--grey); font-size: 11px; }
+
+.nv-verdict { margin: 8px 0 0; color: var(--white); font-size: 13.5px; }
+.nv-note { margin: 8px 0 0; color: var(--grey); font-size: 12.5px; }
+
+/* Inputs */
+.nv-keys { gap: 6px; margin: 0 0 12px; }
+.nv-keys .g-key { min-width: 0; padding: 0 8px; font-size: 12.5px; }
+.nv-ctl { margin: 0 0 12px; }
+.nv-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.nv-head label { font-size: 13.5px; }
+.nv-head output { color: var(--white); font: 600 16px/1 var(--mono); white-space: nowrap; }
+.nv-ctl input[type="range"] { display: block; width: 100%; margin: 6px 0 3px; accent-color: var(--key); }
+.nv-sub { margin: 0; color: var(--grey); font-size: 12px; line-height: 1.45; }
+
+.nv-det { margin: 0 0 12px; border-top: 1px dotted var(--rule-hi); padding-top: 8px; }
+.nv-det summary { cursor: pointer; font-size: 13.5px; color: var(--amber); }
+.nv-det summary:hover { color: var(--amber-hi); }
+.nv-det[open] summary { margin-bottom: 8px; }
+.nv-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 6px; }
+.nv-fields label { display: flex; flex-direction: column; justify-content: flex-end; gap: 3px; color: var(--grey); font-size: 12px; }
+.nv-fields input, .nv-sel select {
+  width: 100%; min-width: 0; height: 30px; padding: 0 7px; border: 1px solid var(--rule-hi); border-radius: 0;
+  background: #000; color: var(--white); font: 500 13px/1 var(--mono);
+}
+.nv-fields input::placeholder { color: var(--grey); opacity: .8; }
+.nv-helper { margin: 6px 0 8px; color: var(--white); font-size: 12.5px; }
+.nv-reset { margin-top: 2px; }
+
+/* By-year chart */
+.nv-yr-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 20px; margin: 0 0 6px; }
+.nv-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0; list-style: none; color: var(--grey); font-size: 12.5px; }
+.nv-legend li { display: inline-flex; align-items: center; gap: 7px; }
+.nv-legend .sw { display: inline-block; width: 12px; height: 10px; }
+.sw-nf { background: var(--amber); }
+.sw-cmp { background: var(--grey); }
+.nv-legend .ln { display: inline-block; width: 18px; height: 0; border-top: 1.5px dashed var(--amber-hi); }
+.nv-legend .ln-day { border-top: 1.5px dotted var(--white); }
+.nv-sel { display: inline-flex; align-items: center; gap: 8px; color: var(--grey); font-size: 12.5px; }
+.nv-sel select { width: auto; height: 30px; padding: 0 4px; cursor: pointer; }
+#years .b-nf { fill: var(--amber); }
+#years .b-cmp { fill: var(--grey); }
+#years .pool { stroke: var(--amber-hi); stroke-width: 1.5; stroke-dasharray: 6 4; }
+#years .day { stroke: var(--white); stroke-width: 1.5; stroke-dasharray: 1.5 3.5; }
+#years text.yl { fill: var(--grey); }
+.nv-readout { margin: 6px 0 0; color: var(--grey); font-size: 12.5px; }
+.nv-readout b { color: var(--white); font-weight: 600; }
+
+.nv-src { margin: 14px 0 0; color: var(--grey); font-size: 12px; max-width: 110ch; }
+@media (max-width: 480px) {
+  .nv-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

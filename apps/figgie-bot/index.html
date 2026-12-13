@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Count the cards · Figgie bot · Rasmus Suonio</title>
+<meta name="description" content="My Figgie bot's exact card counter: the probability of each of the 12 possible decks, from a ten-card hand and the facts on the tape.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="/play/kit/kit.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="/projects/figgie-bot/">Figgie bot</a>
+  <h1>Count the cards</h1>
+</header>
+<main class="g-main">
+  <p class="g-lede">Pick a ten-card hand and see what my bot believes: the probability of each of the 12 possible decks, and so of each suit being the goal, computed exactly as it does. Then add lines to the tape and watch the count move: <b>nobody can sell a card they don't hold</b>.</p>
+  <div class="g-grid">
+    <div class="col">
+      <section class="g-panel p-prob" aria-labelledby="prob-h">
+        <h2 id="prob-h"><span>Which suit is the goal?</span><span class="h2-note" id="prob-note"></span></h2>
+        <div class="g-body">
+          <p class="legend" aria-hidden="true"><span class="sw sw-bar"></span>with the tape <span class="sw sw-mark"></span>from the hand alone</p>
+          <svg class="g-chart" id="goal-chart" viewBox="0 0 600 176" role="img" aria-labelledby="goal-title"><title id="goal-title">Probability that each suit is the goal</title></svg>
+          <p class="sr-only" id="goal-sr" aria-live="polite"></p>
+          <p class="msg" id="msg"></p>
+          <div class="table-wrap">
+            <table class="decks" id="decks"></table>
+          </div>
+          <p class="note"><b>Counting.</b> Each deck's weight is the number of ways to deal your hand from it, times the chance that the cards you can't see are spread so that every holding the tape proves is possible (suit by suit, as the bot does). The goal is the suit of the same colour as the 12-card suit.</p>
+          <p class="note"><b>Bids.</b> When B, C and D have all bid a suit above $5, the bot counts it as a vote for that suit: each dollar the lowest of their top bids clears $5 roughly doubles its odds (0.72 nats, my live setting at a new table), up to ×55. A player who hasn't bid counts as $4. The live bot also reads the pooled top bids and offers, each player's quotes and early bids by colour, and learns how far to trust each at a table; those are left out here.</p>
+        </div>
+      </section>
+    </div>
+    <div class="col">
+      <section class="g-panel p-hand" aria-labelledby="hand-h">
+        <h2 id="hand-h"><span>Your hand, as dealt</span><span class="h2-note" id="hand-count">10 cards</span></h2>
+        <div class="g-body">
+          <div class="hand" id="hand"></div>
+          <div class="g-row hand-keys">
+            <button class="g-key g-key--go" id="deal" type="button">Deal a random hand</button>
+            <button class="g-key g-key--dark g-key--sm" id="reveal" type="button" hidden>Show the deck it came from</button>
+          </div>
+          <p class="reveal" id="reveal-text" aria-live="polite"></p>
+        </div>
+      </section>
+      <section class="g-panel p-tape" aria-labelledby="tape-h">
+        <h2 id="tape-h"><span>The tape</span><span class="h2-note" id="tape-count">empty</span></h2>
+        <div class="g-body">
+          <form id="add" class="add" novalidate>
+            <div class="frow">
+              <label class="field"><span>Player</span><select id="f-who"><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></label>
+              <label class="field"><span>Did</span><select id="f-kind"><option value="sell">sold</option><option value="offer">offered</option><option value="bid">bid for</option></select></label>
+              <label class="field"><span>Suit</span><select id="f-suit"><option value="0">a spade</option><option value="1">a club</option><option value="2">a heart</option><option value="3">a diamond</option></select></label>
+            </div>
+            <div class="frow">
+              <label class="field" id="f-to-wrap"><span>To</span><select id="f-to"></select></label>
+              <label class="field price"><span>At $</span><input type="number" id="f-price" value="5" min="1" step="1" inputmode="numeric"></label>
+              <button class="g-key g-key--sm add-key" id="f-add" type="submit">Add to the tape</button>
+            </div>
+            <p class="form-err" id="f-err" aria-live="polite"></p>
+          </form>
+          <div class="g-row examples"><span class="flabel">Try</span>
+            <button class="g-key g-key--dark g-key--sm" type="button" id="ex-sell">B sells 4 clubs</button>
+            <button class="g-key g-key--dark g-key--sm" type="button" id="ex-bid">All bid hearts up</button>
+          </div>
+          <ol class="tape" id="tape" aria-label="The tape, oldest first"></ol>
+          <p class="proven" id="proven" aria-live="polite"></p>
+          <label class="check"><input type="checkbox" id="consensus" checked> Read the bids as the bot does</label>
+          <p class="cons" id="cons-text" aria-live="polite"></p>
+          <div class="g-row tape-keys"><button class="g-key g-key--dark g-key--sm" id="clear" type="button">Clear the tape</button></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<script src="/play/kit/kit.js"></script>
+<script src="counter.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

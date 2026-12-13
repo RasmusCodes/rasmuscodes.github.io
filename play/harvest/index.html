@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harvest · Play · Rasmus Suonio</title>
+<meta name="description" content="Trade four crops whose harvest sizes are hidden. The scarcer a crop turns out to be, the more it settles at.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+  .sched { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .sched th, .sched td { padding: 5px 8px 5px 0; border-bottom: 1px dotted var(--rule); text-align: left; }
+  .sched th { color: var(--amber-lo); font-weight: 500; }
+  .sched .num { text-align: right; }
+  .sched td { color: var(--white); }
+
+  /* One crop: the market on the first line, your own quotes under the best bid and best offer. */
+  .pit-row { display: grid; grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1fr) auto; gap: 6px 16px; align-items: center; padding: 10px 2px 12px; border-bottom: 1px dotted var(--rule); }
+  .pit-row:last-child { border-bottom: 0; }
+  .pit-crop { grid-row: span 2; align-self: start; }
+  .pit-crop b { display: block; color: var(--white); font-size: 16px; }
+  .pit-crop span { display: block; color: var(--grey); font-size: 12.5px; }
+  .pit-crop span b { display: inline; font-size: inherit; color: var(--amber-hi); }
+  .pit-q .lab, .mine .lab { display: block; color: var(--grey); font-size: 11.5px; }
+  .pit-q b { color: var(--white); font-size: 18px; }
+  .pit-q small { margin-left: 8px; color: var(--grey); font-size: 12px; }
+  .pit-q.is-bid b { color: var(--up); }
+  .pit-q.is-off b { color: var(--down); }
+  .pit-take { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .mine { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+  .mine .lab { flex-basis: 100%; }
+  .mine output { min-width: 3.6ch; text-align: center; color: var(--white); font-weight: 600; }
+  .mine.is-live output { color: var(--key); }
+  .pit-wait { margin: 0 0 4px; color: var(--grey); }
+
+  .odds { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .odds th, .odds td { padding: 6px 8px 6px 0; border-bottom: 1px dotted var(--rule); }
+  .odds th { color: var(--amber-lo); font-weight: 500; text-align: left; }
+  .odds td { color: var(--white); }
+  .odds .num { text-align: right; }
+  .odds .ev { color: var(--amber-hi); font-weight: 600; }
+  .odds td.is-truth { background: rgba(255, 181, 71, .16); }
+  .toggle { display: inline-flex; gap: 8px; align-items: center; color: var(--grey); font-size: 13px; cursor: pointer; }
+  .toggle input { accent-color: var(--key); }
+  .note { margin: 10px 0 0; color: var(--grey); font-size: 13px; }
+  .note b { color: var(--white); }
+  .tag-you { color: var(--key); }
+  .settle { margin: 0 0 12px; }
+  .settle table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .settle th, .settle td { padding: 6px 8px 6px 0; border-bottom: 1px dotted var(--rule); text-align: left; }
+  .settle th { color: var(--amber-lo); font-weight: 500; }
+  .settle td { color: var(--white); }
+  .settle .num { text-align: right; }
+
+  @media (max-width: 720px) {
+    .pit-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .pit-crop { grid-column: 1 / -1; grid-row: auto; }
+    .pit-take { grid-column: 1 / -1; justify-content: flex-start; }
+  }
+  @media (max-width: 420px) {
+    .mine { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="/play/">Play</a>
+  <h1>Harvest</h1>
+  <div class="g-meta"><span>Harvest <b id="rn">1</b>/3</span><span>Clock <b id="clock-top">1:30</b></span><span>Banked <b id="banked">$0</b></span><span>Best <b id="best">none yet</b></span></div>
+</header>
+<main class="g-main">
+  <p class="g-lede">Forty lots of four crops are split between you and three traders, ten each. How many lots of each crop exist is hidden: one crop has a harvest of 6 lots, one 9, one 11 and one 14. When the bell rings, every lot settles at a price set by its crop's harvest: <b>the scarcer the crop, the more it pays</b>. Your lots hint at which crops are plentiful; so do the other traders' prices. Buy what's cheap, sell what's dear. Three harvests of 90 seconds; you're scored on what trading added.</p>
+
+  <section class="g-panel" aria-labelledby="pit-h">
+    <h2 id="pit-h"><span>The pit</span><span><span id="cash-note">Cash $0</span>, <span id="clock">1:30</span> left</span></h2>
+    <div class="g-body">
+      <p class="pit-wait" id="pit-wait">Look at your lots below, then open the pit. Prices are whole dollars, one lot per order.</p>
+      <div id="pit"></div>
+      <div class="g-row" style="margin-top: 12px">
+        <button class="g-key g-key--go" id="open">Open the pit</button>
+        <button class="g-key g-key--go" id="next" hidden>Next harvest</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="g-grid" style="margin-top: 20px">
+    <div>
+      <section class="g-panel" aria-labelledby="odds-h">
+        <h2 id="odds-h"><span>Your lots and what they imply</span><label class="toggle" style="color:#000"><input type="checkbox" id="show-odds" checked> show odds</label></h2>
+        <div class="g-body">
+          <table class="odds" aria-describedby="odds-note">
+            <thead><tr><th>Crop</th><th class="num">Dealt</th><th class="num" data-o>6</th><th class="num" data-o>9</th><th class="num" data-o>11</th><th class="num" data-o>14</th><th class="num" data-o>Worth</th></tr></thead>
+            <tbody id="odds"></tbody>
+          </table>
+          <p class="note" id="odds-note">The four middle columns are the chances of each harvest size given only the lots you were dealt; <b>Worth</b> is the price a lot settles at on average across them.</p>
+          <div class="settle" id="settle" aria-live="polite"></div>
+        </div>
+      </section>
+      <section class="g-panel" aria-labelledby="sched-h">
+        <h2 id="sched-h"><span>Settlement prices</span></h2>
+        <div class="g-body">
+          <table class="sched"><thead><tr><th>Harvest size</th><th class="num">6 lots</th><th class="num">9 lots</th><th class="num">11 lots</th><th class="num">14 lots</th></tr></thead>
+            <tbody><tr><td>Each lot pays</td><td class="num">$14</td><td class="num">$9</td><td class="num">$5</td><td class="num">$1</td></tr></tbody></table>
+        </div>
+      </section>
+    </div>
+    <div>
+      <section class="g-panel" aria-labelledby="tape-h">
+        <h2 id="tape-h"><span>Tape</span><span id="trades">0 trades</span></h2>
+        <div class="g-body"><ol class="g-tape" id="tape"></ol></div>
+      </section>
+    </div>
+  </div>
+  <section class="g-result" id="result" aria-live="polite"></section>
+</main>
+<script src="../kit/kit.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

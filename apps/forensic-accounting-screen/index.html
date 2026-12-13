@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M-score calculator · Forensic accounting screen · Rasmus Suonio</title>
+<meta name="description" content="Load the eight Beneish M-score indices for AAOI, Coherent or Lumentum from SEC data, move any of them and watch the score against the −1.78 cutoff.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="/play/kit/kit.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="/projects/forensic-accounting-screen/">Forensic screen</a>
+  <h1>M-score calculator</h1>
+</header>
+<main class="g-main">
+  <p class="g-lede">Move any of the eight <b>Beneish M-score</b> indices, loaded from my screen of SEC filings, and watch the score against the <b>−1.78 cutoff</b>.</p>
+
+  <div class="ms-pick">
+    <div class="ms-group" role="group" aria-label="Company">
+      <button class="g-key g-key--sm" type="button" data-t="AAOI" aria-pressed="true">AAOI</button>
+      <button class="g-key g-key--sm g-key--dark" type="button" data-t="COHR" aria-pressed="false">Coherent</button>
+      <button class="g-key g-key--sm g-key--dark" type="button" data-t="LITE" aria-pressed="false">Lumentum</button>
+    </div>
+    <div class="ms-group" role="group" aria-label="Basis">
+      <button class="g-key g-key--sm" type="button" data-b="ttm" aria-pressed="true">Quarter-ends</button>
+      <button class="g-key g-key--sm g-key--dark" type="button" data-b="fy" aria-pressed="false">Fiscal years</button>
+    </div>
+    <label class="ms-select"><span>Period</span><select id="period"></select></label>
+    <button class="g-key g-key--sm g-key--dark" type="button" id="reset">Reset to filed values</button>
+  </div>
+
+  <div class="g-grid ms-grid">
+    <section class="g-panel ms-score" aria-labelledby="score-h">
+      <h2 id="score-h"><span>M-score</span><span id="score-sub"></span></h2>
+      <div class="g-body">
+        <div class="ms-big"><b id="m-val">0.00</b><span id="m-status"></span></div>
+        <svg class="g-chart ms-gauge" id="gauge" role="img" aria-label="Where the score sits against the cutoff"></svg>
+        <p class="ms-filed" id="filed"></p>
+        <p class="ms-drivers" id="drivers"></p>
+        <p class="ms-note" id="note"></p>
+        <p class="sr-only" id="live" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="g-panel ms-inputs" aria-labelledby="inputs-h">
+      <h2 id="inputs-h"><span>The eight indices</span><span id="inputs-sub"></span></h2>
+      <div class="g-body">
+        <p class="ms-help">1.00 is neutral (0 for accruals); bars show what each index adds to a neutral firm's −2.48. Try Lumentum with sales growth set to neutral.</p>
+        <ol class="ms-rows" id="rows"></ol>
+      </div>
+    </section>
+
+    <section class="g-panel ms-hist" aria-labelledby="hist-h">
+      <h2 id="hist-h"><span>History</span><span id="hist-sub">Trailing twelve months</span></h2>
+      <div class="g-body">
+        <svg class="g-chart" id="hist" role="img" aria-label="M-score history for the three companies"></svg>
+        <p class="ms-cap" id="hist-cap">Click a point to load it. Accruals exclude debt-extinguishment gains and losses.</p>
+      </div>
+    </section>
+  </div>
+  <p class="ms-source">Source: my forensic screen of SEC XBRL company facts, data through the September-quarter 10-Qs (rerun of 12 November 2026). M = −4.84 + 0.920 DSRI + 0.528 GMI + 0.404 AQI + 0.892 SGI + 0.115 DEPI − 0.172 SGAI − 0.327 LVGI + 4.679 TATA (Beneish, 1999). A score above the cutoff is a screen, not proof of misstatement.</p>
+</main>
+<script src="/play/kit/kit.js"></script>
+<script src="data.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

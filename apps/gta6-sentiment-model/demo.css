@@ -1,0 +1,64 @@
+/* What GTA VI is worth to Take-Two: layout on top of the site's game kit. */
+.gx-grid > .g-panel + .g-panel { margin-top: 0; }
+.gx-sent { margin-top: 20px; }
+.g-panel h2 { flex-wrap: wrap; column-gap: 16px; row-gap: 0; }
+.gx-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 480px) {
+  .gx-stats .g-stat { padding: 8px 9px; }
+  .gx-stats .g-stat b { font-size: 18px; }
+}
+
+.gx-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 12px 0 4px; padding: 0; list-style: none; color: var(--grey); font-size: 12.5px; }
+.gx-legend li { display: inline-flex; align-items: center; gap: 7px; }
+.gx-legend .sw { display: inline-block; width: 12px; height: 10px; }
+.sw-rest { background: var(--amber-lo); }
+.sw-full { background: var(--amber); }
+.sw-online { background: var(--white); }
+.sw-price { width: 0 !important; height: 12px !important; border-left: 2px dashed var(--key); }
+.gx-legend .ln { display: inline-block; width: 16px; height: 0; border-top: 2px solid; }
+.ln-g6 { border-color: var(--amber) !important; }
+.ln-g5 { border-color: var(--white) !important; border-top-width: 1.5px !important; }
+.ln-oth { border-color: var(--grey) !important; border-top-width: 1px !important; }
+
+/* Value chart */
+#comp .seg-rest { fill: var(--amber-lo); }
+#comp .seg-full { fill: var(--amber); }
+#comp .seg-online { fill: var(--white); }
+#comp .price { stroke: var(--key); stroke-width: 1.5; stroke-dasharray: 5 4; }
+#comp text.row { fill: var(--amber); font-size: 12px; }
+#comp text.row-w { fill: var(--white); font-weight: 600; }
+#comp text.val { fill: var(--white); font-size: 12px; }
+#comp text.pl { fill: var(--white); }
+
+.gx-need { margin: 10px 0 0; color: var(--grey); font-size: 13.5px; }
+.gx-need b { color: var(--white); font-weight: 600; }
+
+/* Inputs */
+.gx-ctl { margin: 0 0 12px; }
+.gx-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.gx-head label { font-size: 13.5px; }
+.gx-head output { color: var(--white); font: 600 16px/1 var(--mono); white-space: nowrap; }
+.gx-ctl input[type="range"] { display: block; width: 100%; margin: 6px 0 3px; accent-color: var(--key); }
+.gx-sub { margin: 0; color: var(--grey); font-size: 12px; line-height: 1.45; }
+.gx-chk { display: flex; align-items: flex-start; gap: 9px; margin: 2px 0 12px; font-size: 13.5px; cursor: pointer; }
+.gx-chk input { margin: 3px 0 0; width: 16px; height: 16px; accent-color: var(--key); flex: none; }
+.gx-chk small { display: block; color: var(--grey); font-size: 12px; }
+.gx-foot { gap: 8px 12px; }
+
+/* Sentiment charts */
+#search .band { fill: var(--rule); }
+#search .l-g6 { stroke: var(--amber); stroke-width: 2; fill: none; }
+#search .l-g5 { stroke: var(--white); stroke-width: 1.5; fill: none; }
+#search .l-oth { stroke: var(--grey); stroke-width: 1; fill: none; }
+#search .hit { fill: transparent; }
+#search .cur { stroke: var(--rule-hi); stroke-width: 1; }
+#intent .ci-g6 { stroke: var(--amber); stroke-width: 2; }
+#intent .ci-oth { stroke: var(--grey); stroke-width: 2; }
+#intent .dot-g6 { fill: var(--amber); stroke: var(--panel); stroke-width: 2; }
+#intent .dot-oth { fill: var(--grey); stroke: var(--panel); stroke-width: 2; }
+#intent text.lab { fill: var(--amber); font-size: 12px; }
+#intent text.v { fill: var(--white); font-size: 12px; }
+.gx-readout { min-height: 2.9em; margin: 8px 0 0; color: var(--grey); font-size: 12.5px; }
+.gx-readout b { color: var(--white); font-weight: 600; }
+
+.gx-src { margin: 14px 0 0; color: var(--grey); font-size: 12px; max-width: 110ch; }

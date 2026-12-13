@@ -1,0 +1,70 @@
+/* Sell First: the prime brokerage desk. Shell styles live in ../term/term.css. */
+.sf-big { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin: -10px -12px 0; background: var(--rule); border-bottom: 1px solid var(--rule); }
+.sf-big > div { min-width: 0; padding: 10px 12px 9px; background: var(--panel); }
+.sf-big span { display: block; color: var(--grey); font-size: 12.5px; }
+.sf-big b { display: block; margin-top: 2px; color: var(--white); font: 600 25px/1.15 var(--mono); }
+.sf-big small { display: block; margin-top: 2px; color: var(--amber-lo); font-size: 12px; line-height: 1.3; }
+.sf-chart { padding: 10px 0 0; }
+.sf-cap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; margin: 4px 0 0; color: var(--grey); font-size: 12px; }
+
+.sf-rows { margin: -10px -12px -12px; }
+.sf-row { display: grid; grid-template-columns: minmax(0, 1.45fr) repeat(3, minmax(0, 1fr)); gap: 4px 14px; align-items: center; padding: 8px 12px; border-top: 1px solid var(--rule); }
+.sf-row:first-child { border-top: 0; }
+.sf-row--head { padding-top: 7px; padding-bottom: 6px; color: var(--grey); font-size: 12px; }
+.sf-row--head span:not(:first-child) { text-align: right; }
+.sf-row b { display: block; color: var(--white); font-weight: 600; font-size: 13.5px; }
+.sf-row small { display: block; margin-top: 1px; color: var(--grey); font-size: 12px; line-height: 1.35; }
+.sf-name { min-width: 0; }
+.sf-name small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sf-num { min-width: 0; text-align: right; }
+
+.sf-keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.sf-keys .tm-key { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; min-height: 54px; }
+.sf-keys .tm-key small { margin-top: 0; }
+
+.sf-tape { margin: 6px 0 0; padding: 0; list-style: none; }
+.sf-tape li { display: grid; grid-template-columns: 82px minmax(0, 1fr) auto; gap: 10px; align-items: baseline; padding: 6px 0; border-top: 1px solid var(--rule); font-size: 13px; }
+.sf-tape li:first-child { border-top: 0; }
+.sf-tape time { color: var(--grey); font-size: 12px; }
+.sf-tape span { color: var(--white); }
+.sf-tape b { color: var(--amber); font-weight: 600; }
+.sf-tape li.is-me span, .sf-tape li.is-me b { color: var(--amber-hi); }
+.sf-tape li.is-me b::before { content: "▸ "; }
+.sf-empty { display: grid; place-items: center; min-height: 56px; margin: 0; padding: 8px 12px; border: 1px dashed var(--rule); color: var(--grey); font-size: 12.5px; text-align: center; }
+
+.sf-know { margin: 0; padding: 0 0 0 16px; color: var(--white); font-size: 12.5px; line-height: 1.45; }
+.sf-know li { margin: 0 0 6px; }
+.sf-know li::marker { color: var(--amber-lo); }
+
+/* The post-mortem slip */
+.tm-slip .sf-slipchart { margin: 0 0 18px; }
+.tm-slip .sf-slipchart p { margin: 0 0 4px; color: #4a5568; font: 400 12.5px/1.4 var(--mono); }
+.tm-slip .sf-slipchart svg { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--paper-rule); }
+.tm-slip .sf-ax { stroke: var(--paper-rule); stroke-width: 1; }
+.tm-slip .sf-grid { stroke: #c3cbd6; stroke-width: 1; stroke-dasharray: 3 3; }
+.tm-slip .sf-axt { fill: #5b6573; font: 400 11px var(--mono); }
+.tm-slip .sf-line { fill: none; stroke: var(--navy); stroke-width: 2; stroke-linejoin: round; }
+.tm-slip .sf-dot { fill: var(--red); stroke: #fff; stroke-width: 1.5; }
+.tm-slip .sf-tick { stroke: #8a94a3; stroke-width: 2; }
+.tm-slip .sf-res { width: 100%; max-width: 560px; margin: 6px 0 12px; border-collapse: collapse; font: 400 13px/1.35 var(--mono); }
+.tm-slip .sf-res th { padding: 5px 8px; border-bottom: 2px solid var(--navy); color: #4a5568; font-weight: 500; text-align: left; }
+.tm-slip .sf-res td { padding: 5px 8px; border-bottom: 1px solid var(--paper-rule); }
+.tm-slip .sf-res th:nth-child(n+3), .tm-slip .sf-res td:nth-child(n+3) { text-align: right; }
+.tm-slip .sf-res tr.is-me td { background: rgba(11, 42, 74, .08); color: var(--navy); font-weight: 600; }
+
+@media (max-width: 1180px) {
+  .sf-big b { font-size: 21px; }
+  .sf-keys { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sf-row { gap: 4px 10px; }
+}
+@media (max-width: 720px) {
+  .sf-big { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sf-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sf-row .sf-name { grid-column: 1 / -1; display: flex; gap: 8px; align-items: baseline; }
+  .sf-row--head span:first-child { display: none; }
+  .sf-keys { grid-template-columns: minmax(0, 1fr); }
+  .sf-tape li { grid-template-columns: 74px minmax(0, 1fr); }
+  .sf-tape b { grid-column: 2; }
+  .tm-slip .sf-res { font-size: 12px; }
+  .tm-slip .sf-res th, .tm-slip .sf-res td { padding: 5px 4px; }
+}

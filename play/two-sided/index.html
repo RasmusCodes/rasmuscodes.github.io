@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-Sided · Play · Rasmus Suonio</title>
+<meta name="description" content="Make a market on the sum of three hidden dice against traders who know more than you.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+  .dice { display: flex; gap: 14px; margin: 4px 0 14px; }
+  .die { width: 84px; height: 84px; display: grid; place-items: center; border: 2px solid var(--amber); background: #120d05; color: var(--white); font: 600 40px/1 var(--mono); box-shadow: inset 0 0 18px rgba(255, 181, 71, .12); }
+  .die.is-hidden { color: var(--amber-lo); border-style: dashed; }
+  .die.is-new { animation: dieIn .35s ease; }
+  @keyframes dieIn { from { transform: rotate(-12deg) scale(.86); } }
+  .known { color: var(--grey); font-size: 13.5px; }
+  .known b { color: var(--white); font-weight: 600; }
+  .quote { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 12px 0; }
+  .side { padding: 10px 12px; border: 1px solid var(--rule-hi); }
+  .side span { display: block; color: var(--grey); font-size: 12.5px; margin-bottom: 6px; }
+  .side .g-row { justify-content: space-between; }
+  .side output { color: var(--white); font: 600 30px/1 var(--mono); min-width: 3.2ch; text-align: center; }
+  .side--bid output { color: var(--up); }
+  .side--ask output { color: var(--down); }
+  .width { color: var(--grey); font-size: 13px; margin: 0 0 12px; }
+  .width b { color: var(--amber); }
+  .hints { margin: 12px 0 0; color: var(--grey); font-size: 12.5px; }
+  .hints kbd { display: inline-block; min-width: 1.6em; padding: 0 4px; border: 1px solid var(--rule-hi); color: var(--amber); font: 500 12px/1.6 var(--mono); text-align: center; }
+  .tag-inf { color: var(--down); }
+  .tag-flow { color: var(--up); }
+  @media (max-width: 520px) { .die { width: 70px; height: 70px; font-size: 32px; } .side output { font-size: 24px; } }
+</style>
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="/play/">Play</a>
+  <h1>Two-Sided</h1>
+  <div class="g-meta"><span>Hand <b id="hand">1</b>/5</span><span>Round <b id="round">1</b>/3</span><span>P&amp;L <b id="total">$0</b></span><span>Best <b id="best">none yet</b></span></div>
+</header>
+<main class="g-main">
+  <p class="g-lede">Three dice are rolled face down. You make a market in their <b>sum</b>: a price you buy at (bid) and a price you sell at (ask), at most 4 apart. Two <b>informed traders</b> have each seen one hidden die and only trade when your price is wrong. Two <b>flow traders</b> trade at random, but less often the wider your quote. One die turns over after each round. After three rounds the sum is settled at $100 a point.</p>
+  <div class="g-grid">
+    <div>
+      <section class="g-panel" aria-labelledby="dice-h">
+        <h2 id="dice-h"><span>The dice</span><span id="hand-label">Hand 1</span></h2>
+        <div class="g-body">
+          <div class="dice" aria-live="polite">
+            <div class="die is-hidden" id="d0" aria-label="Hidden die">?</div>
+            <div class="die is-hidden" id="d1" aria-label="Hidden die">?</div>
+            <div class="die is-hidden" id="d2" aria-label="Hidden die">?</div>
+          </div>
+          <p class="known" id="known">Turned over: none. Hidden: <b>3 dice</b>.</p>
+        </div>
+      </section>
+      <section class="g-panel" aria-labelledby="quote-h">
+        <h2 id="quote-h"><span>Your quote</span><span>$100 a point</span></h2>
+        <div class="g-body">
+          <div class="quote">
+            <div class="side side--bid"><span>Bid: you buy at</span><div class="g-row"><button class="g-key g-key--sm g-key--dark" data-adj="bid,-0.5" aria-label="Lower the bid">−</button><output id="bid">9.0</output><button class="g-key g-key--sm g-key--dark" data-adj="bid,0.5" aria-label="Raise the bid">+</button></div></div>
+            <div class="side side--ask"><span>Ask: you sell at</span><div class="g-row"><button class="g-key g-key--sm g-key--dark" data-adj="ask,-0.5" aria-label="Lower the ask">−</button><output id="ask">12.0</output><button class="g-key g-key--sm g-key--dark" data-adj="ask,0.5" aria-label="Raise the ask">+</button></div></div>
+          </div>
+          <p class="width">Spread <b id="width">3.0</b> (1 to 4). Tighter spreads draw more flow and more informed trades.</p>
+          <div class="g-row"><button class="g-key g-key--go" id="go">Quote</button><button class="g-key g-key--dark" id="next" hidden>Next hand</button></div>
+          <p class="hints"><kbd>↑</kbd><kbd>↓</kbd> move the quote, <kbd>←</kbd><kbd>→</kbd> narrow or widen it, <kbd>Enter</kbd> quote.</p>
+        </div>
+      </section>
+    </div>
+    <div>
+      <section class="g-panel" aria-labelledby="book-h">
+        <h2 id="book-h"><span>Your book</span></h2>
+        <div class="g-stats">
+          <div class="g-stat"><span>Position</span><b id="pos">0</b></div>
+          <div class="g-stat"><span>Cash this hand</span><b id="cash">$0</b></div>
+        </div>
+      </section>
+      <section class="g-panel" aria-labelledby="tape-h">
+        <h2 id="tape-h"><span>Tape</span></h2>
+        <div class="g-body"><ul class="g-tape" id="tape" aria-live="polite"><li><span>—</span><span>No trades yet. Set a quote and press Quote.</span><span></span></li></ul></div>
+      </section>
+    </div>
+  </div>
+  <section class="g-result" id="result" aria-live="polite"></section>
+</main>
+<script src="../kit/kit.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

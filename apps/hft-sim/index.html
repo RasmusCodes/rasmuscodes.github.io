@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matching engine sandbox · hft-sim · Rasmus Suonio</title>
+<meta name="description" content="Place orders for four traders and watch a JavaScript port of hft-sim's Rust matching engine fill them.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="/play/kit/kit.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="/projects/hft-sim/">hft-sim</a>
+  <h1>Matching engine sandbox</h1>
+</header>
+<main class="g-main">
+  <p class="g-lede">Send orders for four traders and watch the exchange fill them: <b>best price first, then first come, first served</b>. The rules are a line-for-line JavaScript port of my Rust engine, checked against 9,150 commands from its fuzzer. It opens on one of the engine's own tests.</p>
+  <div class="g-grid">
+    <div class="col">
+      <section class="g-panel p-book" aria-labelledby="book-h">
+        <h2 id="book-h"><span>Order book</span><span id="book-meta" class="h2-note">continuous</span></h2>
+        <div class="g-body">
+          <div class="book-head" aria-hidden="true"><span>Bids<span class="wide">, back ← front</span></span><span>Size</span><span>Price</span><span>Size</span><span>Asks<span class="wide">, front → back</span></span></div>
+          <div class="book" id="book" role="group" aria-label="Resting orders by price"></div>
+          <p class="book-foot" id="book-foot"></p>
+          <div class="sel">
+            <p class="sel-text" id="sel-text"></p>
+            <div class="sel-row">
+              <label class="field num mod" hidden><span>New price</span><input type="number" id="mprice" step="1" inputmode="numeric"></label>
+              <label class="field num mod" hidden><span>New total qty</span><input type="number" id="mqty" step="1" inputmode="numeric"></label>
+              <button class="g-key g-key--dark g-key--sm mod" id="modify" type="button" hidden>Modify</button>
+              <button class="g-key g-key--dark g-key--sm mod" id="cancel" type="button" hidden>Cancel</button>
+              <button class="g-key g-key--dark g-key--sm" id="cancel-all" type="button">Cancel all of A's orders</button>
+            </div>
+            <p class="form-err" id="mod-err" aria-live="polite"></p>
+          </div>
+          <div class="phase" role="group" aria-labelledby="phase-l">
+            <span class="flabel" id="phase-l">Trading phase</span>
+            <button class="g-key g-key--dark g-key--sm" type="button" data-phase="Continuous">Continuous</button>
+            <button class="g-key g-key--dark g-key--sm" type="button" data-phase="Auction">Call auction</button>
+            <button class="g-key g-key--dark g-key--sm" type="button" data-phase="Halted">Halt</button>
+            <button class="g-key g-key--dark g-key--sm" type="button" data-phase="Closed">Close</button>
+          </div>
+        </div>
+      </section>
+      <section class="g-panel p-log" aria-labelledby="log-h">
+        <h2 id="log-h"><span>Event log</span><span class="h2-note">newest first</span></h2>
+        <div class="g-body">
+          <p class="last" id="last" aria-live="polite"></p>
+          <ol class="log" id="log" aria-label="Commands and the events they produced"></ol>
+          <label class="check raw-toggle"><input type="checkbox" id="raw"> Show the events as the Rust engine prints them</label>
+        </div>
+      </section>
+    </div>
+    <div class="col">
+      <section class="g-panel p-sc" aria-labelledby="sc-h">
+        <h2 id="sc-h"><span>Scenario from the tests</span></h2>
+        <div class="g-body">
+          <label class="sr-only" for="scenario">Scenario</label>
+          <select class="sc-select" id="scenario"></select>
+          <p class="sc-text" id="sc-text"></p>
+          <p class="sc-next" id="sc-next" aria-live="polite"></p>
+          <div class="g-row">
+            <button class="g-key g-key--go" id="step" type="button">Run the next command</button>
+            <button class="g-key g-key--dark g-key--sm" id="restart" type="button">Start over</button>
+          </div>
+        </div>
+      </section>
+      <section class="g-panel p-ord" aria-labelledby="ord-h">
+        <h2 id="ord-h"><span>Send an order</span></h2>
+        <div class="g-body">
+          <form id="order" class="order" novalidate>
+            <div class="frow">
+              <div class="fgroup"><span class="flabel" id="l-owner">Trader</span>
+                <div class="seg" role="radiogroup" aria-labelledby="l-owner">
+                  <label><input type="radio" name="owner" value="1" checked><span class="g-key g-key--dark g-key--sm">A</span></label>
+                  <label><input type="radio" name="owner" value="2"><span class="g-key g-key--dark g-key--sm">B</span></label>
+                  <label><input type="radio" name="owner" value="3"><span class="g-key g-key--dark g-key--sm">C</span></label>
+                  <label><input type="radio" name="owner" value="4"><span class="g-key g-key--dark g-key--sm">D</span></label>
+                </div>
+              </div>
+              <div class="fgroup"><span class="flabel" id="l-side">Side</span>
+                <div class="seg" role="radiogroup" aria-labelledby="l-side">
+                  <label><input type="radio" name="side" value="Buy" checked><span class="g-key g-key--dark g-key--sm">Buy</span></label>
+                  <label><input type="radio" name="side" value="Sell"><span class="g-key g-key--dark g-key--sm">Sell</span></label>
+                </div>
+              </div>
+            </div>
+            <div class="frow">
+              <div class="fgroup"><span class="flabel" id="l-type">Type</span>
+                <div class="seg" role="radiogroup" aria-labelledby="l-type">
+                  <label><input type="radio" name="type" value="limit" checked><span class="g-key g-key--dark g-key--sm">Limit</span></label>
+                  <label><input type="radio" name="type" value="market"><span class="g-key g-key--dark g-key--sm">Market</span></label>
+                </div>
+              </div>
+              <label class="field num"><span>Price</span><input type="number" id="price" value="100" step="1" inputmode="numeric"></label>
+              <label class="field num"><span>Quantity</span><input type="number" id="qty" value="5" step="1" min="1" inputmode="numeric"></label>
+            </div>
+            <div class="frow">
+              <label class="field pick"><span>Time in force</span>
+                <select id="tif"><option value="Gtc">Good till cancelled</option><option value="Ioc">Immediate or cancel</option><option value="Fok">Fill or kill</option></select>
+              </label>
+              <label class="field pick"><span>Self-trade prevention</span>
+                <select id="stp"><option value="None">None</option><option value="CancelResting">Cancel resting</option><option value="CancelAggressor">Cancel incoming</option><option value="CancelBoth">Cancel both</option></select>
+              </label>
+            </div>
+            <label class="check"><input type="checkbox" id="post"> Post-only (refuse to trade on arrival)</label>
+            <div class="g-row"><button class="g-key g-key--go" id="send" type="submit">Send</button></div>
+            <p class="form-err" id="form-err" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<script src="/play/kit/kit.js"></script>
+<script src="engine.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

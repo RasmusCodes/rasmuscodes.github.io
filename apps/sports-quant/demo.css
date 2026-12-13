@@ -1,0 +1,68 @@
+/* Sports Quant demo: layout on top of the game kit. */
+.g-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+@media (max-width: 820px) { .g-grid { grid-template-columns: minmax(0, 1fr); } }
+.chart-wrap { width: 100%; }
+.when, .league { gap: 8px; margin-bottom: 10px; }
+.g-key[aria-pressed="true"] { --k: var(--amber); --k-edge: var(--amber-lo); --k-ink: #1b1400; }
+.fee { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 8px; color: var(--white); font-size: 13.5px; cursor: pointer; }
+.fee input { width: 16px; height: 16px; margin: 0; accent-color: var(--key); }
+.hint { margin: 0 0 6px; color: var(--grey); font-size: 12.5px; }
+.hint b { color: var(--white); font-weight: 500; }
+
+/* Per-contract bars */
+.per .zero { stroke: var(--grey); }
+.per .bar.pos { fill: var(--up); }
+.per .bar.neg { fill: var(--down); }
+.per .bar.net-pos { fill: var(--up); }
+.per .bar.net-neg { fill: var(--down); }
+.per .ci { stroke: var(--white); stroke-width: 1.2; }
+.per .lab { fill: var(--white); font-size: 12px; }
+.per .val { fill: var(--white); font-size: 12px; font-weight: 600; }
+.per .off { fill: var(--grey); }
+.per .row-net .lab { font-weight: 600; }
+
+/* Replay histogram */
+.hist .bar { fill: var(--rule-hi); }
+.hist .bar.win { fill: var(--amber); }
+.hist .zero { stroke: var(--white); stroke-width: 1; }
+.hist .mean { stroke: var(--key); stroke-width: 2; }
+.hist .mean-lab { fill: var(--key); }
+.g-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 6px; }
+.g-stat span { font-size: 11.5px; }
+.hist-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px 12px; margin-top: 4px; }
+.hist-row .hint { margin: 0; }
+.hist-row .g-key { flex: none; }
+@media (max-width: 420px) { .hist-row { flex-wrap: wrap; } }
+.verdict { margin: 10px 0 0; color: var(--grey); font-size: 13px; min-height: 6em; }
+.verdict b { color: var(--white); font-weight: 500; }
+
+/* Calibration */
+.cal .diag { stroke: var(--rule-hi); stroke-dasharray: 4 4; }
+.cal .s-close { stroke: var(--white); fill: var(--white); }
+.cal .s-ens { stroke: var(--amber); fill: var(--amber); }
+.cal .s-elo { stroke: var(--grey); fill: var(--grey); }
+.cal polyline { fill: none; stroke-width: 1.4; stroke-linejoin: round; }
+.cal circle { stroke: var(--panel); stroke-width: 1; }
+.cal .pt:hover circle, .cal .pt:focus circle { stroke: var(--key); stroke-width: 2; }
+.cal .ax-title { fill: var(--grey); }
+
+/* Log-loss table */
+.ll { width: 100%; margin: 8px 0 0; border-collapse: collapse; font-size: 12.5px; }
+.ll th { padding: 3px 0; color: var(--grey); font-weight: 400; text-align: left; border-bottom: 1px solid var(--rule); }
+.ll td { padding: 4px 0; color: var(--white); border-bottom: 1px dotted var(--rule); vertical-align: top; }
+.ll td:first-child { white-space: nowrap; }
+.ll .num { text-align: right; padding-left: 10px; }
+.ll td.num { white-space: nowrap; }
+.ll th { vertical-align: bottom; }
+.ll .ci { display: block; color: var(--grey); font-size: 11.5px; }
+.ll .sw { display: inline-block; vertical-align: -1px; margin-right: 7px; }
+.ll .sw-close { stroke: var(--white); fill: var(--white); }
+.ll .sw-ens { stroke: var(--amber); fill: var(--amber); }
+.ll .sw-elo { stroke: var(--grey); fill: var(--grey); }
+.ll .sw-none { stroke: none; fill: none; }
+.foot { margin: 8px 0 0; }
+.note { margin: 14px 0 0; color: var(--grey); font-size: 12px; }
+@media (max-width: 520px) {
+  .g-stat { padding: 8px 9px; }
+  .g-stat b { font-size: 19px; }
+}

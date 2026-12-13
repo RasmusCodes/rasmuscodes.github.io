@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serial Bluff · Play · Rasmus Suonio</title>
+<meta name="description" content="Liar's poker with serial numbers: bid on how many of a digit are on the table, or call the last bid a bluff.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+  .setup { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+  .setup p { margin: 0; color: var(--grey); }
+  .seg { display: inline-flex; gap: 6px; }
+  .g-key.is-on { --k: var(--key); --k-edge: var(--key-edge); --k-ink: #1b1400; box-shadow: inset 0 -4px 0 var(--k-edge), inset 0 1px 0 rgba(255, 255, 255, .55); }
+
+  .seats { margin: 0; padding: 0; list-style: none; }
+  .seat { display: grid; grid-template-columns: minmax(110px, 1fr) auto 48px; gap: 2px 14px; align-items: center; padding: 7px 10px; border: 1px solid transparent; border-bottom: 1px dotted var(--rule); }
+  .seat.is-turn { border-color: var(--amber); background: rgba(255, 181, 71, .06); }
+  .seat__who b { color: var(--white); font-weight: 600; }
+  .seat__who span { margin-left: 8px; color: var(--grey); font-size: 12px; }
+  .seat__chips { text-align: right; color: var(--white); font-weight: 600; }
+  .seat__act { grid-column: 1 / -1; color: var(--amber-hi); font-size: 13px; }
+  .seat__act:empty { display: none; }
+  .hid { display: flex; gap: 3px; }
+  .hid span { display: inline-grid; place-items: center; width: 19px; height: 24px; border: 1px solid var(--rule-hi); color: var(--grey); font-size: 13px; }
+  .hid span.is-shown { color: var(--white); border-color: var(--grey); }
+  .hid span.is-match { background: var(--amber); border-color: var(--amber); color: #000; font-weight: 700; }
+
+  .serial-label { margin: 0 0 6px; color: var(--grey); font-size: 12.5px; }
+  .serial { position: relative; display: flex; gap: 2px; margin: 0 0 16px; padding: 14px 16px 10px; background: #fdfdfb; color: #0b2a4a; font: 600 34px/1 var(--mono); letter-spacing: .02em; }
+  .serial::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 7px; background: radial-gradient(circle at 5px 0, #000 2.6px, transparent 3px) 0 0 / 14px 7px repeat-x; }
+  .serial span { flex: 1; text-align: center; }
+  .serial span.is-sel { color: #b4541f; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+  .serial span.is-match { background: #f2c230; }
+
+  .bidder { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 18px; align-items: start; margin-bottom: 12px; }
+  .lab { display: block; margin: 0 0 6px; color: var(--grey); font-size: 12px; }
+  .count { display: flex; align-items: center; gap: 8px; }
+  .count output { min-width: 2.2ch; color: var(--white); font: 600 30px/1 var(--mono); text-align: center; }
+  .keypad { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px; }
+  .keypad .g-key { min-width: 0; padding: 0; }
+  .odds { min-height: 2.9em; margin: 0 0 12px; color: var(--grey); font-size: 13.5px; }
+  .odds b { color: var(--white); }
+  .help { margin: 12px 0 0; color: var(--grey); font-size: 12.5px; }
+  .help kbd { padding: 0 5px; border: 1px solid var(--rule-hi); color: var(--amber); font: inherit; }
+  .bidline { font-weight: 600; }
+  .tag-you { color: var(--key); }
+
+  .show-row { display: grid; grid-template-columns: 74px auto minmax(0, 1fr); gap: 10px; align-items: center; padding: 5px 0; border-bottom: 1px dotted var(--rule); font-size: 13.5px; }
+  .show-row > span:first-child { color: var(--white); }
+  .show-row > span:last-child { color: var(--grey); text-align: right; }
+  .verdict { margin: 12px 0 0; color: var(--white); }
+  .verdict b { color: var(--amber-hi); }
+  @media (max-width: 560px) {
+    .bidder { grid-template-columns: minmax(0, 1fr); }
+    .keypad { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .serial { font-size: 26px; padding-inline: 8px; }
+    .seat { grid-template-columns: minmax(0, 1fr) 48px; }
+    .seat .hid { grid-column: 1 / -1; grid-row: 2; }
+  }
+</style>
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="/play/">Play</a>
+  <h1>Serial Bluff</h1>
+  <div class="g-meta"><span>Round <b id="rn">1</b>/10</span><span>Your chips <b id="chips">0</b></span><span>Best <b id="best">none yet</b></span></div>
+</header>
+<main class="g-main">
+  <p class="g-lede">Everyone holds an eight-digit serial number. Take turns bidding on all the digits on the table: <b>5 × 8s</b> claims at least five 8s across every serial. Each bid must beat the last, with more of any digit or as many of a higher digit, or you call it. On a call every serial is shown: if the bid holds, the caller pays the bidder a chip; if not, the bidder pays the caller. Ten rounds.</p>
+
+  <section class="g-panel" id="setup" aria-labelledby="setup-h">
+    <h2 id="setup-h"><span>New match</span></h2>
+    <div class="g-body setup">
+      <p>Opponents</p>
+      <div class="seg" role="group" aria-label="Number of opponents">
+        <button class="g-key g-key--sm g-key--dark is-on" data-n="3" aria-pressed="true">3</button>
+        <button class="g-key g-key--sm g-key--dark" data-n="4" aria-pressed="false">4</button>
+      </div>
+      <button class="g-key g-key--go" id="start">Deal the first round</button>
+      <p>Bots: Quant bids the odds, Bluffer bids big and calls late, Rock bids low and calls early, Mimic follows the table.</p>
+    </div>
+  </section>
+
+  <div class="g-grid" id="table" hidden>
+    <div>
+      <section class="g-panel" aria-labelledby="move-h">
+        <h2 id="move-h"><span>Your serial and your bid</span><span id="turn-note"></span></h2>
+        <div class="g-body">
+          <p class="serial-label">Your serial number</p>
+          <div class="serial" id="serial" aria-label="Your serial number"></div>
+          <div class="bidder">
+            <div>
+              <span class="lab" id="count-lab">How many</span>
+              <div class="count" role="group" aria-labelledby="count-lab">
+                <button class="g-key g-key--sm g-key--dark" id="q-down" aria-label="One fewer">−</button>
+                <output id="q" aria-live="polite">1</output>
+                <button class="g-key g-key--sm g-key--dark" id="q-up" aria-label="One more">+</button>
+              </div>
+            </div>
+            <div>
+              <span class="lab" id="digit-lab">Of which digit</span>
+              <div class="keypad" id="keypad" role="group" aria-labelledby="digit-lab"></div>
+            </div>
+          </div>
+          <p class="odds" id="odds" aria-live="polite"></p>
+          <div class="g-row">
+            <button class="g-key g-key--go" id="bid">Bid</button>
+            <button class="g-key" id="call">Call bluff</button>
+            <button class="g-key g-key--go" id="next" hidden>Next round</button>
+          </div>
+          <p class="help"><kbd>0</kbd>–<kbd>9</kbd> pick a digit, <kbd>↑</kbd><kbd>↓</kbd> change how many, <kbd>Enter</kbd> bid, <kbd>C</kbd> call.</p>
+        </div>
+      </section>
+      <section class="g-panel" aria-labelledby="seats-h">
+        <h2 id="seats-h"><span>The table</span><span id="table-note"></span></h2>
+        <div class="g-body"><ol class="seats" id="seats"></ol></div>
+      </section>
+    </div>
+    <div>
+      <section class="g-panel" aria-labelledby="tape-h">
+        <h2 id="tape-h"><span>Bids this round</span><span id="standing"></span></h2>
+        <div class="g-body"><ol class="g-tape" id="tape" aria-live="polite"></ol></div>
+      </section>
+      <section class="g-panel" id="show-panel" aria-labelledby="show-h" hidden>
+        <h2 id="show-h"><span>Showdown</span><span id="show-bid"></span></h2>
+        <div class="g-body" id="showdown" aria-live="polite"></div>
+      </section>
+    </div>
+  </div>
+  <section class="g-result" id="result" aria-live="polite"></section>
+</main>
+<script src="../kit/kit.js"></script>
+<script src="bots.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+/* Brands inside the total: layout on top of the site's game kit. */
+.cx-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin: 0 0 16px; }
+.cx-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.cx-group .g-key { display: inline-flex; align-items: center; gap: 8px; }
+.cx-quarter { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 13.5px; }
+.cx-quarter label { color: var(--grey); }
+.cx-quarter input[type="range"] { width: 220px; max-width: 100%; margin: 0; accent-color: var(--key); }
+.cx-quarter output { min-width: 7ch; color: var(--white); font-weight: 500; }
+
+/* Swatches: brand colours on keys, legends and the table */
+.cx-sw { display: inline-block; flex: none; width: 10px; height: 10px; }
+.cx-sw--celsius { background: var(--amber); }
+.cx-sw--alani { background: var(--amber-lo); }
+.cx-sw--rockstar { background: var(--grey); }
+.g-key .cx-sw { outline: 1px solid rgba(0, 0, 0, .45); }
+.g-key--dark .cx-sw { opacity: .35; }
+.cx-line { display: inline-block; width: 16px; border-top: 2px solid; }
+.cx-line--cons { border-color: var(--white); }
+.cx-line--lfl { border-color: var(--amber); }
+
+.cx-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.cx-col { min-width: 0; }
+.g-panel h2 span:last-child { font-weight: 500; text-align: right; }
+.cx-legend { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 0 0 4px; color: var(--grey); font-size: 12.5px; }
+.cx-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.g-chart .hit { fill: transparent; cursor: pointer; }
+.g-chart .hit:hover { fill: var(--rule-hi); fill-opacity: .25; }
+
+/* Quarter readout */
+.cx-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cx-stats .g-stat { display: flex; flex-direction: column; justify-content: space-between; }
+.cx-table { width: 100%; margin: 12px 0 0; border-collapse: collapse; font-size: 13.5px; }
+.cx-table th, .cx-table td { padding: 6px 8px 6px 0; border-bottom: 1px dotted var(--rule); text-align: left; vertical-align: top; }
+.cx-table thead th { padding-top: 0; border-bottom: 1px solid var(--rule-hi); color: var(--grey); font-weight: 500; font-size: 12.5px; }
+.cx-table tbody th { color: var(--white); font-weight: 500; white-space: nowrap; }
+.cx-table tbody th .cx-sw { margin-right: 8px; }
+.cx-table td { color: var(--white); }
+.cx-table .num { text-align: right; padding-right: 0; padding-left: 8px; }
+.cx-table small { display: block; color: var(--grey); font-size: 11.5px; line-height: 1.3; }
+.cx-table tr.is-off th, .cx-table tr.is-off td { color: var(--grey); }
+.cx-table tr.cx-total th, .cx-table tr.cx-total td { border-bottom: 0; border-top: 1px solid var(--rule-hi); }
+.cx-read { margin: 12px 0 0; color: var(--white); font-size: 13.5px; }
+.cx-cap { margin: 6px 0 0; color: var(--grey); font-size: 12.5px; }
+
+/* Notes */
+.cx-how ul { margin: 0; padding: 0 0 0 18px; color: var(--grey); font-size: 12.5px; }
+.cx-how li + li { margin-top: 6px; }
+.cx-how b { color: var(--white); font-weight: 500; }
+.cx-col > .g-panel + .g-panel { margin-top: 20px; }
+.cx-source { max-width: 110ch; margin: 16px 0 0; color: var(--grey); font-size: 12.5px; }
+
+@media (max-width: 820px) {
+  /* one column: the quarter readout moves up, next to the chart the slider drives */
+  .cx-grid { grid-template-columns: minmax(0, 1fr); }
+  .cx-col { display: contents; }
+  .cx-grid .cx-col > .g-panel + .g-panel { margin-top: 0; }
+  .cx-p-rev { order: 1; }
+  .cx-p-q { order: 2; }
+  .cx-p-gr { order: 3; }
+  .cx-p-how { order: 4; }
+}
+@media (max-width: 420px) {
+  .cx-pick { gap: 10px 14px; }
+  .cx-quarter input[type="range"] { flex: 1 1 140px; width: auto; }
+}

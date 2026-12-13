@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Federal obligations by agency · Axon contracts · Rasmus Suonio</title>
+<meta name="description" content="Axon's direct US federal contract obligations by fiscal year and agency, FY2008 to FY2026, split by whether the award was competed, with every award behind the bars and a link to its USAspending record.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="/play/kit/kit.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="/projects/axon-contracts/">Axon contracts</a>
+  <h1>Federal obligations by agency</h1>
+  <div class="g-meta" id="stats">
+    <span>Obligated <b id="s-obl">$516.9M</b></span>
+    <span><span id="s-share-l">Not competed</span> <b id="s-share">71%</b></span>
+    <span>Awards <b id="s-n">658</b></span>
+    <span>Median offers <b id="s-off">1</b></span>
+  </div>
+</header>
+<main class="g-main">
+  <p class="g-lede">Federal contract obligations to Axon, FY2008 to FY2026, and whether anyone else could bid. Pick a year or an agency to see the awards.</p>
+
+  <div class="ax-filters" role="group" aria-label="Filter the awards">
+    <label class="ax-field ax-agf"><span>Agency</span><select id="f-ag"></select></label>
+    <label class="ax-field"><span>Fiscal year</span><select id="f-fy"></select></label>
+    <label class="ax-field"><span>How awarded</span><select id="f-m">
+      <option value="">Any way</option>
+      <option value="nc">Not competed</option>
+      <option value="c">Competed</option>
+    </select></label>
+    <label class="ax-field"><span>Sort awards</span><select id="f-sort">
+      <option value="amt">Largest first</option>
+      <option value="new">Newest first</option>
+      <option value="end">Still running, ending next</option>
+    </select></label>
+    <button class="g-key g-key--sm g-key--dark" type="button" id="clear">Clear filters</button>
+  </div>
+
+  <div class="g-grid ax-grid">
+    <section class="g-panel" aria-labelledby="chart-h">
+      <h2 id="chart-h"><span>Obligations by fiscal year</span><span id="chart-sub"></span></h2>
+      <div class="g-body">
+        <svg class="g-chart" id="chart" role="img" aria-label="Obligations by fiscal year"></svg>
+        <p class="ax-cap"><span><i class="ax-sw is-nc" aria-hidden="true"></i>Not competed</span><span><i class="ax-sw is-c" aria-hidden="true"></i>Competed</span><span>Years end on 30 September; click a bar to keep one.</span></p>
+      </div>
+    </section>
+    <section class="g-panel" aria-labelledby="ag-h">
+      <h2 id="ag-h"><span>Who obligated it</span><span id="ag-sub"></span></h2>
+      <div class="g-body ax-agbody">
+        <ul class="ax-ags" id="ags"></ul>
+        <p class="ax-agmore" id="ag-more"></p>
+      </div>
+    </section>
+  </div>
+
+  <section class="g-panel ax-list" aria-labelledby="list-h">
+    <h2 id="list-h"><span id="list-title">Largest awards</span><span id="list-sub"></span></h2>
+    <div class="g-body">
+      <ol class="ax-rows" id="rows"></ol>
+      <p class="ax-empty" id="empty" hidden><span id="empty-t">No award matches these filters.</span> <button class="g-key g-key--sm g-key--dark" type="button" id="clear2">Clear filters</button></p>
+      <div class="ax-more"><span id="shown"></span><button class="g-key g-key--sm g-key--dark" type="button" id="more">Show 4 more</button></div>
+      <p class="sr-only" id="live" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <p class="ax-source" id="source">Source: USAspending records (FPDS) in my axon-contracts project, pulled <span id="src-pulled">11 Nov 2026</span>. Obligations are money committed, not yet paid. Not competed: a sole-source award or an order placed without competition. Direct awards only, including TASER International (Axon's former name) and VIEVU, Dedrone and Sky-Hero, which it bought. Descriptions are the agencies' text, shortened, with contact details cut.</p>
+</main>
+<script src="/play/kit/kit.js"></script>
+<script src="data.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+/* GPU Rich: the neocloud desk. Shell styles live in ../term/term.css. */
+.gr-big { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin: -10px -12px 0; background: var(--rule); border-bottom: 1px solid var(--rule); }
+.gr-big > div { padding: 10px 12px 9px; background: var(--panel); min-width: 0; }
+.gr-big span { display: block; color: var(--grey); font-size: 12.5px; }
+.gr-big b { display: block; margin-top: 2px; color: var(--white); font: 600 24px/1.15 var(--mono); overflow-wrap: anywhere; }
+.gr-big small { display: block; margin-top: 2px; color: var(--amber-lo); font-size: 12px; overflow-wrap: anywhere; }
+
+/* This quarter: moves left and the end-of-quarter key */
+.gr-turn { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 -12px; padding: 10px 12px; border-bottom: 1px solid var(--rule); background: var(--panel-hi); }
+.gr-turntxt { min-width: 0; }
+.gr-turnline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0; color: var(--white); font-size: 14px; }
+.gr-pips { display: inline-flex; gap: 4px; }
+.gr-pips i { display: block; width: 12px; height: 12px; border: 1px solid var(--amber-lo); }
+.gr-pips i.is-on { background: var(--amber); border-color: var(--amber); }
+.gr-turnnote { margin: 4px 0 0; color: var(--grey); font-size: 12.5px; }
+.gr-turn .tm-key { flex: none; min-height: 44px; padding: 6px 18px; }
+
+/* Resale value against debt */
+.gr-chart { padding: 10px 0 0; }
+.gr-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 4px; color: var(--grey); font-size: 12px; }
+.gr-legend span::before { content: ""; display: inline-block; width: 14px; height: 2px; margin-right: 6px; vertical-align: 3px; }
+.gr-la::before { background: var(--amber); }
+.gr-lb::before { background: var(--down); }
+.gr-lines { display: block; width: 100%; height: 64px; }
+.gr-lines__a { fill: none; stroke: var(--amber); stroke-width: 2; stroke-linejoin: round; }
+.gr-lines__b { fill: none; stroke: var(--down); stroke-width: 2; stroke-linejoin: round; }
+.gr-lines__base { fill: none; stroke: var(--rule-hi); stroke-width: 1; }
+.gr-cap { display: flex; justify-content: space-between; gap: 10px; margin: 4px 0 0; color: var(--grey); font-size: 12px; }
+
+/* The desk keys */
+.tm-main .tm-box + .tm-box { margin-top: 12px; }
+.gr-grp { padding: 9px 0 0; margin-top: 9px; border-top: 1px solid var(--rule); }
+.gr-grp:first-child { padding-top: 0; margin-top: 0; border-top: 0; }
+.gr-grplab { margin: 0 0 5px; color: var(--white); font-size: 12.5px; }
+.gr-grplab b { font-weight: 600; }
+.gr-grplab small { color: var(--grey); font-size: 12px; }
+.gr-keys { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 10px; }
+.gr-keys .tm-key { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 2px; min-height: 50px; padding: 7px 10px 9px; font-size: 13px; }
+.gr-keys .tm-key small { font-size: 11px; overflow-wrap: anywhere; }
+.gr-klab { display: block; }
+
+/* Side panels */
+.gr-fleet { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.gr-fleet th, .gr-fleet td { padding: 4px 0; text-align: right; vertical-align: top; border-top: 1px solid var(--rule); }
+.gr-fleet thead th { border-top: 0; color: var(--grey); font-weight: 500; font-size: 11.5px; white-space: nowrap; padding-left: 8px; }
+.gr-fleet tbody th { text-align: left; color: var(--white); font-weight: 600; }
+.gr-fleet tbody th small { display: block; color: var(--grey); font-weight: 400; font-size: 11px; }
+.gr-fleet td { color: var(--amber-hi); padding-left: 8px; }
+.gr-side-kv { margin-top: 8px; }
+.tm-meter + .gr-side-kv { margin-top: 10px; }
+.gr-side-kv + .tm-meter { margin-top: 10px; }
+
+/* Paper: memos */
+.tm-memo__body .gr-mkv { margin: 4px 0 12px; font-size: 14.5px; }
+.tm-memo__body .gr-mkv dd { font-family: var(--mono); }
+.gr-mt { width: 100%; margin: 0 0 12px; border-collapse: collapse; font: 400 13.5px/1.35 var(--mono); }
+.gr-mt th, .gr-mt td { padding: 5px 6px; text-align: left; border-bottom: 1px solid var(--paper-rule); }
+.gr-mt thead th { color: #5b6573; font-weight: 500; font-size: 12px; }
+.gr-mt tbody th { font-weight: 600; }
+
+/* The quarter's results, on the card between quarters */
+.tm-card-body .gr-resgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 28px; margin-top: 16px; }
+.tm-card-body .gr-res { width: 100%; border-collapse: collapse; font: 400 14px/1.35 var(--mono); color: var(--white); }
+.tm-card-body .gr-res caption { padding: 0 0 6px; text-align: left; color: var(--amber); font: 600 13px/1.3 var(--mono); }
+.tm-card-body .gr-res th, .tm-card-body .gr-res td { padding: 4px 0; border-top: 1px solid var(--rule); font-weight: 400; }
+.tm-card-body .gr-res th { text-align: left; color: var(--amber-hi); padding-right: 10px; }
+.tm-card-body .gr-res td { text-align: right; white-space: nowrap; }
+.tm-card-body .gr-res .gr-sub th { padding-left: 14px; color: var(--grey); }
+.tm-card-body .gr-res .gr-sub td { color: var(--grey); }
+.tm-card-body .gr-res .gr-tot th, .tm-card-body .gr-res .gr-tot td { color: var(--white); font-weight: 600; border-top-color: var(--rule-hi); }
+.tm-card-body .gr-res .gr-neg td { color: var(--down); }
+.tm-cover--card .tm-card-body { max-width: 860px; }
+
+/* The slip */
+.tm-slip .gr-slipchart { margin: 0 0 18px; }
+.tm-slip .gr-slipchart p { margin: 0 0 4px; color: #4a5568; font: 400 12.5px/1.4 var(--mono); }
+.tm-slip .gr-lines { height: 80px; background: #fff; border: 1px solid var(--paper-rule); }
+.tm-slip .gr-lines__a { stroke: var(--navy); }
+.tm-slip .gr-lines__b { stroke: #a3231b; }
+.tm-slip .gr-lines__base { stroke: var(--paper-rule); }
+
+@media (max-width: 1180px) {
+  .gr-keys { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .gr-big { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gr-big b { font-size: 20px; }
+  .gr-keys { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .gr-keys .tm-key { padding: 8px 10px 10px; }
+  .gr-turn { flex-wrap: wrap; }
+  .gr-turn .tm-key { flex: 1 1 100%; }
+  .tm-card-body .gr-resgrid { grid-template-columns: minmax(0, 1fr); }
+  .tm-card-body .gr-res { font-size: 13px; }
+  .gr-mt { font-size: 12px; }
+  .gr-mt th, .gr-mt td { padding: 4px 3px; }
+  .tm-log li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The leaky feature · RL Trading Lab · Rasmus Suonio</title>
+<meta name="description" content="Let a moving average peek a few days ahead on a random walk and watch a simple rule's Sharpe ratio go from zero to impossible. Then see the honest holdout result.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="/play/kit/kit.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="/projects/rl-trading-lab/">RL Trading Lab</a>
+  <h1>The leaky feature</h1>
+</header>
+<main class="g-main">
+  <p class="g-lede">Nothing predicts a random walk, so a rule that makes money on one is cheating. Let a moving average see a few days ahead and watch a simple rule's Sharpe ratio go from about zero to impossible. Then compare <b>the honest result</b>: no RL agent beat buy and hold on the holdout.</p>
+  <div class="g-grid">
+    <div>
+      <section class="g-panel" aria-labelledby="leak-h">
+        <h2 id="leak-h"><span>A random walk and one leaky feature</span><span>simulated here</span></h2>
+        <div class="g-body">
+          <div class="peek">
+            <label for="peek">Days the 21-day average sees ahead</label>
+            <input type="range" id="peek" min="0" max="10" step="1" value="0">
+            <output id="peek-v" for="peek">0</output>
+          </div>
+          <div class="g-row keys">
+            <button class="g-key g-key--sm g-key--dark" type="button" id="k0">Honest (0)</button>
+            <button class="g-key g-key--sm g-key--dark" type="button" id="k10">Centred (10)</button>
+            <button class="g-key g-key--sm" type="button" id="walk">New random walk</button>
+          </div>
+          <p class="legend eq-legend"><span>Growth of $1, log scale:</span>
+            <span class="li"><svg class="lg" width="18" height="12" aria-hidden="true"><line x1="1" y1="6" x2="17" y2="6" class="lg-rule"/></svg>the rule</span>
+            <span class="li"><svg class="lg" width="18" height="12" aria-hidden="true"><line x1="1" y1="6" x2="17" y2="6" class="lg-bh"/></svg>buy and hold</span>
+          </p>
+          <div class="chart-wrap" id="eq-wrap"><svg class="g-chart" id="eq" role="img" aria-label="Growth of one dollar for the rule and for buy and hold"></svg></div>
+          <p class="stat-cap" id="stat-cap">Sharpe ratio on this walk</p>
+          <div class="g-stats" role="group" aria-live="polite" aria-labelledby="stat-cap">
+            <div class="g-stat"><span>Rule, years 1–5</span><b id="s-val">–</b></div>
+            <div class="g-stat"><span>Rule, years 6–10</span><b id="s-test">–</b></div>
+            <div class="g-stat"><span>Buy and hold</span><b id="s-bh">–</b></div>
+          </div>
+          <p class="check" id="check" aria-live="polite"></p>
+          <p class="explain" id="explain" aria-live="polite"></p>
+        </div>
+      </section>
+    </div>
+    <div>
+      <section class="g-panel" aria-labelledby="hold-h">
+        <h2 id="hold-h"><span>The honest test: SPY, 2019–2026</span></h2>
+        <div class="g-body">
+          <p class="hint">Holdout Sharpe ratios after costs, run once with every access logged. Hover a row for details.</p>
+          <div class="chart-wrap" id="dots-wrap"><svg class="g-chart dots" id="dots" role="img" aria-label="Holdout Sharpe ratio of buy and hold and ten RL configurations"></svg></div>
+          <p class="legend">
+            <span class="li"><svg class="lg" width="26" height="12" aria-hidden="true"><line x1="1" y1="6" x2="25" y2="6" class="lg-ci"/><circle cx="13" cy="6" r="4.5" class="lg-hold"/></svg>holdout 2019–26, 95% interval</span>
+            <span class="li"><svg class="lg" width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4.2" class="lg-dev"/></svg>development 2007–18</span>
+            <span class="li"><svg class="lg" width="14" height="12" aria-hidden="true"><rect x="0" y="1" width="14" height="10" class="lg-band"/></svg>random positions, 90%</span>
+          </p>
+          <p class="sum" id="sum"></p>
+        </div>
+      </section>
+    </div>
+  </div>
+  <p class="note" id="note"></p>
+</main>
+<script src="/play/kit/kit.js"></script>
+<script src="data.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

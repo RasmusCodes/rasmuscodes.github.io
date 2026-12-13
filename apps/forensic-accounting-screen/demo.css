@@ -1,0 +1,75 @@
+/* M-score calculator: layout on top of the site's game kit. */
+.ms-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin: 0 0 16px; }
+.ms-pick #reset { margin-left: auto; }
+.ms-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.ms-select { display: flex; align-items: center; gap: 8px; color: var(--grey); font-size: 13px; }
+.ms-select select {
+  height: 34px; padding: 0 8px; border: 1px solid var(--rule-hi); border-radius: 0; background: var(--panel);
+  color: var(--amber); font: 500 13.5px/1 var(--mono);
+}
+
+.ms-grid { grid-template-areas: "inputs score" "inputs hist"; grid-template-rows: auto 1fr; align-items: start; }
+.ms-grid > .g-panel { margin-top: 0; }
+.ms-inputs { grid-area: inputs; }
+.ms-score { grid-area: score; }
+.ms-hist { grid-area: hist; }
+.g-panel h2 span:last-child { font-weight: 500; }
+
+/* Score */
+.ms-big { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 0 0 6px; }
+.ms-big b { color: var(--white); font: 600 38px/1.05 var(--mono); }
+.ms-big span { font-size: 14px; }
+.ms-gauge { margin: 4px 0 8px; }
+.ms-filed, .ms-drivers, .ms-note { margin: 8px 0 0; color: var(--grey); font-size: 13.5px; }
+.ms-filed b, .ms-drivers b { color: var(--white); font-weight: 500; }
+.ms-note { padding-top: 8px; border-top: 1px dotted var(--rule-hi); }
+.ms-status-flag { color: var(--down); }
+.ms-status-grey { color: var(--amber); }
+.ms-status-clear { color: var(--up); }
+
+/* Index rows */
+.ms-help { margin: 0 0 6px; color: var(--grey); font-size: 13px; }
+.ms-rows { container-type: inline-size; margin: 0; padding: 0; list-style: none; }
+.ms-row {
+  display: grid; align-items: center; gap: 4px 10px; padding: 6px 0; border-bottom: 1px dotted var(--rule);
+  grid-template-columns: minmax(0, 1.5fr) minmax(90px, 0.6fr) 5.5ch 112px 66px;
+  grid-template-areas: "name slider val adds key";
+}
+.ms-row:last-child { border-bottom: 0; }
+.ms-name { grid-area: name; min-width: 0; }
+.ms-name b { display: block; color: var(--white); font-weight: 500; font-size: 14px; }
+.ms-name b abbr { color: var(--grey); font-weight: 400; text-decoration: none; }
+.ms-name small { display: block; color: var(--grey); font-size: 12px; line-height: 1.35; }
+.ms-row input[type="range"] { grid-area: slider; width: 100%; margin: 0; accent-color: var(--key); }
+.ms-row output { grid-area: val; color: var(--white); text-align: right; font-weight: 500; }
+.ms-row output.is-moved { color: var(--key); }
+.ms-adds { grid-area: adds; display: grid; grid-template-columns: 60px auto; align-items: center; gap: 6px; }
+.ms-adds b { font-weight: 500; text-align: right; color: var(--white); font-size: 13.5px; }
+.ms-track { position: relative; height: 10px; border-left: 0; background: transparent; }
+.ms-track::before { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; border-left: 1px solid var(--rule-hi); }
+.ms-track i { position: absolute; top: 1px; height: 8px; }
+.ms-track i.is-up { background: var(--down); }
+.ms-track i.is-down { background: var(--up); }
+.ms-row .g-key { grid-area: key; min-width: 0; height: 30px; padding: 0 6px; font-size: 12.5px; }
+
+@container (max-width: 540px) {
+  .ms-row {
+    grid-template-columns: minmax(0, 1fr) 5.5ch 66px;
+    grid-template-areas: "name adds adds" "slider val key";
+  }
+  .ms-adds { justify-self: end; }
+}
+
+/* History */
+.ms-cap, .ms-source { margin: 8px 0 0; color: var(--grey); font-size: 12.5px; }
+.ms-source { margin-top: 16px; max-width: 110ch; }
+.ms-hist .g-chart .pt { cursor: pointer; }
+.ms-hist .g-chart .hit { fill: transparent; cursor: pointer; }
+
+@media (max-width: 820px) {
+  .ms-grid { grid-template-areas: "score" "inputs" "hist"; grid-template-rows: auto; }
+}
+@media (max-width: 420px) {
+  .ms-big b { font-size: 32px; }
+  .ms-pick { gap: 8px 14px; }
+}

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where the edge goes · statarb · Rasmus Suonio</title>
+<meta name="description" content="Take six mega-caps out of my capped quality book, or raise the trading cost on two pairs books, and see what is left of each edge.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="/play/kit/kit.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="/projects/statarb/">statarb</a>
+  <h1>Where the edge goes</h1>
+</header>
+<main class="g-main">
+  <p class="g-lede">Two checks from my S&amp;P 500 research: what my capped quality book earns <b>without six mega-caps</b>, and what two pairs books keep as <b>trading costs</b> rise.</p>
+
+  <div class="g-grid sa-grid">
+    <section class="g-panel" aria-labelledby="q-h">
+      <h2 id="q-h"><span>Capped quality book</span><span id="q-sub"></span></h2>
+      <div class="g-body">
+        <p class="sa-help" id="q-help"></p>
+        <div class="sa-keys" role="group" aria-label="Companies in the book">
+          <button class="g-key g-key--sm" type="button" data-q="with" aria-pressed="true">All companies</button>
+          <button class="g-key g-key--sm g-key--dark" type="button" data-q="without" aria-pressed="false">Drop the six mega-caps</button>
+        </div>
+        <p class="sa-legend" id="q-legend" aria-hidden="true"></p>
+        <svg class="g-chart" id="q-chart" role="img" aria-label=""></svg>
+        <div aria-live="polite">
+          <div class="g-stats sa-stats">
+            <div class="g-stat"><span>Five-factor alpha</span><b id="q-alpha"></b></div>
+            <div class="g-stat"><span>t-statistic</span><b id="q-t"></b></div>
+            <div class="g-stat"><span>Alpha since 2021</span><b id="q-late"></b></div>
+            <div class="g-stat"><span>Sharpe, gross</span><b id="q-sharpe"></b></div>
+          </div>
+          <p class="sa-note" id="q-note"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="g-panel" aria-labelledby="p-h">
+      <h2 id="p-h"><span>Pairs books</span><span id="p-sub"></span></h2>
+      <div class="g-body">
+        <p class="sa-help" id="p-help"></p>
+        <label class="sa-slider" for="cost"><span>Trading cost: <output id="cost-out" for="cost"></output> bp per dollar traded</span>
+          <input type="range" id="cost" min="0" max="30" step="0.5" value="8"></label>
+        <div class="sa-ticks" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30</span></div>
+        <div class="sa-table-wrap" aria-live="polite">
+          <table class="sa-table">
+            <caption class="sr-only">Pairs books at the chosen trading cost</caption>
+            <thead><tr><th scope="col"><span class="sr-only">Book; returns in </span>% a year</th><th scope="col" class="num">Gross</th><th scope="col" class="num">Net</th><th scope="col" class="num">Net Sharpe</th></tr></thead>
+            <tbody id="p-rows"></tbody>
+          </table>
+        </div>
+        <p class="sa-legend" id="p-legend" aria-hidden="true"></p>
+        <svg class="g-chart" id="p-chart" role="img" aria-label=""></svg>
+        <p class="sa-note" id="p-note"></p>
+      </div>
+    </section>
+  </div>
+  <p class="sa-source" id="source"></p>
+</main>
+<script src="/play/kit/kit.js"></script>
+<script src="data.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

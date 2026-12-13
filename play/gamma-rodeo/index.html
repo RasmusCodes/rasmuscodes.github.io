@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gamma Rodeo · Play · Rasmus Suonio</title>
+<meta name="description" content="You sold 10 call options. Hedge them day by day until expiry and keep your P&L near zero.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+  .px { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 6px; }
+  .px b { color: var(--white); font: 600 34px/1.1 var(--mono); }
+  .px span { color: var(--grey); font-size: 13.5px; }
+  .meter { position: relative; height: 14px; margin: 6px 0 2px; background: #1a1409; border: 1px solid var(--rule-hi); }
+  .meter i { position: absolute; top: 0; bottom: 0; left: 50%; background: var(--amber); }
+  .meter::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--white); }
+  .meter-l { display: flex; justify-content: space-between; color: var(--grey); font-size: 11.5px; }
+  .ctl { margin-top: 14px; }
+  .hints { margin: 10px 0 0; color: var(--grey); font-size: 12.5px; }
+  .hints kbd { display: inline-block; min-width: 1.6em; padding: 0 4px; border: 1px solid var(--rule-hi); color: var(--amber); font: 500 12px/1.6 var(--mono); text-align: center; }
+</style>
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="/play/">Play</a>
+  <h1>Gamma Rodeo</h1>
+  <div class="g-meta"><span>Day <b id="day">0</b>/20</span><span>Best <b id="best">none yet</b></span></div>
+</header>
+<main class="g-main">
+  <p class="g-lede">You just <b>sold 10 call options</b> on a $100 stock, strike $100, expiring in 20 trading days, and took in the premium. If the stock rallies, the calls cost you money; you hedge by holding shares. Each day, set how many shares to hold, then move to the next day. Trading costs 2 cents a share. At expiry the calls are settled. <b>Aim for a P&amp;L as close to zero as you can</b>: that means you hedged the risk away.</p>
+  <div class="g-grid">
+    <div>
+      <section class="g-panel" aria-labelledby="stock-h">
+        <h2 id="stock-h"><span>The stock</span><span id="left">20 days to expiry</span></h2>
+        <div class="g-body">
+          <div class="px"><b id="spot">$100.00</b><span id="move">Strike $100. Volatility 35% a year.</span></div>
+          <svg class="g-chart" id="chart" role="img" aria-label="Stock price so far, with the strike"></svg>
+        </div>
+      </section>
+    </div>
+    <div>
+      <section class="g-panel" aria-labelledby="book-h">
+        <h2 id="book-h"><span>Your book</span></h2>
+        <div class="g-stats">
+          <div class="g-stat"><span>Calls' delta (in shares)</span><b id="delta">500</b></div>
+          <div class="g-stat"><span>Shares you hold</span><b id="hedge">0</b></div>
+          <div class="g-stat"><span>P&amp;L so far</span><b id="pnl">$0</b></div>
+          <div class="g-stat"><span>Trading costs</span><b id="costs">$0</b></div>
+        </div>
+        <div class="g-body">
+          <span class="sr-only" id="net-l">Net exposure</span>
+          <div class="meter" aria-labelledby="net-l"><i id="net"></i></div>
+          <div class="meter-l"><span>short 1,000 shares</span><span id="netv">net: short 500</span><span>long 1,000</span></div>
+          <div class="g-row ctl">
+            <button class="g-key g-key--dark" id="minus">−100</button>
+            <button class="g-key g-key--dark" id="plus">+100</button>
+            <button class="g-key" id="match">Match delta</button>
+            <button class="g-key g-key--go" id="next">Next day</button>
+          </div>
+          <p class="hints"><kbd>−</kbd><kbd>+</kbd> shares, <kbd>D</kbd> match delta, <kbd>Enter</kbd> next day.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+  <section class="g-result" id="result" aria-live="polite"></section>
+</main>
+<script src="../kit/kit.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

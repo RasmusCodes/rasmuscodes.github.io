@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option strategy builder · Options lab · Rasmus Suonio</title>
+<meta name="description" content="Build one of the options lab's SPX structures, move the index, volatility, rate and time, and see its profit or loss and Greeks; beside it, the real SPX smile with the lab's SVI and hybrid fits.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="/play/kit/kit.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="/projects/options-lab/">Options lab</a>
+  <h1>Option strategy builder</h1>
+</header>
+<main class="g-main">
+  <p class="g-lede">Pick one of the lab's option structures and <b>move the market</b>; the page prices it with Black–Scholes, one volatility for every strike. The real SPX smile alongside shows why the lab fits whole surfaces.</p>
+  <div class="g-grid">
+    <div>
+      <section class="g-panel" aria-labelledby="pos-h">
+        <h2 id="pos-h"><span id="pos-name">Long straddle</span><span>priced in the page</span></h2>
+        <div class="g-body">
+          <div class="ol-pick">
+            <label class="ol-select"><span class="sr-only">Structure</span>
+              <select id="strat">
+                <option value="straddle">Straddle</option>
+                <option value="strangle">Strangle, 25 delta</option>
+                <option value="put_spread">Put credit spread, 25/10 delta</option>
+                <option value="iron_condor">Iron condor, 16/5 delta</option>
+                <option value="calendar">Call calendar</option>
+                <option value="diagonal">Call diagonal, 25/40 delta</option>
+                <option value="risk_reversal">Risk reversal, 25 delta</option>
+              </select>
+            </label>
+            <button class="g-key g-key--sm g-key--dark" type="button" id="rev" aria-pressed="false">Reverse every leg</button>
+            <button class="g-key g-key--sm g-key--dark" type="button" id="hedge" aria-pressed="false">Delta-hedge</button>
+          </div>
+          <div class="ol-sliders">
+            <div class="ol-ctl">
+              <div class="ol-head"><label for="spot">Index level</label><output id="spot-o" for="spot">7,000</output></div>
+              <input type="range" id="spot" min="3000" max="10000" step="50" value="7000">
+            </div>
+            <div class="ol-ctl">
+              <div class="ol-head"><label for="vol">Volatility</label><output id="vol-o" for="vol">20%</output></div>
+              <input type="range" id="vol" min="5" max="80" step="1" value="20">
+            </div>
+            <div class="ol-ctl">
+              <div class="ol-head"><label for="rate">Interest rate</label><output id="rate-o" for="rate">4.00%</output></div>
+              <input type="range" id="rate" min="0" max="8" step="0.25" value="4">
+            </div>
+            <div class="ol-ctl">
+              <div class="ol-head"><label for="days">Days to expiry</label><output id="days-o" for="days">30</output></div>
+              <input type="range" id="days" min="2" max="120" step="1" value="30">
+            </div>
+          </div>
+          <div class="ol-legend" aria-hidden="true">
+            <span><i class="ol-mk ol-mk--exp"></i><span id="lg-exp">at expiry</span></span>
+            <span><i class="ol-mk ol-mk--now"></i>today</span>
+            <span><i class="ol-mk ol-mk--spot"></i>index now</span>
+          </div>
+          <svg class="g-chart ol-chart" id="pay" role="img" aria-labelledby="pay-desc"><desc id="pay-desc">Profit or loss of the position against the index level, at expiry and today. The text below the chart gives the cost and break-even levels.</desc></svg>
+          <p class="ol-readout" id="pay-read" aria-live="polite"></p>
+          <div class="g-stats ol-stats" id="risk" aria-live="polite"></div>
+          <div class="ol-scroll"><table class="ol-table" id="legs"></table></div>
+        </div>
+      </section>
+    </div>
+    <div>
+      <section class="g-panel" aria-labelledby="smile-h">
+        <h2 id="smile-h"><span>SPX smile, 12 Nov 2026</span><span>real data</span></h2>
+        <div class="g-body">
+          <div class="ol-ctl">
+            <div class="ol-head"><label for="exp">Expiry</label><output id="exp-o" for="exp"></output></div>
+            <input type="range" id="exp" min="0" max="52" step="1" value="23">
+          </div>
+          <div class="ol-legend" aria-hidden="true">
+            <span><i class="ol-mk ol-mk--ah"></i>hybrid</span>
+            <span><i class="ol-mk ol-mk--svi"></i>SVI</span>
+            <span><i class="ol-mk ol-mk--band"></i>quoted strikes</span>
+          </div>
+          <svg class="g-chart ol-chart" id="smile" role="img" aria-labelledby="smile-desc"><desc id="smile-desc">Implied volatility against strike for the chosen SPX expiry: the lab's hybrid (Andreasen–Huge) surface and its SVI fit. The table below gives each fit's error on this expiry.</desc></svg>
+          <p class="ol-readout" id="smile-read" aria-live="polite"></p>
+          <div class="ol-scroll">
+            <table class="ol-table" aria-describedby="fit-note">
+              <thead><tr><th scope="col">Fit</th><th scope="col" class="num">Error, vol points</th><th scope="col" class="num">Inside bid-ask</th></tr></thead>
+              <tbody id="fit"></tbody>
+            </table>
+          </div>
+          <p class="ol-note" id="fit-note"></p>
+        </div>
+      </section>
+    </div>
+  </div>
+  <p class="ol-source">Strategies: a port of the lab's Black–Scholes pricer and strategy builders, run in your browser; one contract per option leg (multiplier 100), no dividends, strikes on a 5-point grid picked by delta as the lab picks listed strikes. Smile: the lab's fits to the 12 November 2026 SPX close (Cboe data); only fitted parameters, vols sampled from the fitted surface and fit errors are published here, no quotes.</p>
+</main>
+<script src="/play/kit/kit.js"></script>
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

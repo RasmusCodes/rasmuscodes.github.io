@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects · Rasmus Suonio</title>
+<meta name="description" content="Things I build, grouped by area. Trading bots and solvers, market simulators, alternative-data pipelines and the tools behind my research, with what each one found.">
+<meta name="author" content="Rasmus Suonio">
+<link rel="canonical" href="https://rasmuscodes.github.io/projects/"><meta property="og:site_name" content="Rasmus Suonio">
+<meta property="og:title" content="Projects">
+<meta property="og:description" content="Things I build, grouped by area. Trading bots and solvers, market simulators, alternative-data pipelines and the tools behind my research, with what each one found.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rasmuscodes.github.io/projects/"><meta name="twitter:card" content="summary"><meta name="theme-color" content="#000000">
+<link rel="alternate" type="application/rss+xml" title="Rasmus Suonio" href="/feed.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/fonts/fonts.css?v=298114e5">
+<link rel="stylesheet" href="/static/css/site.css?v=970e20e4">
+<link rel="stylesheet" href="/static/css/terminal.css?v=0a5b20c0">
+<script>try{var t=localStorage.getItem("theme");document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light")}catch(e){}</script>
+</head>
+<body class="tm-site page-section page-projects is-terminal">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="tm-head" data-masthead>
+  <div class="tm-wrap tm-bar">
+    <a class="tm-brand" href="/" aria-label="Rasmus Suonio, home">Rasmus Suonio<span class="tm-brand__cursor" aria-hidden="true"></span></a>
+    <div class="tm-cmd-wrap">
+      <form class="tm-cmd" role="search" action="/archive/" method="get" data-cmd>
+        <span class="tm-cmd__prompt" aria-hidden="true">&gt;</span>
+        <label class="sr-only" for="tm-cmd-input">Go to a ticker, project, game or section</label>
+        <input id="tm-cmd-input" name="q" type="text" autocomplete="off" spellcheck="false" placeholder="NFLX, FIGG, PLAY or any word" aria-controls="tm-suggest" aria-autocomplete="list">
+        <button class="kc kc--go" type="submit">GO</button>
+      </form>
+      <ul class="tm-suggest" id="tm-suggest" role="listbox" hidden></ul>
+    </div>
+    <div class="tm-clock" data-clock aria-live="off"><span><b data-clock-time>--:--</b> New York</span><span data-clock-mkt>NYSE</span></div>
+  </div>
+  <nav class="tm-wrap tm-keys" aria-label="Sections">
+<a class="kc" href="/research/" data-code="RSCH"><i>RSCH</i><b>Research</b></a><a class="kc" href="/projects/" aria-current="page" data-code="PROJ"><i>PROJ</i><b>Projects</b></a><a class="kc" href="/play/" data-code="PLAY"><i>PLAY</i><b>Play</b></a><a class="kc" href="/portfolio/" data-code="PORT"><i>PORT</i><b>Portfolio</b></a><a class="kc" href="/essays/" data-code="ESSY"><i>ESSY</i><b>Essays</b></a><a class="kc" href="/archive/" data-code="ARCH"><i>ARCH</i><b>Archive</b></a>      <a class="kc" href="/about/" data-code="ABOUT"><i>ABOUT</i><b>About</b></a>
+      <a class="kc" href="/terminal/" data-code="TERM"><i>TERM</i><b>Terminal</b></a>
+    <span class="tm-keys__end">
+      <a class="kc kc--dark" href="/subscribe/" data-code="SUBS"><i>SUBS</i><b>Subscribe</b></a>
+      <button class="kc kc--dark" type="button" data-theme-toggle data-code="PAPR" aria-label="Switch between light paper and night paper"><i>PAPR</i><b data-theme-word>Night</b></button>
+    </span>
+  </nav>
+</header>
+<main id="main">
+
+<div class="tm-screen">
+<div class="tm-wrap">
+  <header class="tm-page-head">
+    <h1>Projects</h1>
+<p>Things I build, grouped by area. Trading bots and solvers, market simulators, alternative-data pipelines and the tools behind my research, with what each one found.</p>  </header>
+
+    <nav class="qb-areas" aria-label="Project areas">
+<a href="#bots-solvers-and-games">Bots, solvers and games<span>7</span></a><a href="#market-simulators-and-trading-research">Market simulators and trading research<span>18</span></a><a href="#alternative-data">Alternative data<span>10</span></a><a href="#risk-credit-and-volatility">Risk, credit and volatility<span>10</span></a><a href="#tools">Tools<span>2</span></a>    </nav>
+    <section class="scr qb-group" id="bots-solvers-and-games" aria-labelledby="bots-solvers-and-games-h">
+      <h2 class="scr__title" id="bots-solvers-and-games-h"><span>Bots, solvers and games</span><span>7</span></h2>
+      <div class="scr__body scr__body--flush"><table class="qb">
+  <thead><tr><th scope="col">Code</th><th scope="col">Project</th><th scope="col" class="hide-sm">Key figure</th><th scope="col">Status</th><th scope="col" class="hide-sm">Updated</th><th scope="col">App</th></tr></thead>
+  <tbody><tr data-href="/projects/nlh-solver/">
+  <td class="qb__code">NLH</td>
+  <td class="qb__name"><a href="/projects/nlh-solver/">A No-Limit Hold’em solver, from heads-up flops to tournament push/fold</a></td>
+  <td class="qb__fig hide-sm">2 to 10<small>Players per table</small></td>
+  <td class="qb__st qb__st--live">Live</td>
+  <td class="qb__date hide-sm"><time datetime="2026-11-19">19 Nov</time></td>
+  <td class="qb__run"><a href="/apps/nlh-solver/" aria-label="Open the NLH app">Run</a></td>
+</tr><tr data-href="/projects/plo-solver/">
+  <td class="qb__code">PLO</td>
+  <td class="qb__name"><a href="/projects/plo-solver/">A game-theory solver for six-handed Pot-Limit Omaha</a></td>
+  <td class="qb__fig hide-sm">Over 2,100 since 15 Nov<small>Exact library flops</small></td>
+  <td class="qb__st qb__st--live">Live</td>
+  <td class="qb__date hide-sm"><time datetime="2026-11-19">19 Nov</time></td>
+  <td class="qb__run"><a href="/apps/plo-solver/" aria-label="Open the PLO app">Run</a></td>
+</tr><tr data-href="/projects/figgie-bot/">
+  <td class="qb__code">FIGG</td>
+  <td class="qb__name"><a href="/projects/figgie-bot/">A Figgie bot that counts cards and reads the market</a></td>
+  <td class="qb__fig hide-sm">+$6,958 (play money)<small>Live profit, 142 rounds</small></td>
+  <td class="qb__st qb__st--live">Live</td>
+  <td class="qb__date hide-sm"><time datetime="2026-11-19">19 Nov</time></td>
+  <td class="qb__run"><a href="/apps/figgie-bot/" aria-label="Open the FIGG app">Run</a></td>
+</tr><tr data-href="/projects/clash-royale-ai/">
+  <td class="qb__code">CRAI</td>
+  <td class="qb__name"><a href="/projects/clash-royale-ai/">A Clash Royale win-probability engine, tested in a synthetic toy world</a></td>
+  <td class="qb__fig hide-sm">None yet: a synthetic toy world<small>Real game data used</small></td>
+  <td class="qb__st qb__st--live">Live</td>
+  <td class="qb__date hide-sm"><time datetime="2026-11-19">19 Nov</time></td>
+  <td class="qb__run"><a href="/apps/clash-royale-ai/" aria-label="Open the CRAI app">Run</a></td>
+</tr><tr data-href="/projects/poker-mind-reader/">
+  <td class="qb__code">PMR</td>
+  <td class="qb__name"><a href="/projects/poker-mind-reader/">Reading poker opponents with Bayes and hidden Markov models, and testing it on real hands</a></td>
+  <td class="qb__fig hide-sm">1.79M HandHQ + 10,000 Pluribus<small>Real hands tested</small></td>
+  <td class="qb__st qb__st--done">Done</td>
+  <td class="qb__date hide-sm"><time datetime="2026-12-02">2 Dec</time></td>
+  <td class="qb__run"><a href="/apps/poker-mind-reader/" aria-label="Open the PMR app">Run</a></td>
+</tr><tr data-href="/projects/poker-ecosystem/">
+  <td class="qb__code">POKR</td>
+  <td class="qb__name"><a href="/projects/poker-ecosystem/">A poker research lab, from exact equity to exploiting an opponent model</a></td>
+  <td class="qb__fig hide-sm">0.1% of the pot in about 150 iterations<small>River solves</small></td>
+  <td class="qb__st qb__st--done">Done</td>
+  <td class="qb__date hide-sm"><time datetime="2026-11-23">23 Nov</time></td>
+  <td class="qb__run"><a href="/apps/poker-ecosystem/" aria-label="Open the POKR app">Run</a></td>
+</tr><tr data-href="/projects/chess-trainer/">
+  <td class="qb__code">CHSS</td>
+  <td class="qb__name"><a href="/projects/chess-trainer/">A chess trainer built from my blunders in over 12,000 online games</a></td>
+  <td class="qb__fig hide-sm">11,907 (819,411 positions)<small>Games checked by the engine</small></td>
+  <td class="qb__st qb__st--done">Done</td>
+  <td class="qb__date hide-sm"><time datetime="2026-10-30">30 Oct</time></td>
+  <td class="qb__run"><a href="/apps/chess-trainer/" aria-label="Open the CHSS app">Run</a></td>
+</tr></tbody>
+</table></div>
+    </section>
+    <section class="scr qb-group" id="market-simulators-and-trading-research" aria-labelledby="market-simulators-and-trading-research-h">
+      <h2 class="scr__title" id="market-simulators-and-trading-research-h"><span>Market simulators and trading research</span><span>18</span></h2>
+      <div class="scr__body scr__body--flush"><table class="qb">
+  <thead><tr><th scope="col">Code</th><th scope="col">Project</th><th scope="col" class="hide-sm">Key figure</th><th scope="col">Status</th><th scope="col" class="hide-sm">Updated</th><th scope="col">App</th></tr></thead>
+  <tbody><tr data-href="/projects/merger-arb/">
+  <td class="qb__code">MARB</td>
+  <td class="qb__name"><a href="/projects/merger-arb/">A merger-arbitrage lab</a></td>
+  <td class="qb__fig hide-sm">Potentially attractive, small size only<small>Verdict (24 Nov close, triple-checked 25 Nov)</small></td>
+  <td class="qb__st qb__st--live">Live</td>
+  <td class="qb__date hide-sm"><time datetime="2026-11-25">25 Nov</time></td>
+  <td class="qb__run"><a href="/apps/merger-arb/" aria-label="Open the MARB app">Run</a></td>
+</tr><tr data-href="/projects/statarb/">
+  <td class="qb__code">STAT</td>
+  <td class="qb__name"><a href="/projects/statarb/">Statistical arbitrage on the S&amp;P 500: what survives costs</a></td>
+  <td class="qb__fig hide-sm">14, twelve pre-registered<small>Research notes</small></td>
+  <td class="qb__st qb__st--live">Live</td>
+  <td class="qb__date hide-sm"><time datetime="2026-11-19">19 Nov</time></td>
+  <td class="qb__run"><a href="/apps/statarb/" aria-label="Open the STAT app">Run</a></td>
+</tr><tr data-href="/projects/options-lab/">
+  <td class="qb__code">OPTL</td>
+  <td class="qb__name"><a href="/projects/options-lab/">An options pricing and volatility lab, validated at every step</a></td>
+  <td class="qb__fig hide-sm">0.11 vs 0.23 vol points (median)<small>SPX surface fit, hybrid vs SVI</small></td>
+  <td class="qb__st qb__st--live">Live</td>
+  <td class="qb__date hide-sm"><time datetime="2026-11-19">19 Nov</time></td>
+  <td class="qb__run"><a href="/apps/options-lab/" aria-label="Open the OPTL app">Run</a></td>
+</tr><tr data-href="/projects/hft-sim/">
+  <td class="qb__code">HFTS</td>
+  <td class="qb__name"><a href="/projects/hft-sim/">A market simulator in Rust, checked order by order against real data</a></td>
+  <td class="qb__fig hide-sm">1,136 of 1,136<small>Bitstamp snapshots reproduced</small></td>
+  <td class="qb__st qb__st--live">Live</td>
+  <td class="qb__date hide-sm"><time datetime="2026-11-19">19 Nov</time></td>
+  <td class="qb__run"><a href="/apps/hft-sim/" aria-label="Open the HFTS app">Run</a></td>
+</tr><tr data-href="/projects/probability-engine/">
+  <td class="qb__code">PROB</td>
+  <td class="qb__name"><a href="/projects/probability-engine/">Prediction-market probability engine: combining evidence without counting it twice</a></td>
+  <td class="qb__fig hide-sm">Dependence-adjusted Bayes beats averaging<small>Earnings beats, 41,814 announcements out of sample</small></td>
+  <td class="qb__st qb__st--done">Done</td>
+  <td class="qb__date hide-sm"><time datetime="2026-12-03">3 Dec</time></td>
+  <td class="qb__run"><a href="/apps/probability-engine/" aria-label="Open the PROB app">Run</a></td>
+</tr><tr data-href="/projects/optimal-execution/">
+  <td class="qb__code">OPEX</td>
+  <td class="qb__name"><a href="/projects/optimal-execution/">How should you buy $50,000 of an illiquid stock?</a></td>
+  <td class="qb__fig hide-sm">Passive pegging (median), all 3 groups<small>Cheapest typical order, 124 test days</small></td>
+  <td class="qb__st qb__st--done">Done</td>
+  <td class="qb__date hide-sm"><time datetime="2026-12-03">3 Dec</time></td>
+  <td class="qb__run"><a href="/apps/optimal-execution/" aria-label="Open the OPEX app">Run</a></td>
+</tr><tr data-href="/projects/hawkes-detective/">
+  <td class="qb__code">HWKS</td>
+  <td class="qb__name"><a href="/projects/hawkes-detective/">Hawkes Market Detective: do market events trigger more events?</a></td>
+  <td class="qb__fig hide-sm">23 of 23 (Nasdaq ITCH)<small>Trade series where clustering beats Poisson out of sample</small></td>
+  <td class="qb__st qb__st--done">Done</td>
+  <td class="qb__date hide-sm"><time datetime="2026-12-03">3 Dec</time></td>
+  <td class="qb__run"><a href="/apps/hawkes-detective/" aria-label="Open the HWKS app">Run</a></td>
+</tr><tr data-href="/projects/earnings-casino/">
+  <td class="qb__code">ECAS</td>
+  <td class="qb__name"><a href="/projects/earnings-casino/">Bayesian Earnings Casino: the odds of a beat, and what they are worth</a></td>
+  <td class="qb__fig hide-sm">AUC 0.72, log loss 0.505 vs 0.563 pooled<small>EPS-beat forecasts, 2019-25 out of sample</small></td>
+  <td class="qb__st qb__st--done">Done</td>
+  <td class="qb__date hide-sm"><time datetime="2026-12-02">2 Dec</time></td>
+  <td class="qb__run"><a href="/apps/earnings-casino/" aria-label="Open the ECAS app">Run</a></td>
+</tr><tr data-href="/projects/kalman-pairs/">
+  <td class="qb__code">KLMN</td>
+  <td class="qb__name"><a href="/projects/kalman-pairs/">Kalman filters for pairs trading: better hedge ratios, no better trades</a></td>
+  <td class="qb__fig hide-sm">0.09 vs 0.09<small>Kalman vs rolling OLS, pre-registered test (net Sharpe)</small></td>
+  <td class="qb__st qb__st--done">Done</td>
+  <td class="qb__date hide-sm"><time datetime="2026-11-29">29 Nov</time></td>
+  <td class="qb__run"><a href="/apps/kalman-pairs/" aria-label="Open the KLMN app">Run</a></td>
+</tr><tr data-href="/projects/market-particle-filter/">
+  <td class="qb__code">MPF</td>
+  <td class="qb__name"><a href="/projects/market-particle-filter/">Estimating what markets hide: a particle-filter laboratory</a></td>
+  <td class="qb__fig hide-sm">34 of 34 checks; log-likelihoods equal to 13 digits<small>Browser engine vs Python</small></td>
+  <td class="qb__st qb__st--done">Done</td>
+  <td class="qb__date hide-sm"><time datetime="2026-11-29">29 Nov</time></td>
+  <td class="qb__run"><a href="/apps/market-particle-filter/" aria-label="Open the MPF app">Run</a></td>
+</tr><tr data-href="/projects/fixed-income/">
+  <td class="qb__code">FIRV</td>
+  <td class="qb__name"><a href="/projects/fixed-income/">Government bond relative value across six markets</a></td>
+  <td class="qb__fig hide-sm">5,608<small>Curve fits judged out of sample</small></td>
+  <td class="qb__st qb__st--done">Done</td>
+  <td class="qb__date hide-sm"><time datetime="2026-11-24">24 Nov</time></td>
+  <td class="qb__run"><a href="/apps/fixed-income/" aria-label="Open the FIRV app">Run</a></td>
+</tr><tr data-href="/projects/portfolio-manager/">
+  <td class="qb__code">PFM</td>
+  <td class="qb__name"><a href="/projects/portfolio-manager/">A portfolio manager that explains itself, and what optimization is worth</a></td>
+  <td class="qb__fig hide-sm">0 of 13 (Holm-corrected)<small>Optimizers beating equal weights after costs</small></td>
+  <td class="qb__st qb__st--done">Done</td>
+  <td class="qb__date hide-sm"><time datetime="2026-11-23">23 Nov</time></td>
+  <td class="qb__run"><a href="/apps/portfolio-manager/" aria-label="Open the PFM app">Run</a></td>
+</tr><tr data-href="/projects/cross-asset-rv/">
+  <td class="qb__code">XARV</td>
+  <td class="qb__name"><a href="/projects/cross-asset-rv/">A cross-asset relative-value scanner: which dislocations are real?</a></td>
+  <td class="qb__fig hide-sm">191 in 9 asset classes<small>Relationships scanned</small></td>
+  <td class="qb__st qb__st--done">Done</td>
+  <td class="qb__date hide-sm"><time datetime="2026-11-23">23 Nov</time></td>
+  <td class="qb__run"><a href="/apps/cross-asset-rv/" aria-label="Open the XARV app">Run</a></td>
+</tr><tr data-href="/projects/alpha-combination/">
+  <td class="qb__code">ALPC</td>
+  <td class="qb__name"><a href="/projects/alpha-combination/">Combining sixteen equity signals: does complexity pay?</a></td>
+  <td class="qb__fig hide-sm">0 of 14 (pre-registered rule)<small>Complex methods beating equal weights</small></td>
+  <td class="qb__st qb__st--done">Done</td>
+  <td class="qb__date hide-sm"><time datetime="2026-11-22">22 Nov</time></td>
+  <td class="qb__run"><a href="/apps/alpha-combination/" aria-label="Open the ALPC app">Run</a></td>
+</tr><tr data-href="/projects/smart-router/">
+  <td class="qb__code">SOR</td>
+  <td class="qb__name"><a href="/projects/smart-router/">Does smart order routing pay? A simulated market and eleven routers</a></td>
+  <td class="qb__fig hide-sm">0.69 bps, on 99% of seeds<small>Saved by synchronised sweeps</small></td>
+  <td class="qb__st qb__st--done">Done</td>
+  <td class="qb__date hide-sm"><time datetime="2026-11-21">21 Nov</time></td>
+  <td class="qb__run"><a href="/apps/smart-router/" aria-label="Open the SOR app">Run</a></td>
+</tr><tr data-href="/projects/rl-trading-lab/">
+  <td class="qb__code">RLAB</td>
+  <td class="qb__name"><a href="/projects/rl-trading-lab/">Nine reinforcement-learning traders, and none beat buy and hold</a></td>
+  <td class="qb__fig hide-sm">0.19–0.53 vs 0.41<small>SPY 2007–18 Sharpe, agents vs buy and hold</small></td>
+  <td class="qb__st qb__st--done">Done</td>
+  <td class="qb__date hide-sm"><time datetime="2026-11-17">17 Nov</time></td>
+  <td class="qb__run"><a href="/apps/rl-trading-lab/" aria-label="Open the RLAB app">Run</a></td>
+</tr><tr data-href="/projects/sports-quant/">
+  <td class="qb__code">SPRT</td>
+  <td class="qb__name"><a href="/projects/sports-quant/">Do models beat the closing line? Not in the NBA or NFL</a></td>
+  <td class="qb__fig hide-sm">14,338<small>Out-of-sample NBA games</small></td>
+  <td class="qb__st qb__st--done">Done</td>
+  <td class="qb__date hide-sm"><time datetime="2026-11-17">17 Nov</time></td>
+  <td class="qb__run"><a href="/apps/sports-quant/" aria-label="Open the SPRT app">Run</a></td>
+</tr><tr data-href="/projects/prediction-markets/">
+  <td class="qb__code">PRED</td>
+  <td class="qb__name"><a href="/projects/prediction-markets/">A prediction-market lab: fast prices, little edge after fees</a></td>
+  <td class="qb__fig hide-sm">20,000 Kalshi, 9,703 Polymarket<small>Resolved markets studied</small></td>
+  <td class="qb__st qb__st--done">Done</td>
+  <td class="qb__date hide-sm"><time datetime="2026-11-17">17 Nov</time></td>
+  <td class="qb__run"><a href="/apps/prediction-markets/" aria-label="Open the PRED app">Run</a></td>
+</tr></tbody>
+</table></div>
+    </section>
+    <section class="scr qb-group" id="alternative-data" aria-labelledby="alternative-data-h">
+      <h2 class="scr__title" id="alternative-data-h"><span>Alternative data</span><span>10</span></h2>
+      <div class="scr__body scr__body--flush"><table class="qb">
+  <thead><tr><th scope="col">Code</th><th scope="col">Project</th><th scope="col" class="hide-sm">Key figure</th><th scope="col">Status</th><th scope="col" class="hide-sm">Updated</th><th scope="col">App</th></tr></thead>
+  <tbody><tr data-href="/projects/optical-intel/">
+  <td class="qb__code">OPTI</td>
+  <td class="qb__name"><a href="/projects/optical-intel/">A deal tracker for Coherent and AAOI that quotes every claim verbatim</a></td>
+  <td class="qb__fig hide-sm">13,297 from 20 sources<small>Documents at first build</small></td>
+  <td class="qb__st qb__st--live">Live</td>
+  <td class="qb__date hide-sm"><time datetime="2026-11-19">19 Nov</time></td>
+  <td class="qb__run"><a href="/apps/optical-intel/" aria-label="Open the OPTI app">Run</a></td>
+</tr><tr data-href="/projects/altalpha/">
+  <td class="qb__code">ALTA</td>
+  <td class="qb__name"><a href="/projects/altalpha/">A point-in-time lab for free alternative data, and what survived it</a></td>
+  <td class="qb__fig hide-sm">3 of 5, each pre-registered<small>Hypotheses tested</small></td>
+  <td class="qb__st qb__st--live">Live</td>
+  <td class="qb__date hide-sm"><time datetime="2026-11-17">17 Nov</time></td>
+  <td class="qb__run"><a href="/apps/altalpha/" aria-label="Open the ALTA app">Run</a></td>
+</tr><tr data-href="/projects/financial-time-machine/">
+  <td class="qb__code">FTM</td>
+  <td class="qb__name"><a href="/projects/financial-time-machine/">Financial Time Machine: when did the economics change?</a></td>
+  <td class="qb__fig hide-sm">130 (10 companies, industries, markets)<small>Series replayed at their publication dates</small></td>
+  <td class="qb__st qb__st--done">Done</td>
+  <td class="qb__date hide-sm"><time datetime="2026-12-01">1 Dec</time></td>
+  <td class="qb__run"><a href="/apps/financial-time-machine/" aria-label="Open the FTM app">Run</a></td>
+</tr><tr data-href="/projects/industrial-intelligence/">
+  <td class="qb__code">INDI</td>
+  <td class="qb__name"><a href="/projects/industrial-intelligence/">Reading industrial demand before the earnings release</a></td>
+  <td class="qb__fig hide-sm">1.5% lower; 2–4% in data center, grid, chip tools<small>Nowcast error vs company history, 2021–26</small></td>
+  <td class="qb__st qb__st--done">Done</td>
+  <td class="qb__date hide-sm"><time datetime="2026-11-21">21 Nov</time></td>
+  <td class="qb__run"><a href="/apps/industrial-intelligence/" aria-label="Open the INDI app">Run</a></td>
+</tr><tr data-href="/projects/axon-contracts/">
+  <td class="qb__code">AXCT</td>
+  <td class="qb__name"><a href="/projects/axon-contracts/">Reading Axon’s government business from public procurement records</a></td>
+  <td class="qb__fig hide-sm">$19M (FY2020) to $149M (FY2026)<small>Axon federal obligations</small></td>
+  <td class="qb__st qb__st--done">Done</td>
+  <td class="qb__date hide-sm"><time datetime="2026-11-17">17 Nov</time></td>
+  <td class="qb__run"><a href="/apps/axon-contracts/" aria-label="Open the AXCT app">Run</a></td>
+</tr><tr data-href="/projects/earnings-engine/">
+  <td class="qb__code">EENG</td>
+  <td class="qb__name"><a href="/projects/earnings-engine/">Forecasting chipmaker revenue against management’s own guidance</a></td>
+  <td class="qb__fig hide-sm">2.30% vs 3.32%<small>Revenue error vs guidance, 2021–26 holdout</small></td>
+  <td class="qb__st qb__st--done">Done</td>
+  <td class="qb__date hide-sm"><time datetime="2026-11-17">17 Nov</time></td>
+  <td class="qb__run"><a href="/apps/earnings-engine/" aria-label="Open the EENG app">Run</a></td>
+</tr><tr data-href="/projects/aaoi-alt-data-tracker/">
+  <td class="qb__code">AAOT</td>
+  <td class="qb__name"><a href="/projects/aaoi-alt-data-tracker/">AAOI alt-data tracker</a></td>
+  <td class="qb__fig hide-sm">7<small>Data series</small></td>
+  <td class="qb__st qb__st--done">Done</td>
+  <td class="qb__date hide-sm"><time datetime="2026-11-02">2 Nov</time></td>
+  <td class="qb__run"><a href="/apps/aaoi-alt-data-tracker/" aria-label="Open the AAOT app">Run</a></td>
+</tr><tr data-href="/projects/gta6-sentiment-model/">
+  <td class="qb__code">GTA6</td>
+  <td class="qb__name"><a href="/projects/gta6-sentiment-model/">GTA VI sentiment model</a></td>
+  <td class="qb__fig hide-sm">About 38M copies by Mar 2027<small>Launch forecast</small></td>
+  <td class="qb__st qb__st--done">Done</td>
+  <td class="qb__date hide-sm"><time datetime="2026-10-28">28 Oct</time></td>
+  <td class="qb__run"><a href="/apps/gta6-sentiment-model/" aria-label="Open the GTA6 app">Run</a></td>
+</tr><tr data-href="/projects/ftai-alt-data-terminal/">
+  <td class="qb__code">FTAT</td>
+  <td class="qb__name"><a href="/projects/ftai-alt-data-terminal/">FTAI alternative-data terminal</a></td>
+  <td class="qb__fig hide-sm">About 1,000, each graded A–D<small>Evidence rows</small></td>
+  <td class="qb__st qb__st--done">Done</td>
+  <td class="qb__date hide-sm"><time datetime="2026-10-04">4 Oct</time></td>
+  <td class="qb__run"><a href="/apps/ftai-alt-data-terminal/" aria-label="Open the FTAT app">Run</a></td>
+</tr><tr data-href="/projects/celh-alt-data-terminal/">
+  <td class="qb__code">CELT</td>
+  <td class="qb__name"><a href="/projects/celh-alt-data-terminal/">Celsius alternative-data terminal</a></td>
+  <td class="qb__fig hide-sm">21,027<small>Observations</small></td>
+  <td class="qb__st qb__st--done">Done</td>
+  <td class="qb__date hide-sm"><time datetime="2026-09-28">28 Sep</time></td>
+  <td class="qb__run"><a href="/apps/celh-alt-data-terminal/" aria-label="Open the CELT app">Run</a></td>
+</tr></tbody>
+</table></div>
+    </section>
+    <section class="scr qb-group" id="risk-credit-and-volatility" aria-labelledby="risk-credit-and-volatility-h">
+      <h2 class="scr__title" id="risk-credit-and-volatility-h"><span>Risk, credit and volatility</span><span>10</span></h2>
+      <div class="scr__body scr__body--flush"><table class="qb">
+  <thead><tr><th scope="col">Code</th><th scope="col">Project</th><th scope="col" class="hide-sm">Key figure</th><th scope="col">Status</th><th scope="col" class="hide-sm">Updated</th><th scope="col">App</th></tr></thead>
+  <tbody><tr data-href="/projects/market-weather/">
+  <td class="qb__code">MWX</td>
+  <td class="qb__name"><a href="/projects/market-weather/">Market weather forecasts: judging models by their uncertainty</a></td>
+  <td class="qb__fig hide-sm">3 of 25 holdout tasks<small>GP beat the simple benchmark</small></td>
+  <td class="qb__st qb__st--done">Done</td>
+  <td class="qb__date hide-sm"><time datetime="2026-12-03">3 Dec</time></td>
+  <td class="qb__run"><a href="/apps/market-weather/" aria-label="Open the MWX app">Run</a></td>
+</tr><tr data-href="/projects/hidden-factor-detector/">
+  <td class="qb__code">HFAC</td>
+  <td class="qb__name"><a href="/projects/hidden-factor-detector/">Hidden factor detector: what is a portfolio really exposed to?</a></td>
+  <td class="qb__fig hide-sm">-7% volatility over 61 years (t -4.3)<small>Out-of-sample minimum-variance risk, 5 PCA factors vs the market alone</small></td>
+  <td class="qb__st qb__st--done">Done</td>
+  <td class="qb__date hide-sm"><time datetime="2026-12-03">3 Dec</time></td>
+  <td class="qb__run"><a href="/apps/hidden-factor-detector/" aria-label="Open the HFAC app">Run</a></td>
+</tr><tr data-href="/projects/contagion-simulator/">
+  <td class="qb__code">CTGS</td>
+  <td class="qb__name"><a href="/projects/contagion-simulator/">Financial contagion simulator: who takes whom down?</a></td>
+  <td class="qb__fig hide-sm">374 in six industrial networks<small>Relationships taken from SEC filings, each citing its source</small></td>
+  <td class="qb__st qb__st--done">Done</td>
+  <td class="qb__date hide-sm"><time datetime="2026-12-03">3 Dec</time></td>
+  <td class="qb__run"><a href="/apps/contagion-simulator/" aria-label="Open the CTGS app">Run</a></td>
+</tr><tr data-href="/projects/market-regime-oracle/">
+  <td class="qb__code">MRO</td>
+  <td class="qb__name"><a href="/projects/market-regime-oracle/">Hidden market regimes, built from scratch and tested out of sample</a></td>
+  <td class="qb__fig hide-sm">+0.12 to +0.25 nats a day, t 8.5-10.9<small>Regimes persist (vs a memoryless mixture)</small></td>
+  <td class="qb__st qb__st--done">Done</td>
+  <td class="qb__date hide-sm"><time datetime="2026-12-02">2 Dec</time></td>
+  <td class="qb__run"><a href="/apps/market-regime-oracle/" aria-label="Open the MRO app">Run</a></td>
+</tr><tr data-href="/projects/volatility-desk/">
+  <td class="qb__code">VOLD</td>
+  <td class="qb__name"><a href="/projects/volatility-desk/">A cross-asset volatility desk on thirty years of option data</a></td>
+  <td class="qb__fig hide-sm">99.5 million, 1996–2026<small>Option rows analysed</small></td>
+  <td class="qb__st qb__st--done">Done</td>
+  <td class="qb__date hide-sm"><time datetime="2026-11-25">25 Nov</time></td>
+  <td class="qb__run"><a href="/apps/volatility-desk/" aria-label="Open the VOLD app">Run</a></td>
+</tr><tr data-href="/projects/credit-lab/">
+  <td class="qb__code">CRED</td>
+  <td class="qb__name"><a href="/projects/credit-lab/">A credit and capital-structure lab</a></td>
+  <td class="qb__fig hide-sm">CoreWeave, Strategy, Nebius, IREN, Wolfspeed<small>Case studies</small></td>
+  <td class="qb__st qb__st--done">Done</td>
+  <td class="qb__date hide-sm"><time datetime="2026-11-21">21 Nov</time></td>
+  <td class="qb__run"></td>
+</tr><tr data-href="/projects/contagion-lab/">
+  <td class="qb__code">CTGL</td>
+  <td class="qb__name"><a href="/projects/contagion-lab/">Six tests of market contagion: no early warning, adaptive models win</a></td>
+  <td class="qb__fig hide-sm">No reliable rise (placebo p 0.47)<small>Connectedness before crises</small></td>
+  <td class="qb__st qb__st--done">Done</td>
+  <td class="qb__date hide-sm"><time datetime="2026-11-17">17 Nov</time></td>
+  <td class="qb__run"><a href="/apps/contagion-lab/" aria-label="Open the CTGL app">Run</a></td>
+</tr><tr data-href="/projects/forensic-accounting-screen/">
+  <td class="qb__code">FRNS</td>
+  <td class="qb__name"><a href="/projects/forensic-accounting-screen/">Forensic accounting screen</a></td>
+  <td class="qb__fig hide-sm">Beneish, Dechow, Montier, Piotroski, Altman<small>Scores</small></td>
+  <td class="qb__st qb__st--done">Done</td>
+  <td class="qb__date hide-sm"><time datetime="2026-10-28">28 Oct</time></td>
+  <td class="qb__run"><a href="/apps/forensic-accounting-screen/" aria-label="Open the FRNS app">Run</a></td>
+</tr><tr data-href="/projects/netflix-earnings-volatility/">
+  <td class="qb__code">NFXV</td>
+  <td class="qb__name"><a href="/projects/netflix-earnings-volatility/">Netflix earnings-volatility study</a></td>
+  <td class="qb__fig hide-sm">45 (2015–2026)<small>Releases studied</small></td>
+  <td class="qb__st qb__st--done">Done</td>
+  <td class="qb__date hide-sm"><time datetime="2026-10-25">25 Oct</time></td>
+  <td class="qb__run"><a href="/apps/netflix-earnings-volatility/" aria-label="Open the NFXV app">Run</a></td>
+</tr><tr data-href="/projects/neocloud-credit-models/">
+  <td class="qb__code">NCLD</td>
+  <td class="qb__name"><a href="/projects/neocloud-credit-models/">Debt-versus-equity models for AI neoclouds</a></td>
+  <td class="qb__fig hide-sm">CoreWeave, Nebius, IREN<small>Companies</small></td>
+  <td class="qb__st qb__st--done">Done</td>
+  <td class="qb__date hide-sm"><time datetime="2026-10-24">24 Oct</time></td>
+  <td class="qb__run"><a href="/apps/neocloud-credit-models/" aria-label="Open the NCLD app">Run</a></td>
+</tr></tbody>
+</table></div>
+    </section>
+    <section class="scr qb-group" id="tools" aria-labelledby="tools-h">
+      <h2 class="scr__title" id="tools-h"><span>Tools</span><span>2</span></h2>
+      <div class="scr__body scr__body--flush"><table class="qb">
+  <thead><tr><th scope="col">Code</th><th scope="col">Project</th><th scope="col" class="hide-sm">Key figure</th><th scope="col">Status</th><th scope="col" class="hide-sm">Updated</th><th scope="col">App</th></tr></thead>
+  <tbody><tr data-href="/projects/research-os/">
+  <td class="qb__code">ROS</td>
+  <td class="qb__name"><a href="/projects/research-os/">A research operating system that catches the mistakes behind good-looking backtests</a></td>
+  <td class="qb__fig hide-sm">1 robust, 0 false discoveries<small>Demo verdicts vs planted truth</small></td>
+  <td class="qb__st qb__st--done">Done</td>
+  <td class="qb__date hide-sm"><time datetime="2026-11-22">22 Nov</time></td>
+  <td class="qb__run"><a href="/apps/research-os/" aria-label="Open the ROS app">Run</a></td>
+</tr><tr data-href="/projects/game-tree-studio/">
+  <td class="qb__code">GTRE</td>
+  <td class="qb__name"><a href="/projects/game-tree-studio/">A browser editor for game-theory trees, with LaTeX and image export</a></td>
+  <td class="qb__fig hide-sm">Nothing: one page, no server, no build step<small>To install</small></td>
+  <td class="qb__st qb__st--done">Done</td>
+  <td class="qb__date hide-sm"><time datetime="2026-11-12">12 Nov</time></td>
+  <td class="qb__run"><a href="https://rasmuscodes.github.io/game-tree-studio/" target="_blank" rel="noopener" aria-label="Open the GTRE app">Run</a></td>
+</tr></tbody>
+</table></div>
+    </section>
+
+</div>
+</div>
+</main>
+<footer class="tm-foot">
+  <div class="tm-wrap tm-foot__inner">
+    <nav aria-label="Footer">
+<a href="/research/">Research</a><a href="/portfolio/">Portfolio</a><a href="/projects/">Projects</a><a href="/play/">Play</a><a href="/essays/">Essays</a><a href="/archive/">Archive</a><a href="/about/">About</a><a href="/terminal/">Terminal</a>      <a href="/subscribe/">Subscribe</a>
+      <a href="/feed.xml">RSS</a>
+      <a href="https://github.com/RasmusCodes" rel="me noopener" target="_blank">GitHub</a>
+    </nav>
+    <span>© 2026 Rasmus Suonio</span>
+<p>Nothing on this site is investment advice. I am not a licensed financial adviser, and I may hold positions in securities I write about.</p>  </div>
+</footer>
+<script src="/static/js/site.js?v=760444fd" defer></script>
+<script src="/static/js/terminal.js?v=5e333154" defer></script>
+</body>
+</html>

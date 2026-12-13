@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prices against outcomes · Prediction-market lab · Rasmus Suonio</title>
+<meta name="description" content="How often Kalshi and Polymarket contracts at each price actually paid out, from 7 days to 1 hour before close, and what buying a price range returned after costs.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="/play/kit/kit.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="/projects/prediction-markets/">Prediction markets</a>
+  <h1>Prices against outcomes</h1>
+</header>
+<main class="g-main">
+  <p class="g-lede">Each dot groups real, resolved markets by price before close and shows how often the event happened; on the diagonal, 30¢ contracts win 30% of the time. <b>Change the time before close</b> or <b>pick a price range</b>.</p>
+  <div class="g-grid">
+    <div>
+      <section class="g-panel" aria-labelledby="cal-h">
+        <h2 id="cal-h"><span>How often it happened</span><span id="cal-sub">24 hours out</span></h2>
+        <div class="g-body">
+          <div class="pm-keys" role="group" aria-label="Time before close">
+            <button class="g-key g-key--sm g-key--dark" type="button" data-h="168" aria-pressed="false">7 days</button>
+            <button class="g-key g-key--sm g-key--dark" type="button" data-h="72" aria-pressed="false">3 days</button>
+            <button class="g-key g-key--sm" type="button" data-h="24" aria-pressed="true">24 hours</button>
+            <button class="g-key g-key--sm g-key--dark" type="button" data-h="6" aria-pressed="false">6 hours</button>
+            <button class="g-key g-key--sm g-key--dark" type="button" data-h="1" aria-pressed="false">1 hour</button>
+          </div>
+          <div class="pm-legend" aria-hidden="true">
+            <span><i class="pm-mk pm-mk--k"></i>Kalshi</span>
+            <span><i class="pm-mk pm-mk--p"></i>Polymarket</span>
+            <span><i class="pm-mk pm-mk--d"></i>priced right</span>
+            <span><i class="pm-mk pm-mk--b"></i>your price range</span>
+          </div>
+          <svg class="g-chart pm-chart" id="cal" role="img" aria-labelledby="cal-desc"><desc id="cal-desc">Share of markets that resolved yes against their price, in ten price bins, for Kalshi and Polymarket, with 95% intervals. The table at the foot of the page lists every value.</desc></svg>
+          <p class="pm-readout" id="readout" aria-live="polite"></p>
+          <div class="pm-scroll">
+            <table class="pm-stats" aria-describedby="slope-note">
+              <thead><tr><th scope="col">Venue</th><th scope="col" class="num">Markets</th><th scope="col" class="num">Slope (s.e.)</th><th scope="col" class="num" title="Expected calibration error">Average miss</th></tr></thead>
+              <tbody id="stats"></tbody>
+            </table>
+          </div>
+          <p class="pm-note" id="slope-note">Slope above 1: prices sit too close to 50¢; below 1, too far from it.</p>
+        </div>
+      </section>
+    </div>
+    <div>
+      <section class="g-panel" aria-labelledby="bet-h">
+        <h2 id="bet-h"><span>Buy YES at one price</span><span>24 hours out</span></h2>
+        <div class="g-body">
+          <p class="pm-help">Buy YES on every market in the range 24 hours before close and hold: Kalshi at the ask plus its taker fee, Polymarket at the price plus 1¢.</p>
+          <div class="pm-buckets" id="buckets" role="group" aria-label="Price range"></div>
+          <svg class="g-chart pm-forest" id="forest" role="img" aria-labelledby="forest-desc"><desc id="forest-desc">Mean return of buying YES in the chosen price range, with its 95% interval, for each venue. The same numbers are written out below.</desc></svg>
+          <div id="bet" aria-live="polite"></div>
+          <p class="pm-note">Returns per dollar staked; intervals resample whole events. <span id="recal"></span></p>
+        </div>
+      </section>
+    </div>
+  </div>
+  <details class="pm-details">
+    <summary>Show the numbers behind the chart</summary>
+    <div class="pm-scroll"><table class="pm-table" id="tbl"></table></div>
+  </details>
+  <p class="pm-source">Data: my prediction-market lab's 20,000 resolved Kalshi markets (from January 2024) and 9,703 resolved Polymarket markets (from 2023), all closed by November 2026; each horizon uses the markets with a usable price at that time. Bins are 10¢ wide with 95% Wilson intervals; the slope is from a logistic regression of outcomes on the price's log-odds, with errors clustered by event.</p>
+</main>
+<script src="/play/kit/kit.js"></script>
+<script src="data.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

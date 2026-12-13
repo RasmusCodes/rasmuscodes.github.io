@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pick the winner · Clash Royale AI · Rasmus Suonio</title>
+<meta name="description" content="My pre-match win-probability model against a levels-and-trophies baseline on 2,000 held-out matches of a synthetic toy world with fictional cards.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="/play/kit/kit.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="/projects/clash-royale-ai/">Clash Royale AI</a>
+  <h1>Pick the winner</h1>
+</header>
+<main class="g-main">
+  <p class="g-lede">Every match here comes from a synthetic toy world: 600 made-up players, 21 fictional cards, 12,000 matches over 60 days. Draw a match my pre-match model never saw, make your own call, then reveal the winner. <b>The model reads both decks and both players' past results; the baseline knows only card levels and trophies.</b></p>
+  <div class="g-grid">
+    <div class="col">
+      <section class="g-panel p-match" aria-labelledby="match-h">
+        <h2 id="match-h"><span id="match-title">Match</span><span class="h2-note" id="match-day"></span></h2>
+        <div class="g-body">
+          <div class="pool"><p class="tally" id="tally"></p><span class="pool-pick"><label for="pool">Matches</label><select id="pool"></select></span></div>
+          <div class="sides">
+            <div class="side" id="side-a"></div>
+            <div class="side" id="side-b"></div>
+          </div>
+          <div class="odds" role="group" aria-labelledby="odds-h">
+            <p class="odds-h" id="odds-h">Chance that A wins, before the match</p>
+            <div class="orow"><span class="olab">Model</span><span class="obar" id="bar-m" aria-hidden="true"><i></i></span><span class="oval" id="val-m"></span></div>
+            <div class="orow"><span class="olab">Baseline</span><span class="obar" id="bar-b" aria-hidden="true"><i></i></span><span class="oval" id="val-b"></span></div>
+          </div>
+          <p class="sr-only" id="match-sr" aria-live="polite"></p>
+          <div class="g-row call">
+            <span class="flabel" id="call-l">Your call</span>
+            <span class="g-row call-keys" role="group" aria-labelledby="call-l">
+              <button type="button" class="g-key g-key--dark g-key--sm" id="call-a" aria-pressed="false">A wins</button>
+              <button type="button" class="g-key g-key--dark g-key--sm" id="call-b" aria-pressed="false">B wins</button>
+            </span>
+            <button type="button" class="g-key g-key--go" id="reveal">Reveal the winner</button>
+            <p class="result" id="result" aria-live="polite"></p>
+            <button type="button" class="g-key" id="next" hidden>Next match</button>
+          </div>
+        </div>
+      </section>
+      <section class="g-panel p-why" aria-labelledby="why-h">
+        <h2 id="why-h"><span>What moved the model</span><span class="h2-note">in log-odds</span></h2>
+        <div class="g-body">
+          <div class="why-axis" aria-hidden="true"><span>&larr; toward A</span><span>toward B &rarr;</span></div>
+          <ul class="why" id="why" aria-label="Pull of each group of inputs"></ul>
+          <p class="why-sum" id="why-sum"></p>
+          <details class="more">
+            <summary>How to read this</summary>
+            <p>TreeSHAP splits the LightGBM model's raw score between its inputs; here they are summed into eight groups and taken from both seatings (A against B and B against A), as the project's own service does. 0.69 in log-odds doubles the odds. The thin ticks mark each group's average size over all 2,000 test matches.</p>
+            <dl class="groups">
+              <dt>Card levels</dt><dd>mean card level, win-condition level, tower level</dd>
+              <dt>Deck matchup</dt><dd>a card-against-card model and archetype pairs, learned on the training days</dd>
+              <dt>Deck make-up</dt><dd>cost, damage, hit points, counts of spells, swarms and buildings</dd>
+              <dt>Skill and form</dt><dd>rating from past matches, games played, win rate, recent form, games with this deck</dd>
+              <dt>Air and swarm</dt><dd>air damage against air hit points, small spells against swarms</dd>
+              <dt>Tower troop</dt><dd>its damage, hit points and splash, splash against swarms</dd>
+              <dt>Balance patch</dt><dd>days since the last patch, buffs and nerfs to each deck</dd>
+              <dt>Trophies</dt><dd>the trophy gap and the two players' average</dd>
+            </dl>
+          </details>
+        </div>
+      </section>
+    </div>
+    <div class="col">
+      <section class="g-panel p-all" aria-labelledby="all-h">
+        <h2 id="all-h"><span>All 2,000 held-out matches</span><span class="h2-note" id="all-days"></span></h2>
+        <div class="g-body">
+          <table class="stats" id="stats">
+            <thead><tr><th scope="col"><span class="sr-only">Measure</span></th><th scope="col">Model</th><th scope="col">Baseline</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p class="legend" aria-hidden="true"><span><i class="sw sw-m"></i>model</span><span><i class="sw sw-b"></i>baseline</span><span><i class="sw sw-ring"></i>this match</span><span><i class="sw sw-diag"></i>perfect</span></p>
+          <svg class="g-chart" id="cal" viewBox="0 0 400 320" role="img" aria-labelledby="cal-title"><title id="cal-title">Calibration: how often A won against the forecast for A, in ten bins</title></svg>
+          <p class="bin-line" id="bin-line"></p>
+          <p class="note" id="split-note"></p>
+          <details class="more">
+            <summary>Ties, edge calls and other models</summary>
+            <p id="tie-note"></p>
+            <p id="base-note"></p>
+            <p id="logit-note"></p>
+          </details>
+          <details class="more">
+            <summary>The numbers behind the chart</summary>
+            <div class="table-wrap"><table class="bins" id="bins"></table></div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<script src="/play/kit/kit.js"></script>
+<script src="data.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

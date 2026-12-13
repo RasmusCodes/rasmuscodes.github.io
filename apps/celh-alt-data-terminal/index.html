@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brands inside the total · Celsius alternative-data terminal · Rasmus Suonio</title>
+<meta name="description" content="Turn Celsius's three brands on and off to see how much of its consolidated revenue growth comes from the CELSIUS brand and how much from the Alani Nu and Rockstar acquisitions.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="/play/kit/kit.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="/projects/celh-alt-data-terminal/">Celsius alt-data terminal</a>
+  <h1>Brands inside the total</h1>
+</header>
+<main class="g-main">
+  <p class="g-lede">Celsius bought <b>Alani Nu</b> and <b>Rockstar</b> in 2025, so its consolidated revenue mixes the original <b>CELSIUS</b> brand with two acquisitions. Turn brands off and pick a quarter to see the growth like for like.</p>
+
+  <div class="cx-pick">
+    <div class="cx-group" role="group" aria-label="Brands shown">
+      <button class="g-key g-key--sm" type="button" data-b="celsius" aria-pressed="true"><span class="cx-sw cx-sw--celsius" aria-hidden="true"></span>CELSIUS</button>
+      <button class="g-key g-key--sm" type="button" data-b="alani" aria-pressed="true"><span class="cx-sw cx-sw--alani" aria-hidden="true"></span>Alani Nu</button>
+      <button class="g-key g-key--sm" type="button" data-b="rockstar" aria-pressed="true"><span class="cx-sw cx-sw--rockstar" aria-hidden="true"></span>Rockstar</button>
+    </div>
+    <div class="cx-quarter">
+      <label for="quarter">Quarter</label>
+      <input type="range" id="quarter" min="0" max="1" step="1" value="1">
+      <output id="q-out" for="quarter"></output>
+    </div>
+  </div>
+
+  <div class="cx-grid">
+    <div class="cx-col">
+      <section class="g-panel cx-p-rev" aria-labelledby="rev-h">
+        <h2 id="rev-h"><span>Revenue by brand</span><span>$m a quarter</span></h2>
+        <div class="g-body">
+          <p class="cx-legend" id="rev-legend"></p>
+          <svg class="g-chart" id="rev" role="img" aria-label="Quarterly revenue by brand"></svg>
+        </div>
+      </section>
+      <section class="g-panel cx-p-gr" aria-labelledby="gr-h">
+        <h2 id="gr-h"><span>Growth on a year earlier</span><span>%</span></h2>
+        <div class="g-body">
+          <p class="cx-legend" id="gr-legend"></p>
+          <svg class="g-chart" id="gr" role="img" aria-label="Growth on a year earlier"></svg>
+          <p class="cx-cap" id="gr-cap"></p>
+        </div>
+      </section>
+    </div>
+    <div class="cx-col">
+      <section class="g-panel cx-p-q" aria-labelledby="q-h">
+        <h2 id="q-h"><span id="q-title">Quarter</span><span>vs a year earlier</span></h2>
+        <div class="g-body">
+          <div class="g-stats cx-stats">
+            <div class="g-stat"><span>Consolidated</span><b id="st-cons">0</b></div>
+            <div class="g-stat"><span>Like for like</span><b id="st-lfl">0</b></div>
+          </div>
+          <table class="cx-table">
+            <caption class="sr-only">Revenue by brand in the chosen quarter and its change on a year earlier</caption>
+            <thead><tr><th scope="col">Brand</th><th scope="col" class="num">Revenue</th><th scope="col" class="num">Change</th></tr></thead>
+            <tbody id="q-rows"></tbody>
+          </table>
+          <p class="cx-read" id="read" aria-live="polite"></p>
+        </div>
+      </section>
+      <section class="g-panel cx-p-how" aria-labelledby="how-h">
+        <h2 id="how-h"><span>How the split is built</span></h2>
+        <div class="g-body cx-how" id="how"></div>
+      </section>
+    </div>
+  </div>
+  <p class="cx-source" id="foot"></p>
+</main>
+<script src="/play/kit/kit.js"></script>
+<script src="data.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

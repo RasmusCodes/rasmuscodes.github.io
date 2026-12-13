@@ -1,0 +1,153 @@
+/* The Desk: an options desk for ten days. Shell styles live in ../term/term.css. */
+
+/* the strip across the top: P&L, today, limit use, breaches */
+.dk-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+.dk-strip > div { min-width: 0; padding: 7px 10px 8px; background: var(--panel-hi); }
+.dk-strip span { display: block; color: var(--grey); font-size: 11.5px; }
+.dk-strip b { display: block; margin-top: 1px; overflow: hidden; color: var(--white); font: 600 20px/1.2 var(--mono); white-space: nowrap; text-overflow: ellipsis; }
+.dk-strip small { display: block; overflow: hidden; color: var(--amber-lo); font-size: 11.5px; white-space: nowrap; text-overflow: ellipsis; }
+
+/* the scene */
+.dk-lede { margin: 0 0 12px; color: var(--amber-hi); font-size: 14px; line-height: 1.5; }
+.dk-board { display: grid; gap: 12px; margin-bottom: 14px; }
+.dk-board:empty { display: none; }
+.dk-kv { font-size: 13.5px; }
+.dk-keys { display: flex; flex-wrap: wrap; gap: 10px; }
+.dk-keys:empty { display: none; }
+.dk-keys .tm-key { flex: 1 1 140px; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; min-height: 46px; }
+.dk-keys .tm-key small { white-space: normal; }
+.dk-keys .dk-wide { flex-basis: 100%; }
+.dk-keys.is-wait::after { content: "Someone's typing. The keys wait until they've finished."; flex-basis: 100%; color: var(--grey); font-size: 12px; }
+
+/* price cells */
+.dk-quote { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+.dk-quote > div { min-width: 0; padding: 8px 10px 9px; background: #0f0c07; }
+.dk-quote span { display: block; color: var(--grey); font-size: 12px; }
+.dk-quote b { display: block; margin: 2px 0 1px; color: var(--white); font: 600 22px/1.15 var(--mono); }
+.dk-quote small { display: block; color: var(--amber-lo); font-size: 12px; }
+.dk-quote .is-you { background: #19130a; box-shadow: inset 0 0 0 1px var(--amber-lo); }
+.dk-quote .is-you b { color: var(--amber-hi); }
+.dk-quote .is-bad { background: #240d09; box-shadow: inset 0 0 0 1px var(--down); }
+.dk-quote .is-bad b { color: var(--down); }
+.dk-coin.is-heads b { color: var(--up); }
+.dk-coin.is-tails b { color: var(--down); }
+
+/* day 1: the whiteboard */
+.dk-wb { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.dk-wb > div { min-width: 0; padding: 8px 10px; border: 1px dashed var(--rule-hi); background: #f3f1ea0d; text-align: center; }
+.dk-wb span { display: block; color: var(--grey); font-size: 12px; }
+.dk-wb b { display: block; margin: 2px 0; color: var(--amber-lo); font: 600 26px/1.1 var(--mono); }
+.dk-wb small { display: block; color: var(--grey); font-size: 11.5px; }
+.dk-wb .is-in { border-style: solid; border-color: var(--amber-lo); }
+.dk-wb .is-in b { color: var(--white); }
+
+/* day 3: parity boards */
+.dk-parhead { display: flex; flex-wrap: wrap; gap: 4px 18px; color: var(--grey); font-size: 13px; }
+.dk-parhead b { color: var(--white); font-weight: 600; }
+.dk-tleft { margin-left: auto; }
+.dk-timer { color: var(--amber-hi) !important; }
+.dk-timer.is-low { color: var(--down) !important; }
+.dk-par { display: grid; gap: 4px; }
+.dk-parrow {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; align-items: center; width: 100%; min-height: 40px; padding: 6px 10px;
+  border: 1px solid var(--rule-hi); border-radius: 4px; background: #120e08; color: var(--white); font: 500 15px/1.2 var(--mono); text-align: right; cursor: pointer;
+}
+.dk-parrow:has(.dk-pad), .dk-parrow.is-head:has(span:nth-child(5)) { grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.5fr); }
+.dk-parrow span:first-child { text-align: left; color: var(--amber); }
+.dk-parrow.is-head { min-height: 0; padding: 0 10px; border: 0; background: none; color: var(--grey); font-size: 12px; cursor: default; }
+.dk-parrow.is-head span:first-child { color: var(--grey); }
+.dk-parrow:hover:not([disabled]):not(.is-head) { border-color: var(--amber); }
+.dk-parrow.is-sel { border-color: var(--key); background: #2a2108; box-shadow: inset 3px 0 0 var(--key); }
+.dk-parrow[disabled] { cursor: default; opacity: .7; }
+.dk-pad { color: var(--amber-hi); font-size: 13px; }
+
+/* charts on the desk */
+.dk-chart { padding: 6px 8px; border: 1px solid var(--rule); background: #0f0c07; }
+.dk-chart .tm-spark { height: 54px; }
+
+/* day 5: bet sizes and the countdown */
+.dk-sizes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.dk-size {
+  min-width: 0; min-height: 42px; padding: 4px 2px; border: 1px solid var(--rule-hi); border-radius: 4px; background: #1a150d;
+  color: var(--amber-hi); font: 600 14px/1.1 var(--mono); cursor: pointer;
+}
+.dk-size:hover:not([disabled]) { border-color: var(--amber); }
+.dk-size.is-on { border-color: var(--key); background: var(--key); color: #1b1400; }
+.dk-size[disabled] { opacity: .45; cursor: default; }
+.dk-count { margin: 0; padding: 8px 12px; border: 1px solid var(--down); background: #240d09; color: var(--white); font: 500 15px/1.3 var(--mono); }
+.dk-count b { color: var(--down); font-size: 26px; }
+
+/* day 8: the order ticket */
+.dk-ticket { display: grid; gap: 0; max-width: 420px; padding: 4px 14px; border: 1px solid var(--rule-hi); background: #f3f1ea; color: #1d1a14; font: 500 14px/1.4 var(--mono); }
+.dk-ticket p { display: flex; justify-content: space-between; gap: 12px; margin: 0; padding: 6px 0; border-bottom: 1px dotted #b8b2a3; }
+.dk-ticket p:last-child { border-bottom: 0; }
+.dk-ticket span { color: #6b6455; }
+.dk-ticket b { text-align: right; }
+.dk-ticket b.down { color: #c0271b !important; }
+.dk-ticket.is-sent { box-shadow: inset 0 0 0 2px #c0271b; animation: dk-shake .4s ease-out; }
+@keyframes dk-shake { 20% { transform: translateX(-5px); } 45% { transform: translateX(4px); } 70% { transform: translateX(-2px); } }
+
+/* what happened */
+.dk-log { margin: 14px 0 0; padding: 0; list-style: none; font-size: 13px; }
+.dk-log:empty { display: none; }
+.dk-log li { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 8px; padding: 3px 0; border-top: 1px dotted var(--rule); color: var(--amber); }
+.dk-log time { color: var(--grey); }
+.dk-log .dk-dim { color: var(--grey); }
+.dk-log .dk-hi span { color: var(--white); }
+.dk-log .dk-inf span { color: var(--amber-hi); }
+.dk-log .dk-up span { color: var(--up); }
+.dk-log .dk-down span { color: var(--down); }
+
+/* the side */
+.dk-note { margin: 8px 0 0; color: var(--grey); font-size: 12px; }
+.dk-days { font-size: 12.5px; }
+.dk-floor { display: grid; gap: 10px; }
+.dk-fm p { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0; font-size: 12.5px; }
+.dk-fm p b { color: var(--amber-hi); font-weight: 500; }
+.dk-fm p span { flex: none; color: var(--white); font-weight: 600; }
+.dk-fm small { display: block; margin-top: 2px; color: var(--grey); font-size: 11.5px; }
+.dk-fmkeys { display: flex; gap: 6px; margin-top: 6px; }
+.dk-fmkeys .tm-key { flex: 1; min-height: 32px; padding: 4px 8px; font-size: 12px; }
+
+/* the slip */
+.dk-slipchart { margin: 0 0 18px; }
+.dk-slipchart p { margin: 0 0 6px; color: #4a5568; font: 400 12.5px/1.4 var(--mono); }
+.dk-slipsvg { display: block; width: 100%; height: auto; max-width: 640px; }
+.dk-zero { stroke: #9aa5b4; stroke-width: 1; stroke-dasharray: 4 4; }
+.dk-you, .dk-jas, .dk-mab { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.dk-you { stroke: var(--navy); stroke-width: 3.5; }
+.dk-jas { stroke: #c0271b; stroke-dasharray: 7 4; }
+.dk-mab { stroke: #2f855a; }
+.dk-you-t, .dk-jas-t, .dk-mab-t { font: 600 14px var(--mono); }
+.dk-you-t { fill: var(--navy); }
+.dk-jas-t { fill: #c0271b; }
+.dk-mab-t { fill: #2f855a; }
+.dk-ax { fill: #5b6573; font: 400 13px var(--mono); text-anchor: middle; }
+
+@media (max-width: 1180px) {
+  .dk-strip b { font-size: 17px; }
+  .dk-quote b { font-size: 19px; }
+}
+@media (max-width: 899px) {
+  .dk-top .tm-bar { display: none; }
+  .dk-top .tm-box__body { padding: 0; }
+  .dk-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); border: 0; }
+  .dk-strip > div { padding: 5px 8px 6px; }
+  .dk-strip b { font-size: 16px; }
+  .dk-strip small { font-size: 11px; }
+  .dk-lede { font-size: 13.5px; }
+  .dk-quote > div { padding: 6px 7px 7px; }
+  .dk-quote b { font-size: 17px; }
+  .dk-quote span, .dk-quote small { font-size: 11px; }
+  .dk-wb b { font-size: 22px; }
+  .dk-parrow { padding: 6px 8px; gap: 4px; font-size: 14px; }
+  .dk-parhead { font-size: 12px; gap: 2px 12px; }
+  .dk-sizes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .dk-size { min-height: 38px; }
+  /* the keys you press most stay on screen while the board scrolls */
+  .dk-keys { position: sticky; bottom: 0; z-index: 3; margin: 0 -12px; padding: 10px 12px 12px; border-top: 1px solid var(--rule-hi); background: var(--panel); box-shadow: 0 -8px 16px rgba(0, 0, 0, .55); }
+  .dk-keys .tm-key { flex-basis: 120px; min-height: 44px; padding: 5px 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dk-ticket.is-sent { animation: none; }
+}

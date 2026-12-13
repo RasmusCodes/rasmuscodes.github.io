@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence and lead-lag tests · FTAI alternative-data terminal · Rasmus Suonio</title>
+<meta name="description" content="Browse the FTAI terminal's 135 lead-lag tests of US fleet data against FTAI's reported results, and its graded evidence rows by segment and grade.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="/play/kit/kit.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header class="g-top">
+  <a class="g-back" href="/projects/ftai-alt-data-terminal/">FTAI alt-data terminal</a>
+  <h1>Evidence and lead-lag tests</h1>
+</header>
+<main class="g-main">
+  <p class="g-lede">The terminal's two halves: a backtest of whether <b>US fleet activity</b> leads FTAI's reported results, and the <b>graded evidence rows</b> behind the research.</p>
+
+  <div class="fx-pick">
+    <div class="fx-group" role="group" aria-label="View">
+      <button class="g-key g-key--sm" type="button" data-v="tests" aria-pressed="true" id="v-tests">Lead-lag tests</button>
+      <button class="g-key g-key--sm g-key--dark" type="button" data-v="rows" aria-pressed="false" id="v-rows">Evidence rows</button>
+    </div>
+    <div class="fx-group" role="group" aria-label="FTAI result tested" id="targets"></div>
+  </div>
+
+  <!-- Lead-lag tests -->
+  <div class="fx-grid" id="tests">
+    <section class="g-panel" aria-labelledby="hm-h">
+      <h2 id="hm-h"><span id="hm-title">Spearman ρ</span><span>year-on-year growth</span></h2>
+      <div class="g-body">
+        <div class="fx-scroll">
+          <table class="fx-heat" id="heat">
+            <caption class="sr-only">Rank correlation of each predictor's year-on-year growth with the chosen FTAI result, by lead in quarters. Use the arrow keys to move between tests.</caption>
+            <thead><tr><th scope="col">Predictor <span>leads by</span></th><th scope="col">0 q</th><th scope="col">1 q</th><th scope="col">2 q</th><th scope="col">3 q</th><th scope="col">4 q</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="fx-key"><span><i class="fx-k fx-k--pos"></i><i class="fx-k fx-k--neg"></i>q &lt; 0.05 after correction, positive or negative ρ</span><span><i class="fx-k fx-k--ns"></i>not significant</span><span><i class="fx-k fx-k--oos"></i>beat persistence out of sample</span></p>
+      </div>
+    </section>
+
+    <section class="g-panel" aria-labelledby="dt-h">
+      <h2 id="dt-h"><span>Selected test</span><span id="dt-sub"></span></h2>
+      <div class="g-body">
+        <p class="fx-what" id="dt-what"></p>
+        <div class="g-stats fx-stats">
+          <div class="g-stat"><span>Spearman ρ</span><b id="st-rho">0</b></div>
+          <div class="g-stat"><span>Quarters</span><b id="st-n">0</b></div>
+          <div class="g-stat"><span>BH q</span><b id="st-q">0</b></div>
+          <div class="g-stat"><span>Out-of-sample R²</span><b id="st-oos">0</b></div>
+        </div>
+        <p class="fx-verdict" id="dt-verdict" aria-live="polite"></p>
+        <p class="fx-src" id="dt-src"></p>
+        <p class="fx-sum" id="dt-sum"></p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Evidence rows -->
+  <div class="fx-grid fx-grid--rows" id="rows" hidden>
+    <section class="g-panel" aria-labelledby="seg-h">
+      <h2 id="seg-h"><span>Segments</span><span>grade mix</span></h2>
+      <div class="g-body">
+        <ul class="fx-segs" id="segs"></ul>
+        <div class="fx-grades" role="group" aria-label="Grades shown" id="grades"></div>
+        <div class="fx-search"><label for="q">Search the descriptions</label><input type="search" id="q" placeholder="e.g. Mod-1, ERCOT, CFM56" autocomplete="off"></div>
+      </div>
+    </section>
+
+    <section class="g-panel" aria-labelledby="tb-h">
+      <h2 id="tb-h"><span id="tb-title">Evidence rows</span><span id="tb-sub"></span></h2>
+      <div class="g-body">
+        <div class="fx-scroll fx-cq">
+          <!-- Explicit table roles: narrow screens restyle the rows as blocks, which some browsers treat as dropping table semantics. -->
+          <table class="fx-rows" role="table">
+            <caption class="sr-only">Evidence rows matching the filters, newest first</caption>
+            <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Date</th><th scope="col" role="columnheader">What it covers</th><th scope="col" role="columnheader">Source</th><th scope="col" role="columnheader">Grade</th><th scope="col" role="columnheader">Check</th></tr></thead>
+            <tbody id="tb" role="rowgroup"></tbody>
+          </table>
+        </div>
+        <div class="fx-pager">
+          <button class="g-key g-key--sm g-key--dark" type="button" id="prev">Previous 8</button>
+          <span id="pg" aria-live="polite"></span>
+          <button class="g-key g-key--sm g-key--dark" type="button" id="next">Next 8</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <p class="fx-source" id="foot"></p>
+</main>
+<script src="/play/kit/kit.js"></script>
+<script src="data.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>
