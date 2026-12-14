@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prediction-market probability engine: combining evidence without counting it twice · Rasmus Suonio</title>
-<meta name="description" content="A forecasting engine that aggregates correlated sources with Bayes’ rule, compares the result with Kalshi prices after fees, and keeps a tamper-evident record of its own forecasts - every algorithm derived and built from scratch, and tested in four pre-registered studies.">
+<meta name="description" content="A forecasting engine that aggregates correlated sources with Bayes’ rule, compares the result with Kalshi prices after fees, and keeps a tamper-evident record of its own forecasts - every algorithm derived and built from scratch, and tested in five pre-registered studies.">
 <meta name="author" content="Rasmus Suonio">
 <link rel="canonical" href="https://rasmuscodes.github.io/projects/probability-engine/"><meta property="og:site_name" content="Rasmus Suonio">
 <meta property="og:title" content="Prediction-market probability engine: combining evidence without counting it twice">
-<meta property="og:description" content="A forecasting engine that aggregates correlated sources with Bayes’ rule, compares the result with Kalshi prices after fees, and keeps a tamper-evident record of its own forecasts - every algorithm derived and built from scratch, and tested in four pre-registered studies.">
+<meta property="og:description" content="A forecasting engine that aggregates correlated sources with Bayes’ rule, compares the result with Kalshi prices after fees, and keeps a tamper-evident record of its own forecasts - every algorithm derived and built from scratch, and tested in five pre-registered studies.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://rasmuscodes.github.io/projects/probability-engine/"><meta property="og:image" content="https://rasmuscodes.github.io/media/probability-engine/cover.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000">
@@ -49,12 +49,12 @@
 <div class="doc-paper">
   <div class="doc-band"><div class="tm-wrap doc-band__inner">
     <span><b>Rasmus Suonio</b>, project tear sheet</span>
-    <span><time datetime="2026-12-03">3 December 2026</time>, 4 min read</span>
+    <span><time datetime="2026-12-03">3 December 2026</time>, 5 min read</span>
   </div></div>
   <article class="doc">
     <header class="doc-head">
       <h1>Prediction-market probability engine: combining evidence without counting it twice</h1>
-<p class="doc-sub">A forecasting engine that aggregates correlated sources with Bayes’ rule, compares the result with Kalshi prices after fees, and keeps a tamper-evident record of its own forecasts - every algorithm derived and built from scratch, and tested in four pre-registered studies.</p>      <div class="doc-by">
+<p class="doc-sub">A forecasting engine that aggregates correlated sources with Bayes’ rule, compares the result with Kalshi prices after fees, and keeps a tamper-evident record of its own forecasts - every algorithm derived and built from scratch, and tested in five pre-registered studies.</p>      <div class="doc-by">
         <a href="/about/">Rasmus Suonio</a>
         <a href="/projects/">Projects</a>
         <div class="share" role="group" aria-label="Share" data-share="https://rasmuscodes.github.io/projects/probability-engine/" data-title="Prediction-market probability engine: combining evidence without counting it twice">
@@ -80,10 +80,10 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <div id="pe-terminal" class="pe-terminal" data-base="/apps/probability-engine/"><p class="pe-loading">Loading the terminal...</p></div>
 <script src="/apps/probability-engine/pmpe.js?v=20261208a"></script>
-<script src="/apps/probability-engine/data/terminal_data.js?v=20261208a"></script>
+<script src="/apps/probability-engine/data/terminal_data.js?v=20261213a"></script>
 <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script src="/apps/probability-engine/terminal.js?v=20261208a"></script>
+<script src="/apps/probability-engine/terminal.js?v=20261213a"></script>
 <h2 id="what-i-found">What I found <a class="header-anchor" href="#what-i-found">#</a></h2>
 <p>I wrote down every question, data split and hypothesis and pushed it to GitHub before loading any outcome data, then scored each test window once.</p>
 <div class="table-wrap"><table>
@@ -104,7 +104,7 @@
 </tr>
 <tr>
 <td>How much information is already in market prices?</td>
-<td>For US macro releases, everything the public nowcasts carry. On 948 Kalshi markets for CPI, GDP, payrolls and unemployment, the price 24 hours before close had a log loss of 0.409 against 0.510 for a model built from the Cleveland Fed and Atlanta Fed nowcasts, and the model added nothing beyond the price. Prices had resolved most of the uncertainty a week before the release.</td>
+<td>For US macro releases, everything the public nowcasts carry. On 948 Kalshi markets for CPI, GDP, payrolls and unemployment, the price 24 hours before close had a log loss of 0.409 against 0.510 for a model built from the Cleveland Fed and Atlanta Fed nowcasts, and the model added nothing beyond the price. Prices had resolved most of the uncertainty a week before the release. A second venue tells the same story: on 281 matched propositions about the same CPI, unemployment, Fed and payroll numbers, Kalshi and Polymarket prices had a correlation of 0.989, with log loss 0.366 for Kalshi and 0.377 for Polymarket. The pre-registered test did find extra information in Kalshi’s price, but it comes from 10 pairs that the venues settled differently, nine of them releases disrupted by the 2025 government shutdown; without them it disappears. The first run of this comparison read settlement prices by mistake; it is kept, marked invalid, and was run again.</td>
 </tr>
 <tr>
 <td>Can base rates improve calibration?</td>
@@ -119,16 +119,16 @@
 <h2 id="the-live-ledger">The live ledger <a class="header-anchor" href="#the-live-ledger">#</a></h2>
 <p>The engine records real forward forecasts, each stored next to the Kalshi quote seen at the same moment. Every record carries the hash of the one before it, so changing an old forecast breaks the chain, and each version of the ledger is dated by its commit to the public repository. The first 33 forecasts, for the November 2026 payrolls and unemployment-rate markets, settled on 4 December. On the 25 with a two-sided quote, the market’s Brier score was 0.291 against 0.303 for the model, in line with the study. That is one release day, so it is a running record rather than a test. A scheduled job checks for new markets and settlements every day, and the terminal above loads the current ledger from GitHub and recomputes every hash in your browser. Nothing is traded.</p>
 <h2 id="data">Data <a class="header-anchor" href="#data">#</a></h2>
-<p>The recession study uses public data: NBER business-cycle dates, the Philadelphia Fed’s Survey of Professional Forecasters, the New York Fed’s yield-curve file and FRED. The market studies use Kalshi’s public market data, about 16,000 requests covering settled markets in seven forecasting domains. The earnings study uses I/B/E/S consensus forecasts and actuals through WRDS. That dataset is licensed, so the repository and this page carry only aggregated results; Kalshi price histories are not redistributed either. Every downloaded file is stored with its URL, retrieval time and SHA-256, and every result records the hashes of its inputs and the code commit that produced it.</p>
+<p>The recession study uses public data: NBER business-cycle dates, the Philadelphia Fed’s Survey of Professional Forecasters, the New York Fed’s yield-curve file and FRED. The market studies use Kalshi’s public market data, about 16,000 requests covering settled markets in seven forecasting domains, and the venue comparison adds Polymarket’s public market and price-history data for the same macro releases. The earnings study uses I/B/E/S consensus forecasts and actuals through WRDS. That dataset is licensed, so the repository and this page carry only aggregated results; Kalshi price histories are not redistributed either. Every downloaded file is stored with its URL, retrieval time and SHA-256, and every result records the hashes of its inputs and the code commit that produced it.</p>
 <h2 id="how-it-is-built">How it is built <a class="header-anchor" href="#how-it-is-built">#</a></h2>
-<p>The <code>pmpe</code> Python package has a core of from-scratch mathematics (special functions, conjugate updating and empirical Bayes, Bayesian networks with variable elimination and d-separation, Markov chains, Monte Carlo with variance reduction and Gaussian-copula correlated events, proper scoring rules with the exact Murphy decomposition, calibration maps, information theory and Kelly sizing). Around it sit a market layer with Kalshi’s fee schedule and rounding-aware settlement rules, the forecast ledger, the studies, a command-line tool and an HTTP API. There are 77 Python tests, continuous integration on GitHub, and the browser engine matches the Python code on 61 reference values. The project describes itself in machine-readable files that my research terminal and experiment registry read.</p>
+<p>The <code>pmpe</code> Python package has a core of from-scratch mathematics (special functions, conjugate updating and empirical Bayes, Bayesian networks with variable elimination and d-separation, Markov chains, Monte Carlo with variance reduction and Gaussian-copula correlated events, proper scoring rules with the exact Murphy decomposition, calibration maps, information theory and Kelly sizing). Around it sit a market layer with Kalshi’s and Polymarket’s fee schedules and rounding-aware settlement rules, the forecast ledger, the studies, a command-line tool and an HTTP API. There are 117 Python tests, continuous integration on GitHub, and the browser engine matches the Python code on 61 reference values. The project describes itself in machine-readable files that my research terminal and experiment registry read.</p>
 <h2 id="limits">Limits <a class="header-anchor" href="#limits">#</a></h2>
 <ul>
 <li>Recession evidence is thin: 14 recession quarters out of sample.</li>
 <li>Market prices are taken from hourly data at one decision time, and executable size beyond the displayed depth is not modelled.</li>
 <li>The earnings study covers S&amp;P 500 companies and uses the last monthly consensus snapshot before each announcement.</li>
 <li>M&amp;A, regulatory, product-launch and political markets are covered by the engine and a descriptive study of how prices sharpen, but not by an outcome-level forecasting test.</li>
-<li>Market prices come from Kalshi only, and evidence enters as source probabilities or items typed in by hand; there is no news feed.</li>
+<li>Market prices come from Kalshi and, for the venue comparison, Polymarket; both are midpoints, not executable prices with size. Evidence enters as source probabilities or items typed in by hand; there is no news feed.</li>
 </ul>
 
     </div>
