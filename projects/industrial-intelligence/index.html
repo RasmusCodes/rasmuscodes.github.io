@@ -82,7 +82,7 @@
 
     <div class="prose">
 <p>Industrial Intelligence is a platform that tracks physical economic activity (factory orders, planned power plants, electricity demand, the capital spending of the companies’ customers, construction registrations, utility tenders) and asks whether it tells you an industrial company’s revenue and margins before the company reports them. It covers 17 US-listed equipment makers and contractors, among them Caterpillar, Vertiv, Eaton, GE Vernova, Quanta and the three big chip-tool makers, and maps ABB, Siemens Energy and Schneider Electric without modelling them.</p>
-<p>The <a href="/apps/industrial-intelligence/">interactive dashboard</a> lets you pick a company and inspect its segments, its mapped indicators against reported revenue, a forecast you can change, its historical forecast errors and a dated timeline of contracts, projects and announcements. Its data, forecasts and timeline refresh every week; the tests below are fixed as run on 23 November 2026, and re-running them from the stored data reproduces every table and figure.</p>
+<p>The <a href="/apps/industrial-intelligence/">interactive dashboard</a> lets you pick a company and inspect its segments, its mapped indicators against reported revenue, a forecast you can change, its historical forecast errors and a dated timeline of contracts, projects and announcements. Its data, forecasts and timeline refresh every week. The tests below are fixed as run on 23 November 2026; re-running them on the data cached at the time reproduced every table and figure exactly.</p>
 <h2 id="how-it-works">How it works <a class="header-anchor" href="#how-it-works">#</a></h2>
 <ul>
 <li><strong>Sources.</strong> Eighteen sources were probed and ranked by availability, reliability and economic relevance; twelve public ones are used: SEC filings (financials, 879 XBRL documents with segment data, 1,055 press releases), Census factory orders and construction spending with every published vintage, EIA’s monthly power-plant inventory since 2015, hourly grid demand, three grid operators’ interconnection queues, Texas data center registrations, EU utility tenders, job postings and trade flows. Where a site’s robots.txt or terms said no (the BLS API, ERCOT), or a source sits behind a login, it is listed as not used.</li>
@@ -114,7 +114,7 @@
 <ul>
 <li>No consensus estimates are licensed, so “surprise” means surprise against a statistical baseline, not against the market.</li>
 <li>Some series exist only as revised history (Census data center construction, grid load); for them the backtest assumes a publication lag and cannot replay revisions.</li>
-<li>UN Comtrade’s anonymous quota cut the trade series short, satellite data need accounts the project does not have, and companies outside the SEC’s quarterly XBRL (ABB, Siemens Energy, Schneider) are mapped but not modelled.</li>
+<li>UN Comtrade’s anonymous quota cut the study’s trade series short (the weekly refresh is filling them in), satellite data need accounts the project does not have, and companies outside the SEC’s quarterly XBRL (ABB, Siemens Energy, Schneider) are mapped but not modelled.</li>
 <li>17 companies and about 40 quarters each is a small sample: company-level results are noisy.</li>
 </ul>
 <h2 id="how-its-built">How it’s built <a class="header-anchor" href="#how-its-built">#</a></h2>
