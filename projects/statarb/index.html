@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Statistical arbitrage on the S&amp;P 500: what survives costs · Rasmus Suonio</title>
-<meta name="description" content="A point-in-time research platform for pairs trading, momentum and fundamental signals in S&amp;P 500 stocks, with fourteen research notes, most of them pre-registered.">
+<meta name="description" content="A point-in-time research platform for pairs trading, momentum, quality and value in S&amp;P 500 stocks, on free data since 1996 and CRSP data since 1963, with twenty-two research notes, twenty of them pre-registered.">
 <meta name="author" content="Rasmus Suonio">
 <link rel="canonical" href="https://rasmuscodes.github.io/projects/statarb/"><meta property="og:site_name" content="Rasmus Suonio">
 <meta property="og:title" content="Statistical arbitrage on the S&amp;P 500: what survives costs">
-<meta property="og:description" content="A point-in-time research platform for pairs trading, momentum and fundamental signals in S&amp;P 500 stocks, with fourteen research notes, most of them pre-registered.">
+<meta property="og:description" content="A point-in-time research platform for pairs trading, momentum, quality and value in S&amp;P 500 stocks, on free data since 1996 and CRSP data since 1963, with twenty-two research notes, twenty of them pre-registered.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://rasmuscodes.github.io/projects/statarb/"><meta property="og:image" content="https://rasmuscodes.github.io/media/statarb/cover.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000">
@@ -49,12 +49,12 @@
 <div class="doc-paper">
   <div class="doc-band"><div class="tm-wrap doc-band__inner">
     <span><b>Rasmus Suonio</b>, project tear sheet</span>
-    <span><time datetime="2026-11-19">19 November 2026</time>, 3 min read</span>
+    <span><time datetime="2026-11-19">19 November 2026</time>, 5 min read</span>
   </div></div>
   <article class="doc">
     <header class="doc-head">
       <h1>Statistical arbitrage on the S&amp;P 500: what survives costs</h1>
-<p class="doc-sub">A point-in-time research platform for pairs trading, momentum and fundamental signals in S&amp;P 500 stocks, with fourteen research notes, most of them pre-registered.</p>      <div class="doc-by">
+<p class="doc-sub">A point-in-time research platform for pairs trading, momentum, quality and value in S&amp;P 500 stocks, on free data since 1996 and CRSP data since 1963, with twenty-two research notes, twenty of them pre-registered.</p>      <div class="doc-by">
         <a href="/about/">Rasmus Suonio</a>
         <a href="/projects/">Projects</a>
         <div class="share" role="group" aria-label="Share" data-share="https://rasmuscodes.github.io/projects/statarb/" data-title="Statistical arbitrage on the S&amp;P 500: what survives costs">
@@ -67,8 +67,8 @@
     </header>
 
 <aside class="doc-key" aria-label="Project summary">
-  <div class="doc-key__rating"><span>STAT, Since Nov 2026</span><span class="doc-key__stamp doc-key__stamp--live">Live</span></div>
-<dl><div><dt>Research notes</dt><dd class="is-text">14, twelve pre-registered</dd></div><div><dt>Cointegration pairs, 2016–26</dt><dd class="is-text">−1.4% a year net</dd></div><div><dt>Capped quality book</dt><dd class="is-text">Alpha +4.3% a year (t 2.4)</dd></div><div><dt>Same book without six mega-caps</dt><dd class="is-text">Alpha t 1.1, like equal weights</dd></div></dl><ul class="doc-key__stack"><li>Python</li><li>pandas</li><li>NumPy</li><li>cvxpy</li><li>JavaScript</li></ul></aside>
+  <div class="doc-key__rating"><span>STAT, Nov–Dec 2026</span><span class="doc-key__stamp doc-key__stamp--done">Done</span></div>
+<dl><div><dt>Research notes</dt><dd class="is-text">22, twenty pre-registered</dd></div><div><dt>Cointegration pairs, 2016–26</dt><dd class="is-text">−1.4% a year net</dd></div><div><dt>Quality within sectors, 1963–2010</dt><dd class="is-text">Alpha +3.2% a year (t 3.6)</dd></div><div><dt>Value, quality and momentum after costs</dt><dd class="is-text">Net Sharpe 0.23, 1993–2024</dd></div></dl><ul class="doc-key__stack"><li>Python</li><li>pandas</li><li>NumPy</li><li>cvxpy</li><li>JavaScript</li></ul></aside>
     <section class="doc-demo" aria-labelledby="demo-title">
       <div class="doc-demo__bar">
         <h2 id="demo-title">Where the edge goes</h2>
@@ -81,14 +81,14 @@
 
 
     <div class="prose">
-<p>statarb is a research library for market-neutral US equity strategies, built in layers so that every strategy family shares the same point-in-time data, cost model and evaluation code. The universe is the S&amp;P 500 as it stood on each date since 1996, rebuilt from free data. Fourteen research notes so far ask which classic ideas survive realistic costs. Twelve are pre-registered: the hypothesis, data and test are fixed in writing before the test is run.</p>
+<p>statarb is a research library for market-neutral US equity strategies, built in layers so that every strategy family shares the same point-in-time data, cost model and evaluation code. The universe is the S&amp;P 500 as it stood on each date: rebuilt from free data since 1996 for the first fifteen notes, and from CRSP and Compustat since 1963 for the last seven. Twenty-two research notes ask which classic ideas survive realistic costs. Twenty are pre-registered: the hypothesis, data and test are fixed in writing before the test is run.</p>
 <h2 id="how-it-works">How it works <a class="header-anchor" href="#how-it-works">#</a></h2>
 <ul>
-<li><strong>Point-in-time data.</strong> Historical index membership, Yahoo prices, fundamentals parsed from SEC XBRL filings as of their filing dates, and factor returns from Ken French’s library. A security master resolves renamed and recycled tickers, and each manual fix is backed by evidence.</li>
+<li><strong>Point-in-time data.</strong> Historical index membership, Yahoo prices, fundamentals parsed from SEC XBRL filings as of their filing dates, and factor returns from Ken French’s library. A security master resolves renamed and recycled tickers, and each manual fix is backed by evidence. From note 16 on, CRSP prices with delisting returns and Compustat fundamentals cover every S&amp;P 500 member since 1962, read through the same file layout, so every engine runs on both.</li>
 <li><strong>Costs.</strong> Fees, a half-spread estimated from daily prices, square-root market impact and borrow, with trades executed on the next trading day.</li>
 <li><strong>Engines.</strong> A pairs backtester (correlation, distance and cointegration selection; static and Kalman-filter hedges), cross-sectional signal books, and a cost-aware portfolio optimiser with exposure, factor, sector, turnover and liquidity constraints.</li>
 <li><strong>Statistics.</strong> Newey–West t-statistics, factor regressions and bootstrap Sharpe tests, with results reported net of costs.</li>
-<li><strong>A local dashboard</strong> re-prices 49 books from the saved runs, so its numbers match the notes’.</li>
+<li><strong>A local dashboard</strong> re-prices 65 books from the saved runs, the CRSP ones back to 1963, so its numbers match the notes’.</li>
 </ul>
 <h2 id="what-i-found">What I found <a class="header-anchor" href="#what-i-found">#</a></h2>
 <div class="table-wrap"><table>
@@ -123,20 +123,48 @@
 <td>Quality with capped value weights</td>
 <td>Five-factor alpha +4.3% a year (t = 2.4); +5.4% a year net</td>
 </tr>
+<tr>
+<td>The same book, neutral to sectors</td>
+<td>Alpha falls to +1.7% a year (t = 1.0): more than half of it was sector bets</td>
+</tr>
+<tr>
+<td>Quality within sectors, 1963–2010 (CRSP)</td>
+<td>Five-factor alpha +3.2% a year (t = 3.6), positive in every era, but only +1.1% a year before costs</td>
+</tr>
+<tr>
+<td>Value, quality and momentum, a third each, 1963–2024</td>
+<td>Gross Sharpe 0.80 against 0.50 for half value, half quality (p = 0.07); worst drawdown −12%</td>
+</tr>
+<tr>
+<td>The same mix after costs, 1993–2024</td>
+<td>Run as one netted book: net Sharpe 0.23 (t = 1.3) at $100M. Quality alone: 0.34</td>
+</tr>
+<tr>
+<td>A buy/hold buffer on the quality book</td>
+<td>Trading falls 42%; net Sharpe stays positive at $20B, but the gain at $1B (0.30 against 0.25) is too small to confirm</td>
+</tr>
 </tbody>
 </table></div>
-<p><strong>Quality is where the return is, and it is mostly a factor and mega-cap story.</strong> A quality (profitability) book held neutral to style factors and sectors lost 0.5% a year net: the quality books’ returns were factor tilts, not stock selection. The book that passed its pre-registered test is a long-short quality book with value weights, capped at 5% of a leg per company. Its alpha is measured after market, size, value, investment and momentum factors, and it earns a Sharpe ratio of 0.59 after costs. But alpha rises with concentration, from +1.7% a year with equal weights to +5.7% uncapped. Most of it came in 2021–2026 (+9.4% a year), and without Apple, Microsoft, Nvidia, Alphabet, Amazon and Meta the capped book does no better than equal weights (an exploratory check). Fifteen years of data cannot separate a lasting premium from the 2020s’ mega-cap run.</p>
+<p><strong>Quality is where the return is, and on free data it is mostly a factor and mega-cap story.</strong> A quality (profitability) book held neutral to style factors and sectors lost 0.3% a year net: the quality books’ returns were factor tilts, not stock selection. The book that passed its pre-registered test is a long-short quality book with value weights, capped at 5% of a leg per company. Its alpha is measured after market, size, value, investment and momentum factors, and it earns a Sharpe ratio of 0.59 after costs. But alpha rises with concentration, from +1.7% a year with equal weights to +5.7% uncapped. Most of it came in 2021–2026 (+9.4% a year), and without Apple, Microsoft, Nvidia, Alphabet, Amazon and Meta the capped book does no better than equal weights (an exploratory check). Fifteen years of data cannot separate a lasting premium from the 2020s’ mega-cap run.</p>
 <figure class="figure"><img loading="lazy" decoding="async" src="/media/statarb/capped_quality.png" alt="Cumulative returns of quality books from equal weights to uncapped value weights, 2011–2026, and their five-factor alphas with 95% intervals" /><figcaption>Cumulative returns of quality books from equal weights to uncapped value weights, 2011–2026, and their five-factor alphas with 95% intervals</figcaption></figure>
-<p><strong>A data error, caught.</strong> Share counts in some SEC filings are 1,000 to 1,000,000 times too large (77 stock-months), which made single stocks whole legs of a value-weighted book in a first run. Market caps are now screened before any value weighting, and the first run’s tables are kept for the record.</p>
+<h2 id="62-years-of-crsp-data">62 years of CRSP data <a class="header-anchor" href="#62-years-of-crsp-data">#</a></h2>
+<p>To get past that limit, the last seven notes rebuild the S&amp;P 500 from CRSP and Compustat back to 1962, delisted companies included, and test the styles within sectors.</p>
+<ul>
+<li><strong>Quality is real, and it is a hedge.</strong> Within sectors, large-cap quality has a five-factor alpha of +3.2% a year over 1963–2010 (t = 3.6), positive in every era. Its raw return was only +1.1% a year: quality stocks are short value, and value paid in those decades.</li>
+<li><strong>The styles diversify; timing them doesn’t.</strong> Value, quality and momentum held a third each had a gross Sharpe of 0.80 over 1963–2024, with a worst drawdown of −12%. Dropping a style after a losing decade made it worse: 0.57 against 0.74.</li>
+<li><strong>Most of it came before the mid-2000s.</strong> After publication, value and momentum earned close to nothing. Quality is the exception: +4.6% a year after 2013, against +1.2% before, and without each month’s 10 largest companies it still earned +3.2% a year in 2011–2024.</li>
+<li><strong>Costs decide.</strong> Run as one netted book, the three-style mix barely covered its costs after 1993 and lost money in 2011–2024. Quality alone did better. A buy/hold buffer cuts its trading by 42% and lets it grow to billions.</li>
+</ul>
+<p><strong>Data errors, caught and kept on record.</strong> Share counts in some SEC filings are 1,000 to 1,000,000 times too large (77 stock-months), which made single stocks whole legs of a value-weighted book in a first run; market caps are now screened before any value weighting. Two more surfaced in later checks: the daily CRSP panel had booked monthly delisting returns and understated dollar volume, and in the free data an old sector map had labelled 87 companies, such as railroads, airlines and hotels, as finance. Every affected note was re-run with a dated addendum, and no verdict changed. The first runs’ tables are kept.</p>
 <h2 id="limits">Limits <a class="header-anchor" href="#limits">#</a></h2>
 <ul>
-<li>Free data has a survivorship hole: delisted companies have no Yahoo prices. Coverage of index members runs from 38% in 1996 to 99% in 2026, and measured pair stability is biased upwards.</li>
-<li>SEC XBRL filings start in 2009–2011, so the fundamental tests cover only about fifteen years, too few to resolve small Sharpe differences.</li>
-<li>Industry codes are today’s, a slight look-ahead.</li>
-<li>A CRSP adapter writes the same files, but it is untested until a WRDS connection is available.</li>
+<li>Free data has a survivorship hole: delisted companies have no Yahoo prices. Coverage of index members runs from 38% in 1996 to 99% in 2026, and measured pair stability is biased upwards. The CRSP notes don’t have this hole.</li>
+<li>On free data, SEC XBRL filings start in 2009–2011, so notes 11–15 cover only about fifteen years, too few to resolve small Sharpe differences. Their industry codes are today’s, a slight look-ahead; the CRSP notes use the codes of the time.</li>
+<li>Trading costs before the 1990s were well above my cost models’ levels, so net results start in 1993; the earlier decades report gross returns and break-even costs.</li>
+<li>The CRSP universe is the S&amp;P 500 only. Whether quality holds in smaller stocks is untested.</li>
 </ul>
 <h2 id="how-its-built">How it’s built <a class="header-anchor" href="#how-its-built">#</a></h2>
-<p>A Python package built on pandas, NumPy and cvxpy, with every raw download cached so that reruns are offline, and long runs checkpointed so they can resume. The dashboard is a standard-library server with plain HTML, CSS and its own SVG charts.</p>
+<p>A Python package built on pandas, NumPy and cvxpy, with every raw download cached so that reruns are offline, and long runs checkpointed so they can resume. The dashboard is a standard-library server with plain HTML, CSS and its own SVG charts. The CRSP and Compustat data stay on my machine and are not redistributed.</p>
 
     </div>
 
