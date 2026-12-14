@@ -536,7 +536,8 @@ async function renderFairValue(panel) {
   const names = Object.keys(S);
   const fs = (D.summary.forecast_scores || []);
   const g = (v, h, c) => (fs.find((r) => r.variant === v && r.h === h) || {})[c];
-  const dRw = g("all channels", 13, "crps_diff_vs_rw"), pRw = g("all channels", 13, "p_value");
+  // verdicts use the Holm-adjusted p-value (every variant and horizon against the random walk), as the answer does
+  const dRw = g("all channels", 13, "crps_diff_vs_rw"), pRw = g("all channels", 13, "p_value_holm");
   const verdict = dRw > 0 && pRw < 0.05 ? "the mean reversion it assumes did not show up in that period"
     : dRw < 0 && pRw < 0.05 ? "better than the random walk, though no investment edge follows from that alone"
       : "not significantly different from the random walk";
@@ -546,7 +547,7 @@ async function renderFairValue(panel) {
     sales and earnings anchors at the company's own trailing median multiples, from revenue and net income as first
     filed with the SEC). It is not intrinsic value and not a price target. Out of sample (2019-2026, 53 large caps)
     this model's 13-week price forecasts scored a CRPS of ${num(g("all channels", 13, "crps"), 4)} against
-    ${num(g("random walk", 13, "crps"), 4)} for a random walk (DM p ${num(pRw, 3)}), and its 52-week 90% intervals
+    ${num(g("random walk", 13, "crps"), 4)} for a random walk (DM p ${num(pRw, 3)} after a Holm correction), and its 52-week 90% intervals
     covered ${pct(g("all channels", 52, "coverage90"), 0)}: ${verdict}. Use the posterior as a disciplined summary of
     what the channels say, not as a forecast.</div>
     <div class="mpf-row" style="margin:8px 0"><label for="fv-sel" class="mpf-muted">Company</label>
