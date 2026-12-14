@@ -1,8 +1,8 @@
 // Credit & capital-structure lab: interactive demo. Mounts into <div id="credit-lab" class="clab">.
-import * as E from "./lab-engine.js?v=8e802c0b55";
+import * as E from "./lab-engine.js?v=0c6c2b51bf";
 
 const root = document.getElementById("credit-lab");
-const DATA_URL = new URL("./data/cases.json?v=8e802c0b55", import.meta.url);
+const DATA_URL = new URL("./data/cases.json?v=0c6c2b51bf", import.meta.url);
 const REPO = "https://github.com/RasmusCodes/credit-capital-structure-lab";
 const GROUP_VAR = { Priority: "--t-priority", Secured: "--t-secured", "Senior unsecured": "--t-senior",
   Subordinated: "--t-sub", Preferred: "--t-pref", Equity: "--t-equity", Other: "--t-sub" };
