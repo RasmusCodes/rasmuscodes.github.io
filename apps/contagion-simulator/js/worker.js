@@ -1,7 +1,7 @@
 // Module worker: runs Monte Carlo off the main thread so the page stays responsive.
 // Receives prepared engine inputs (typed arrays survive structured cloning), so the main thread can apply an
 // intervention first and the worker simulates exactly what it is given.
-import { runMonteCarlo } from "./montecarlo.js?v=2484f2ac4c";
+import { runMonteCarlo } from "./montecarlo.js?v=3048ec1dca";
 
 self.onmessage = (ev) => {
   const { id, inp, params, cfg, meta, baseShock } = ev.data;

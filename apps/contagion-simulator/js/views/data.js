@@ -1,5 +1,5 @@
 // @ts-check
-import { VERIFICATION_LABEL, clear, fmt, h, table, verificationBadge } from "../ui.js?v=2484f2ac4c";
+import { VERIFICATION_LABEL, clear, fmt, h, table, verificationBadge } from "../ui.js?v=3048ec1dca";
 
 const REPO = "https://github.com/RasmusCodes/financial-contagion-simulator";
 const VER_TEXT = {

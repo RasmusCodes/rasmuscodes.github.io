@@ -4,8 +4,8 @@
  * src/fcsim/simulate/portable.py: same generator, same draw order (global factor, sector factors, one
  * idiosyncratic normal per node, path by path), same thresholds (AS241).
  */
-import { emptyShock, runEngine } from "./engine.js?v=2484f2ac4c";
-import { Xoshiro128, ppnd16 } from "./rng.js?v=2484f2ac4c";
+import { emptyShock, runEngine } from "./engine.js?v=3048ec1dca";
+import { Xoshiro128, ppnd16 } from "./rng.js?v=3048ec1dca";
 
 /** Per-agent PD, asset volatility and sector index from the agents' node records (mirrors mc_meta_from_payload). */
 export function metaFromAgents(agents) {

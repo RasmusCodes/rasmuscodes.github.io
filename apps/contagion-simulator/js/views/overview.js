@@ -1,5 +1,5 @@
 // @ts-check
-import { clear, fmt, h, tile } from "../ui.js?v=2484f2ac4c";
+import { clear, fmt, h, tile } from "../ui.js?v=3048ec1dca";
 
 /** Landing tab: what this is, the headline results (read from research.json), and ways in. */
 export function overviewView(panel, store) {

@@ -1,8 +1,8 @@
 // @ts-check
-import { barChart } from "../charts.js?v=2484f2ac4c";
-import { CHANNELS, SHOCK_TYPES, applyShocks, defaultParams, runEngine, systemSummary } from "../engine.js?v=2484f2ac4c";
-import { GraphView } from "../graph.js?v=2484f2ac4c";
-import { clear, download, fmt, h, seg, slider, table, tile, toCSV } from "../ui.js?v=2484f2ac4c";
+import { barChart } from "../charts.js?v=3048ec1dca";
+import { CHANNELS, SHOCK_TYPES, applyShocks, defaultParams, runEngine, systemSummary } from "../engine.js?v=3048ec1dca";
+import { GraphView } from "../graph.js?v=3048ec1dca";
+import { clear, download, fmt, h, seg, slider, table, tile, toCSV } from "../ui.js?v=3048ec1dca";
 
 const TYPE_LABEL = { bank_failure: "Bank failure", corporate_bankruptcy: "Corporate bankruptcy",
   supplier_disruption: "Supplier disruption", liquidity_shock: "Liquidity shock", interest_rate_shock: "Interest-rate shock",

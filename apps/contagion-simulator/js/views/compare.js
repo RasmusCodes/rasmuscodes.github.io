@@ -1,9 +1,9 @@
 // @ts-check
-import { barChart } from "../charts.js?v=2484f2ac4c";
-import { INTERVENTIONS, applyIntervention, applyShocks, runEngine, systemSummary, systemicImportance } from "../engine.js?v=2484f2ac4c";
-import { pairedDifference, summarize } from "../montecarlo.js?v=2484f2ac4c";
-import { clear, fmt, h, slider, table, tile } from "../ui.js?v=2484f2ac4c";
-import { mcRun } from "./montecarlo.js?v=2484f2ac4c";
+import { barChart } from "../charts.js?v=3048ec1dca";
+import { INTERVENTIONS, applyIntervention, applyShocks, runEngine, systemSummary, systemicImportance } from "../engine.js?v=3048ec1dca";
+import { pairedDifference, summarize } from "../montecarlo.js?v=3048ec1dca";
+import { clear, fmt, h, slider, table, tile } from "../ui.js?v=3048ec1dca";
+import { mcRun } from "./montecarlo.js?v=3048ec1dca";
 
 const LABEL = { capital_uniform: "Uniform capital increase", capital_targeted: "Capital targeted at the most systemic",
   exposure_cap: "Large-exposure cap", compression: "Portfolio compression (netting)", liquidity_backstop: "Lender of last resort",

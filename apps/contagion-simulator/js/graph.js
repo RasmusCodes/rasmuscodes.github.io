@@ -6,7 +6,7 @@
  * one-hue sequential ramp for equity loss in "state" mode, with defaulted nodes drawn in the critical status
  * colour AND marked with a cross (never colour alone).
  */
-import { esc, fmt, makeTip } from "./ui.js?v=2484f2ac4c";
+import { esc, fmt, makeTip } from "./ui.js?v=3048ec1dca";
 
 const SHAPES = { bank: "square", nonbank_financial: "diamond", company: "circle", fund: "triangle",
   government: "hexagon", asset_class: "ring", industry: "circle" };

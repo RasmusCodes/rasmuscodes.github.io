@@ -1,6 +1,6 @@
 // @ts-check
-import { barChart, hbarChart, lineChart, seriesColor } from "../charts.js?v=2484f2ac4c";
-import { clear, download, fmt, h, table, toCSV } from "../ui.js?v=2484f2ac4c";
+import { barChart, hbarChart, lineChart, seriesColor } from "../charts.js?v=3048ec1dca";
+import { clear, download, fmt, h, table, toCSV } from "../ui.js?v=3048ec1dca";
 
 const REPO = "https://github.com/RasmusCodes/financial-contagion-simulator";
 

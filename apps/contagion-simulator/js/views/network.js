@@ -1,8 +1,8 @@
 // @ts-check
-import { hbarChart } from "../charts.js?v=2484f2ac4c";
-import { systemicImportance } from "../engine.js?v=2484f2ac4c";
-import { GraphView, KIND_LABEL, shapeLegend } from "../graph.js?v=2484f2ac4c";
-import { clear, esc, fmt, h, verificationBadge } from "../ui.js?v=2484f2ac4c";
+import { hbarChart } from "../charts.js?v=3048ec1dca";
+import { systemicImportance } from "../engine.js?v=3048ec1dca";
+import { GraphView, KIND_LABEL, shapeLegend } from "../graph.js?v=3048ec1dca";
+import { clear, esc, fmt, h, verificationBadge } from "../ui.js?v=3048ec1dca";
 
 export const VERB = { loan: "lends to", interbank: "lends to", credit_facility: "provides a credit facility to",
   bond_holding: "holds bonds of", equity_holding: "holds shares of", deposit: "keeps deposits at", supply: "supplies",

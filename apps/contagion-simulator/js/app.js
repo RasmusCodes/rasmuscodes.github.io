@@ -3,16 +3,16 @@
  * Contagion simulator terminal: shell, network loading, tab routing. Mount point: an element with class
  * "cs-terminal" and data-base = URL of this app folder (the website embeds it; index.html uses "./").
  */
-import { prepare } from "./engine.js?v=2484f2ac4c";
-import { clear, h } from "./ui.js?v=2484f2ac4c";
-import { overviewView } from "./views/overview.js?v=2484f2ac4c";
-import { networkView } from "./views/network.js?v=2484f2ac4c";
-import { simulateView } from "./views/simulate.js?v=2484f2ac4c";
-import { montecarloView } from "./views/montecarlo.js?v=2484f2ac4c";
-import { compareView } from "./views/compare.js?v=2484f2ac4c";
-import { mathView } from "./views/mathlab.js?v=2484f2ac4c";
-import { researchView } from "./views/research.js?v=2484f2ac4c";
-import { dataView } from "./views/data.js?v=2484f2ac4c";
+import { prepare } from "./engine.js?v=3048ec1dca";
+import { clear, h } from "./ui.js?v=3048ec1dca";
+import { overviewView } from "./views/overview.js?v=3048ec1dca";
+import { networkView } from "./views/network.js?v=3048ec1dca";
+import { simulateView } from "./views/simulate.js?v=3048ec1dca";
+import { montecarloView } from "./views/montecarlo.js?v=3048ec1dca";
+import { compareView } from "./views/compare.js?v=3048ec1dca";
+import { mathView } from "./views/mathlab.js?v=3048ec1dca";
+import { researchView } from "./views/research.js?v=3048ec1dca";
+import { dataView } from "./views/data.js?v=3048ec1dca";
 
 // Cache buster: the website loads app.js?v=<content hash>; data files get the same tag so an update never mixes
 // new code with cached data (scripts/sync_website.py stamps the module imports the same way).

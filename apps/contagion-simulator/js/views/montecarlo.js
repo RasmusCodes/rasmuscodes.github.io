@@ -1,14 +1,14 @@
 // @ts-check
-import { barChart, hbarChart, histogram, lineChart } from "../charts.js?v=2484f2ac4c";
-import { metaFromAgents, runMonteCarlo, summarize } from "../montecarlo.js?v=2484f2ac4c";
-import { clear, download, fmt, h, slider, tile, toCSV } from "../ui.js?v=2484f2ac4c";
+import { barChart, hbarChart, histogram, lineChart } from "../charts.js?v=3048ec1dca";
+import { metaFromAgents, runMonteCarlo, summarize } from "../montecarlo.js?v=3048ec1dca";
+import { clear, download, fmt, h, slider, tile, toCSV } from "../ui.js?v=3048ec1dca";
 
 /** Run Monte Carlo in a module worker when available, else on the main thread (still correct, just blocking). */
 export function mcRun(store, inp, params, cfg, baseShock, onProgress) {
   const meta = mcMeta(store);
   return new Promise((resolve, reject) => {
     let w = null;
-    try { w = new Worker(new URL("../worker.js?v=2484f2ac4c", import.meta.url), { type: "module" }); } catch { w = null; }
+    try { w = new Worker(new URL("../worker.js?v=3048ec1dca", import.meta.url), { type: "module" }); } catch { w = null; }
     if (!w) {
       try { resolve(runMonteCarlo(inp, params, cfg, meta, baseShock, onProgress && ((k) => onProgress(k / cfg.n_paths)))); } catch (e) { reject(e); }
       return;
