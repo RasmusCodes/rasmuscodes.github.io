@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,40 +11,39 @@
 <meta property="og:title" content="Industrial Intelligence dashboard">
 <meta property="og:description" content="Operational data against reported fundamentals for 17 industrial companies, point in time.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121413" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/static/fonts/fonts.css">
-<link rel="stylesheet" href="/static/css/site.css">
-<link rel="stylesheet" href="app.css?v=3">
-<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/static/fonts/fonts.css?v=298114e5">
+<link rel="stylesheet" href="/static/css/site.css?v=970e20e4">
+<link rel="stylesheet" href="/static/css/terminal.css?v=0a5b20c0">
+<link rel="stylesheet" href="app.css?v=4">
+<script>try{var t=localStorage.getItem("theme");document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light")}catch(e){}</script>
 </head>
-<body class="page-app">
+<body class="tm-site page-app">
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="masthead" data-masthead>
-  <div class="masthead__bar wrap">
-    <a class="brand" href="/" aria-label="Rasmus Suonio, home">
-      <span class="mark " aria-hidden="true">RS</span>
-      <span class="brand__name">Rasmus Suonio</span>
-    </a>
-    <div class="masthead__actions">
-      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch light or dark mode" title="Light or dark"><svg class="icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.25"/><path d="M12 3.75a8.25 8.25 0 0 1 0 16.5Z" fill="currentColor" stroke="none"/></svg></button>
-      <a class="btn btn--accent btn--sm" href="/subscribe/">Subscribe</a>
+<header class="tm-head" data-masthead>
+  <div class="tm-wrap tm-bar">
+    <a class="tm-brand" href="/" aria-label="Rasmus Suonio, home">Rasmus Suonio<span class="tm-brand__cursor" aria-hidden="true"></span></a>
+    <div class="tm-cmd-wrap">
+      <form class="tm-cmd" role="search" action="/archive/" method="get" data-cmd>
+        <span class="tm-cmd__prompt" aria-hidden="true">&gt;</span>
+        <label class="sr-only" for="tm-cmd-input">Go to a ticker, project, game or section</label>
+        <input id="tm-cmd-input" name="q" type="text" autocomplete="off" spellcheck="false" placeholder="NFLX, FIGG, PLAY or any word" aria-controls="tm-suggest" aria-autocomplete="list">
+        <button class="kc kc--go" type="submit">GO</button>
+      </form>
+      <ul class="tm-suggest" id="tm-suggest" role="listbox" hidden></ul>
     </div>
+    <div class="tm-clock" data-clock aria-live="off"><span><b data-clock-time>--:--</b> New York</span><span data-clock-mkt>NYSE</span></div>
   </div>
+  <nav class="tm-wrap tm-keys" aria-label="Sections">
+<a class="kc" href="/research/" data-code="RSCH"><i>RSCH</i><b>Research</b></a><a class="kc" href="/projects/" aria-current="page" data-code="PROJ"><i>PROJ</i><b>Projects</b></a><a class="kc" href="/play/" data-code="PLAY"><i>PLAY</i><b>Play</b></a><a class="kc" href="/portfolio/" data-code="PORT"><i>PORT</i><b>Portfolio</b></a><a class="kc" href="/essays/" data-code="ESSY"><i>ESSY</i><b>Essays</b></a><a class="kc" href="/archive/" data-code="ARCH"><i>ARCH</i><b>Archive</b></a>      <a class="kc" href="/about/" data-code="ABOUT"><i>ABOUT</i><b>About</b></a>
+      <a class="kc" href="/terminal/" data-code="TERM"><i>TERM</i><b>Terminal</b></a>
+    <span class="tm-keys__end">
+      <a class="kc kc--dark" href="/subscribe/" data-code="SUBS"><i>SUBS</i><b>Subscribe</b></a>
+      <button class="kc kc--dark" type="button" data-theme-toggle data-code="PAPR" aria-label="Switch between light paper and night paper"><i>PAPR</i><b data-theme-word>Night</b></button>
+    </span>
+  </nav>
 </header>
-<nav class="tabs" aria-label="Sections">
-  <div class="tabs__inner wrap">
-    <a class="tab" href="/">Home</a>
-    <a class="tab" href="/research/">Research</a>
-    <a class="tab" href="/portfolio/">Portfolio</a>
-    <a class="tab is-active" href="/projects/" aria-current="page">Projects</a>
-    <a class="tab" href="/essays/">Essays</a>
-    <a class="tab" href="/archive/">Archive</a>
-    <a class="tab" href="/about/">About</a>
-  </div>
-</nav>
-
 <main id="main" class="ii">
   <section class="ii-hero wrap">
     <p class="ii-kicker"><a href="/projects/industrial-intelligence/">Project write-up</a><span aria-hidden="true"> · </span><a href="https://github.com/RasmusCodes/industrial-intelligence">Code and data pipeline on GitHub</a></p>
@@ -120,22 +119,18 @@
   </div>
   <div class="ii-tip" id="ii-tip" role="tooltip" hidden></div>
 </main>
-
-<footer class="site-footer">
-  <div class="wrap site-footer__inner">
-    <div class="site-footer__brand">
-      <span class="mark mark--sm" aria-hidden="true">RS</span>
-      <div><strong>Rasmus Suonio</strong><span>Investment research, quant projects and portfolio notes.</span></div>
-    </div>
-    <nav class="site-footer__nav" aria-label="Footer">
-      <a href="/research/">Research</a><a href="/portfolio/">Portfolio</a><a href="/projects/">Projects</a><a href="/essays/">Essays</a><a href="/archive/">Archive</a><a href="/about/">About</a>
-      <a href="/subscribe/">Subscribe</a><a href="/feed.xml">RSS</a>
+<footer class="tm-foot">
+  <div class="tm-wrap tm-foot__inner">
+    <nav aria-label="Footer">
+<a href="/research/">Research</a><a href="/portfolio/">Portfolio</a><a href="/projects/">Projects</a><a href="/play/">Play</a><a href="/essays/">Essays</a><a href="/archive/">Archive</a><a href="/about/">About</a><a href="/terminal/">Terminal</a>      <a href="/subscribe/">Subscribe</a>
+      <a href="/feed.xml">RSS</a>
       <a href="https://github.com/RasmusCodes" rel="me noopener" target="_blank">GitHub</a>
     </nav>
-    <p class="site-footer__legal">© 2026 Rasmus Suonio. Nothing on this site is investment advice. I am not a licensed financial adviser, and I may hold positions in securities I write about. Forecasts on this page are model output on public data and can be wrong.</p>
-  </div>
+    <span>© 2026 Rasmus Suonio</span>
+<p>Nothing on this site is investment advice. I am not a licensed financial adviser, and I may hold positions in securities I write about. Forecasts on this page are model output on public data and can be wrong.</p>  </div>
 </footer>
-<script src="/static/js/site.js" defer></script>
+<script src="/static/js/site.js?v=760444fd" defer></script>
+<script src="/static/js/terminal.js?v=5e333154" defer></script>
 <script src="app.js?v=6" defer></script>
 </body>
 </html>
