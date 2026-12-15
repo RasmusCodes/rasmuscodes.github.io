@@ -1775,6 +1775,12 @@
     G.chat.thread("edna");
     G.chat.thread("town", { title: "Sleetwater Neighbours", group: true, sub: "212 members", avatar: "SN" });
     G.chat.open("imogen");
+    G.tutorial?.([
+      { el: () => tiles.stake.b.parentElement, text: "Your score: your stake at the end of 2026." },
+      { reply: true, text: "{who} wants an answer. Tap one, or press its number.", phone: "{who} wants an answer. Tap one." },
+      { el: '[data-k="order"]', act: true, text: "Three moves a quarter. Start here: order chips." },
+      { el: ".gr-turn", text: "Moves left this quarter. End it to see the numbers." },
+    ]);
     for (let q = 0; q <= LAST; q++) {
       await startQ(q);
       if (S.over) return;

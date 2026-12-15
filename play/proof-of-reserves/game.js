@@ -1567,6 +1567,13 @@
     G.chat.thread("silas");
     G.chat.thread("holders", { title: "Nimbus Holders (unofficial)", group: true, sub: "18,400 members", avatar: "NH" });
     G.objective(OBJ.pre);
+    G.tutorial?.([
+      { el: () => tiles.liq.b.parentElement, text: "Customers withdraw from this. Keep Nimbus open." },
+      { reply: true, text: "A reporter wants a quote. Pick an answer." },
+      { el: '[data-k="tweet"]', act: true, text: "Three actions a day. Try one: tweet." },
+      { el: () => evBox.el, text: "Every move can become evidence. Every run ends in court." },
+      { el: ".pr-dayrow", text: "Actions left today. End the day when you're done." },
+    ]);
     for (let d = 0; d < DAYS.length; d++) {
       await startDay(d);
       if (S.over) return;

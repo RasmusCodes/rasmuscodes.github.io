@@ -1765,6 +1765,12 @@
     G.chat.thread("floor", { title: "The factory floor", group: true, sub: "14 members", avatar: "FF" });
     G.chat.thread("anselm");
     G.chat.thread("barnaby");
+    G.tutorial?.([
+      { el: () => tiles.best.b.parentElement, text: "Rex wants a backtest above 2. Your best one shows here." },
+      { el: () => KEYS.bt.b, act: true, keep: () => [labNote], text: "Momentum is open in the lab. Backtest it." },
+      { el: () => tiles.count.b.parentElement, text: "Ottoline counts every backtest you run." },
+      { el: ".af-dayrow", text: "Keys cost hours. End the week when you're done." },
+    ]);
     for (let w = 0; w < WEEKS; w++) {
       await week(w);
       if (S.over) return;

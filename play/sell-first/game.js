@@ -1411,6 +1411,12 @@
     G.chat.thread("ambrose");
     G.chat.thread("sal");
     T.start();
+    G.tutorial?.([
+      { el: () => tiles.loss.b.parentElement, text: "Your score: what Harrowgate would lose. Keep it small." },
+      { el: ".tm-modal .tm-opts", act: true, text: "Memos are decisions. Pick one." },
+      { el: () => KY.amb.b, act: true, text: "You see only your slice of his book. Ask Ambrose how big he is." },
+      { el: ".tm-speed", text: "Until Thursday the days jump ahead. Then the clock runs. *Space* pauses.", phone: "Until Thursday the days jump ahead. Then the clock runs: pause it here." },
+    ]);
     await monday();
     await tuesday();
     await wednesday();

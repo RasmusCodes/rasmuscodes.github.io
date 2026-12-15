@@ -233,11 +233,19 @@
       }
     }
     el.scene = h("span", { class: "tm-scene" });
+    // How to play: replays the game's tutorial (shown once G.tutorial has steps); while a tour runs it skips it.
+    // It sits in the header, and on phones at the end of the Desk / Chat / Books bar, where the header is full.
+    const helpKey = () => (tour ? tour.stop() : runTour(true));
+    el.helpTxt = h("span", { class: "tm-help__t", text: "How to play" });
+    el.help = h("button", { type: "button", class: "tm-help", hidden: true, title: "How to play (?)", "aria-label": "How to play", onclick: helpKey },
+      h("span", { class: "tm-help__q", "aria-hidden": "true", text: "?" }), el.helpTxt);
+    el.helpTab = h("button", { type: "button", class: "tm-tabhelp", hidden: true, title: "How to play", "aria-label": "How to play", onclick: helpKey },
+      h("span", { class: "tm-help__q", "aria-hidden": "true", text: "?" }));
     el.top = h("header", { class: "tm-top" },
       h("a", { class: "tm-back", href: cfg.back || "../" }, "‹ Games"),
       h("h1", { class: "tm-title", text: cfg.title }),
       el.scene,
-      h("div", { class: "tm-clock" }, el.clock, speedBox, el.mute));
+      h("div", { class: "tm-clock" }, el.clock, speedBox, el.help, el.mute));
 
     el.tabs = h("nav", { class: "tm-tabs", role: "tablist", "aria-label": "Panels" });
     const tabBtns = {};
@@ -267,7 +275,7 @@
       onclick: () => newsLog(), onkeydown: e => { if (e.key === "Enter") { e.preventDefault(); newsLog(); } },
     }, h("span", { class: "tm-ticker__tag", text: cfg.wire || "News" }), h("div", { class: "tm-ticker__win" }, el.track));
 
-    el.app = h("div", { class: "tm-app", "data-tab": "stage" }, el.top, el.tabs, el.chat, el.stageWrap, el.side, el.ticker);
+    el.app = h("div", { class: "tm-app", "data-tab": "stage" }, el.top, el.tabs, el.helpTab, el.chat, el.stageWrap, el.side, el.ticker);
     el.toasts = h("div", { class: "tm-toasts", "aria-live": "polite" });
     document.body.append(el.app, el.toasts);
 
@@ -792,6 +800,7 @@
     function end(o = {}) {
       if (ended) return;
       ended = true;
+      if (tour) tour.stop();
       for (const t of threads.values()) {
         if (t.ask) { const a = t.ask; t.ask = null; if (a.cancelT) a.cancelT(); renderChip(t); }
         t.typing = null;
@@ -846,17 +855,286 @@
       if (o.delay) setTimeout(show, o.delay); else show();
     }
 
-    /* ----- keys: 1-9 answer the open memo or the visible chat question, Space pauses, M mutes ----- */
+    /* ----- the tutorial: coach marks on the real controls ----- */
+    // G.tutorial(steps) registers a short tour. It runs by itself on a player's first visit (remembered in
+    // localStorage; ?tour=1 forces it, ?tour=0 and ?skip=1 leave it out) and the "How to play" key or the ? key
+    // replays it. A step is a few words on one control:
+    //   { el: css selector | () => element, text, phone: "text on phones", act: true, click: "css selector of the
+    //     buttons inside el that make the move" (default: any button), area: () => [elements the player may also
+    //     use during the step], until: () => bool, wait: ms, ok: "Got it", at: ["right", "below", ...] (where the
+    //     tip may go), keep: () => [elements to leave readable] }
+    //   { reply: true, text, phone }   the replies to whichever chat question is open; it leads the player to that
+    //                                  chat. {who} in the text is the asker's first name.
+    // act: true waits for the player to use the control (a real move), with no Next button on the first run.
+    // A step whose control isn't on screen yet waits for it while the game runs (up to `wait` ms of play, 30 s by
+    // default, then it is dropped); a step on screen holds the clock. On phones the tour switches to the right
+    // tab, or, for an act step, points at the tab first. A last step on the How to play key is added.
+    let tourSteps = null, tour = null;
+    const HAND = '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M5 2.5 18.6 12.7l-6.1 1 3.8 7-3 1.6-3.8-7.1L5 19.4z"/></svg>';
+    const onScreen = n => { if (!n || !n.isConnected) return false; const r = n.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+    const panelOf = n => (el.chat.contains(n) ? "chat" : el.side.contains(n) ? "side" : el.stageWrap.contains(n) ? "stage" : null);
+    const FOCUSABLE = "button:not([disabled]), a[href], [tabindex]:not([tabindex='-1'])";
+    const focusIn = n => (n ? [n, ...n.querySelectorAll(FOCUSABLE)].filter(x => x.matches(FOCUSABLE) && onScreen(x)) : []);
+
+    function tutorial(steps) {
+      tourSteps = (steps || []).filter(Boolean);
+      el.help.hidden = el.helpTab.hidden = !tourSteps.length;
+      el.app.classList.toggle("has-help", tourSteps.length > 0);
+      const q = qs.get("tour");
+      if (!tourSteps.length || q === "0" || (q !== "1" && (qs.has("skip") || store.get("tour", false)))) return Promise.resolve(false);
+      store.set("tour", true);
+      return runTour(false);
+    }
+
+    function runTour(replay) {
+      if (!tourSteps || !tourSteps.length || tour || ended) return Promise.resolve(false);
+      const steps = tourSteps.concat([{ el: () => (mq.matches ? el.helpTab : el.help), text: "Lost? Press *?* or this key to see this again.", phone: "Lost? Tap *?* to see this again.", ok: "Play", last: true }]);
+      return new Promise(resolve => {
+        let i = 0, shown = null, release = null, waitFrom = activeMs, raf = 0, clicked = false, shownAt = 0;
+        const prevFocus = document.activeElement;
+        const ui = {
+          txt: h("p", { class: "tm-tour__txt", "aria-live": "polite" }),
+          n: h("span", { class: "tm-tour__n" }),
+          skip: h("button", { type: "button", class: "tm-tour__skip", onclick: () => stop() }, "Skip tutorial"),
+          next: h("button", { type: "button", class: "tm-tour__next", onclick: () => advance() }, "Next"),
+          ring: h("div", { class: "tm-tour__ring" }),
+          hand: h("div", { class: "tm-tour__hand", html: HAND }),
+          // The shade dims the screen except the control and what the player must read (holes in an SVG mask);
+          // transparent blocks around the control catch stray clicks.
+          shade: h("div", { class: "tm-tour__shade", "aria-hidden": "true", html: '<svg width="100%" height="100%"><defs><mask id="tm-tour-mask"><rect width="100%" height="100%" fill="#fff"/><g></g></mask></defs><rect width="100%" height="100%" mask="url(#tm-tour-mask)"/></svg>' }),
+          blk: [0, 1, 2, 3, 4].map(() => h("div", { class: "tm-tour__blk", onclick: () => blocked() })),
+        };
+        ui.holes = ui.shade.querySelector("mask g");
+        ui.tip = h("div", { class: "tm-tour__tip", role: "dialog", "aria-label": "Tutorial" }, ui.txt, h("div", { class: "tm-tour__bar" }, ui.n, ui.skip, ui.next));
+        ui.root = h("div", { class: "tm-tour", hidden: true }, ui.shade, ui.blk, ui.ring, ui.hand, ui.tip);
+        document.body.append(ui.root);
+        const helpLabel = on => {
+          for (const b of [el.help, el.helpTab]) {
+            b.querySelector(".tm-help__q").textContent = on ? "×" : "?";
+            b.setAttribute("aria-label", on ? "Skip the tutorial" : "How to play");
+          }
+          el.helpTxt.textContent = on ? "Skip tutorial" : "How to play";
+          el.app.classList.toggle("is-touring", on);
+        };
+        helpLabel(true);
+
+        // What step s points at now: { t: element, text, act, lead } (lead: a detour to the right chat or tab).
+        function resolve(s) {
+          let r = null, waiting = null;
+          if (s.reply) {
+            const c = threads.get(cur);
+            let q = c && c.ask ? c : null;
+            if (!q) for (const x of threads.values()) if (x.ask && !q) q = x;
+            if (q) { const id = q.ask.who; waiting = cast[id] && cast[id].face !== null ? nameOf(id).split(" ")[0] : nameOf(id); }
+            const line = String((mq.matches && s.phone) || s.text || "{who} needs an answer. Tap one, or press its number.").replace(/\{who\}/g, waiting || "Someone");
+            if (q && q === c) r = { t: el.replies, text: line, act: true };
+            else if (q) r = { t: q.chip, text: `*${waiting}* is waiting. Open the chat.`, act: true, lead: true };
+          } else {
+            const t = typeof s.el === "function" ? s.el() : document.querySelector(s.el);
+            if (t) r = { t, text: typeof s.text === "function" ? s.text() : s.text, act: !!s.act, click: s.click || null, area: s.area || null };
+          }
+          if (r && mq.matches && s.phone && !s.reply) r.text = s.phone;
+          if (r && !r.lead) {
+            // Keep visible what the move is about: the question being answered, or the memo's text.
+            const memoEl = r.t.closest && r.t.closest(".tm-memo");
+            if (s.keep) r.keep = s.keep;
+            else if (r.t === el.replies) r.keep = () => [...el.convo.querySelectorAll(".tm-msg")].slice(-1);
+            else if (memoEl) r.keep = () => [memoEl.querySelector(".tm-memo__head"), memoEl.querySelector(".tm-memo__body")];
+            r.at = s.at || (r.t === el.replies ? ["right", "top", "above", "left", "below", "bottom"] : memoEl ? ["below", "right", "left", "bottom", "top", "above"] : null);
+          }
+          if (r && mq.matches) {
+            const p = panelOf(r.t);
+            if (p && p !== tab) {
+              if (r.act && !replay) r = { t: tabBtns[p], text: waiting ? `*${waiting}* is waiting. Open *${tabNames[p]}*.` : `Open the *${tabNames[p]}* tab.`, act: true, lead: true };
+              else setTab(p);
+            }
+          }
+          return r;
+        }
+        // A control is usable when it's on screen, not under a memo or card, and (for a move on the first run)
+        // has an enabled button to press; a move never shows while it can't be made, or the held clock would stall.
+        function usable(r) {
+          if (!r || !onScreen(r.t)) return false;
+          const over = [...document.querySelectorAll(".tm-modal, .tm-cover")].pop();
+          if (over && !over.contains(r.t)) return false;
+          if (!r.act || replay) return true;
+          const sel = r.click || "button, a[href], [role=button], [role=tab]";
+          return [r.t, ...r.t.querySelectorAll(sel)].some(x => x.matches(sel) && !x.disabled && onScreen(x));
+        }
+        function check() {
+          if (!tour) return;
+          if (ended) { stop(); return; }
+          const s = steps[i];
+          if (!s) { stop(true); return; }
+          if (clicked) {
+            clicked = false;
+            if (shown && shown.lead) hide(); else if (shown) { advance(); return; }
+          }
+          const r = resolve(s);
+          const ok = usable(r);
+          if (shown) {
+            if (ok && r.t === shown.t && r.text === shown.text) {
+              if (s.until && s.until()) advance(); else place();
+              return;
+            }
+            if (!ok && shown.act && !shown.lead) { advance(); return; }   // the move was made, or the moment passed
+            if (ok) { show(r, s); return; }
+            hide();
+            return;
+          }
+          if (ok) { show(r, s); return; }
+          const over = document.querySelector(".tm-modal, .tm-cover");
+          if (replay && !r && !over) { advance(); return; }
+          if (activeMs - waitFrom > (s.wait || 30000)) advance();
+        }
+        function advance() {
+          hide();
+          i++;
+          waitFrom = activeMs;
+          check();
+        }
+        function show(r, s) {
+          const fresh = !shown || shown.t !== r.t;
+          shown = r;
+          if (!release) release = hold();
+          if (s.last) helpLabel(false);
+          ui.root.hidden = false;
+          ui.root.classList.toggle("is-act", !!r.act);
+          ui.txt.innerHTML = rich(r.text || "");
+          ui.n.textContent = `${i + 1} of ${steps.length}`;
+          ui.next.hidden = !!r.act && !replay;
+          ui.next.textContent = s.ok || (s.last ? "Done" : "Next");
+          ui.hand.hidden = !r.act;
+          if (fresh) {
+            shownAt = performance.now();
+            try { r.t.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch (e) { /* old browser */ }
+          }
+          place();
+          if (fresh) {
+            const f = r.act ? focusIn(r.t)[0] : null;
+            (f || (ui.next.hidden ? ui.skip : ui.next)).focus({ preventScroll: true });
+          }
+          if (!raf) raf = requestAnimationFrame(loop);
+        }
+        function hide() {
+          shown = null;
+          ui.root.hidden = true;
+          if (release) { release(); release = null; }
+        }
+        function loop() { raf = 0; if (shown) { place(); raf = requestAnimationFrame(loop); } }
+        function box4(n, x, y, w, hh) { Object.assign(n.style, { left: x + "px", top: y + "px", width: Math.max(0, w) + "px", height: Math.max(0, hh) + "px" }); }
+        // The ring and the gap in the shade go round the control and any `area` the step adds (controls the
+        // player may use on the way, such as a quantity next to a Bid key); the hand points at the control.
+        const areaOf = sh => (sh.area ? [].concat(sh.area()).filter(onScreen) : []);
+        function place() {
+          if (!shown) return;
+          const tr = shown.t.getBoundingClientRect();
+          const rs = [tr, ...areaOf(shown).map(n => n.getBoundingClientRect())];
+          const r = { left: Math.min(...rs.map(q => q.left)), top: Math.min(...rs.map(q => q.top)), right: Math.max(...rs.map(q => q.right)), bottom: Math.max(...rs.map(q => q.bottom)) };
+          const W = document.documentElement.clientWidth, H = window.innerHeight, pad = 5, gap = 12;
+          const x0 = Math.max(3, r.left - pad), y0 = Math.max(3, r.top - pad), x1 = Math.min(W - 3, r.right + pad), y1 = Math.min(H - 3, r.bottom + pad);
+          box4(ui.ring, x0, y0, x1 - x0, y1 - y0);
+          const [top, bot, lef, rig, mid] = ui.blk;
+          box4(top, 0, 0, W, y0); box4(bot, 0, y1, W, H - y1); box4(lef, 0, y0, x0, y1 - y0); box4(rig, x1, y0, W - x1, y1 - y0); box4(mid, x0, y0, x1 - x0, y1 - y0);
+          mid.hidden = !!shown.act;
+          // The tip goes next to the control, or pinned to the top or bottom of the screen, wherever it covers
+          // neither the control nor what the player needs to read (the question being answered, a memo's text).
+          const tw = ui.tip.offsetWidth, th = ui.tip.offsetHeight, mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
+          const keep = (shown.keep ? [].concat(shown.keep()) : []).filter(onScreen).map(n => n.getBoundingClientRect());
+          const NSS = "http://www.w3.org/2000/svg";
+          ui.holes.replaceChildren(...[[x0, y0, x1, y1], ...keep.map(k => [k.left - 3, k.top - 3, k.right + 3, k.bottom + 3])].map(([a, b, c, d]) => {
+            const q = document.createElementNS(NSS, "rect");
+            for (const [k, v] of [["x", a], ["y", b], ["width", Math.max(0, c - a)], ["height", Math.max(0, d - b)], ["rx", 3]]) q.setAttribute(k, String(v));
+            return q;
+          }));
+          const hit = (a, b) => Math.max(0, Math.min(a.r, b.right) - Math.max(a.l, b.left)) * Math.max(0, Math.min(a.b, b.bottom) - Math.max(a.t, b.top));
+          const hx = x => clamp(x, 8, Math.max(8, W - tw - 8)), vy = y => clamp(y, 8, Math.max(8, H - th - 8));
+          const spots = {
+            below: [hx(mx - tw / 2), y1 + gap], above: [hx(mx - tw / 2), y0 - gap - th],
+            right: [x1 + gap, vy(my - th / 2)], left: [x0 - gap - tw, vy(my - th / 2)],
+            bottom: [hx(mx - tw / 2), H - th - 8], top: [hx(mx - tw / 2), 8],
+          };
+          let best = null;
+          for (const side of shown.at || ["below", "above", "right", "left", "bottom", "top"]) {
+            const [x, y] = spots[side];
+            if (x < 8 || y < 8 || x + tw > W - 8 || y + th > H - 8) continue;
+            const a = { l: x, t: y, r: x + tw, b: y + th };
+            if (hit(a, { left: x0, top: y0, right: x1, bottom: y1 }) > 0) continue;
+            const cost = keep.reduce((s, k) => s + hit(a, k), 0);
+            if (!best || cost < best.cost) best = { side, x, y, cost };
+            if (!cost) break;
+          }
+          if (!best) best = { side: "over", x: hx(mx - tw / 2), y: vy(y1 - th - 10) };
+          Object.assign(ui.tip.style, { left: best.x + "px", top: best.y + "px" });
+          ui.tip.dataset.side = best.side;
+          ui.tip.style.setProperty("--cx", clamp(mx - best.x, 18, tw - 18) + "px");
+          ui.tip.style.setProperty("--cy", clamp(my - best.y, 18, th - 18) + "px");
+          if (shown.act) Object.assign(ui.hand.style, { left: (tr.left + Math.min(tr.width / 2, 44) - 6) + "px", top: (tr.top + Math.min(tr.height / 2, 22) - 3) + "px" });
+        }
+        function blocked() {
+          if (!shown || performance.now() - shownAt < 450) return;
+          if (!shown.act) { advance(); return; }      // a tap anywhere moves an info step on
+          ui.tip.classList.remove("is-nudge");
+          void ui.tip.offsetWidth;
+          ui.tip.classList.add("is-nudge");
+        }
+        const onClick = e => {
+          if (!shown || !shown.act) return;
+          const c = e.target && e.target.closest && e.target.closest(shown.click || "button, a, [role=button], [role=tab]");
+          if (c && shown.t.contains(c)) { clicked = true; setTimeout(check, 0); }
+        };
+        document.addEventListener("click", onClick, true);
+        const onResize = () => { if (shown) place(); };
+        window.addEventListener("resize", onResize);
+        const tmr = setInterval(check, 120);
+
+        function stop(done) {
+          if (!tour) return;
+          tour = null;
+          clearInterval(tmr);
+          if (raf) cancelAnimationFrame(raf);
+          document.removeEventListener("click", onClick, true);
+          window.removeEventListener("resize", onResize);
+          hide();
+          ui.root.remove();
+          helpLabel(false);
+          try { if (prevFocus && prevFocus.isConnected && prevFocus.focus && !document.querySelector(".tm-modal, .tm-cover")) prevFocus.focus({ preventScroll: true }); } catch (e) { /* gone */ }
+          resolve(!!done);
+        }
+        // Keys while a step is on screen: Escape skips, Tab stays inside the step, number keys only make an act step's move.
+        function key(e) {
+          if (!shown) return false;
+          if (e.key === "Escape") { e.preventDefault(); stop(); return true; }
+          if (e.key === "Tab") {
+            const own = shown.act ? [shown.t, ...areaOf(shown)].flatMap(focusIn) : [];
+            const list = [...own.sort((a, b) => (a.compareDocumentPosition(b) & 4 ? -1 : 1)), ui.skip, ...(ui.next.hidden ? [] : [ui.next])];
+            const k = list.indexOf(document.activeElement);
+            const nx = list[(k + (e.shiftKey ? -1 : 1) + list.length) % list.length] || ui.skip;
+            e.preventDefault();
+            nx.focus();
+            return true;
+          }
+          if (!shown.act && /^[1-9]$/.test(e.key)) { e.preventDefault(); return true; }
+          return false;
+        }
+        tour = { stop, key, get shown() { return !!shown; } };
+        check();
+      });
+    }
+
+    /* ----- keys: 1-9 answer the open memo or the visible chat question, Space pauses, M mutes, ? replays the tutorial ----- */
     document.addEventListener("keydown", e => {
       if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
       const tag = (e.target && e.target.tagName || "").toLowerCase();
       if (tag === "input" || tag === "textarea" || tag === "select" || (e.target && e.target.isContentEditable)) return;
+      if (tour && tour.key(e)) return;
       if (modal) {
         if (/^[1-9]$/.test(e.key)) { e.preventDefault(); modal.pick(Number(e.key) - 1); }
         else if (e.key === "Escape" && modal.esc) { e.preventDefault(); modal.esc(); }
         return;
       }
       if (ended) return;
+      if ((e.key === "?" || e.key === "h" || e.key === "H") && tourSteps && tourSteps.length && !tour) { e.preventDefault(); runTour(true); return; }
       if (/^[1-9]$/.test(e.key)) {
         const t = threads.get(cur);
         if (t && t.ask && chatVisible()) { e.preventDefault(); pickAsk(t, Number(e.key) - 1); }
@@ -869,7 +1147,8 @@
 
     const G = {
       cfg, seed, rand, store, cast, me, el, sfx, face, mood, scene, objective, setClock, setTab,
-      intro, interlude, decide, memo, news, toast, end, hold, sleep, time,
+      intro, interlude, decide, memo, news, toast, end, hold, sleep, time, tutorial,
+      get touring() { return !!tour; },
       // open(id, true) also brings the chat panel forward on phones (use it when the player started the talk)
       chat: { thread, open: (id, focus) => openThread(id, !!focus), say, me: meSay, sys, ask, cancelAsk, current: () => cur },
       get ended() { return ended; },

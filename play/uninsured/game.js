@@ -1155,5 +1155,12 @@
     G.news("Runway Bank (RUNW) closes at $267.83 ahead of results update", { at: "16:00" });
     script();
     T.start();
+    G.tutorial?.([
+      { el: () => tiles.cash.b.parentElement, text: "Every withdrawal is paid from this cash. Stay open past Friday's close." },
+      { reply: true, text: "{who} needs an answer. Tap one, or press its number.", phone: "{who} needs an answer. Tap one." },
+      { el: ".tm-modal .tm-opts", act: true, text: "Memos are decisions. Pick one." },
+      { el: () => rowsEl.firstChild, text: "Keys like this raise cash. Some take hours to land." },
+      { el: ".tm-speed", text: "Time runs. Pause or speed it up. *Space* pauses.", phone: "Time runs. Pause or speed it up here." },
+    ]);
   })();
 })();

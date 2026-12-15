@@ -1334,6 +1334,12 @@
   render();
   (async function main() {
     await G.intro();
+    G.tutorial?.([
+      { el: ".tm-modal .tm-opts", act: true, text: "Memos are decisions. Pick one." },
+      { el: () => (H && !S.sold && D.seat ? D.seat[0].bill : null), text: "Your banknote. Nobody else can see it." },
+      { el: () => D.digits, act: true, click: ".gn-dig", wait: 90000, text: "Guess how many of one digit are on all the notes together. Pick a digit." },
+      { el: () => D.act, area: () => [D.digits, D.qty], act: true, click: ".gn-bid, .gn-call", wait: 90000, text: "Set how many, then Bid. Or Call the last bid if you think it's too high." },
+    ]);
     G.chat.thread("noor");
     G.chat.thread("petra");
     G.chat.thread("daisuke");

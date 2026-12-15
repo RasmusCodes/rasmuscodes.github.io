@@ -1815,6 +1815,14 @@
     G.chat.thread("signe");
     G.chat.thread("teddy");
     G.news("Kittiwake Trading welcomes three summer interns to its options desk", { at: "08:30" });
+    const quoting = () => !!scKeys.querySelector('[data-k="show"]:not([disabled])');
+    G.tutorial?.([
+      { reply: true },
+      { el: () => (quoting() ? scBoard.querySelector(".dk-quote") : null), wait: 180000, text: "Your market: you buy at your bid and sell at your offer." },
+      { el: () => scKeys, area: () => [scBoard.querySelector(".dk-quote")], keep: () => [scBoard.querySelector(".dk-wb")], act: true, click: '[data-k="show"]', wait: 60000,
+        text: "Move it, then show it. Anyone can trade on it." },
+      { el: () => (S.busy ? null : strip), text: "Ten days. Make money, and stay inside your limit." },
+    ]);
     for (let d = 0; d < 10; d++) {
       await morning(d);
       if (S.over) return;

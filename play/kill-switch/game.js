@@ -1282,5 +1282,12 @@ This message is automatic. Please do not reply.</pre>`;
     G.news("Eastern Stock Exchange launches its Retail Pool for retail orders at today's open", { at: "07:30" });
     script();
     T.start();
+    G.tutorial?.([
+      { el: ".tm-objective", text: "Your job: be ready for the 9:30 open. The clock is running." },
+      { el: () => inList.querySelector(".ks-mail"), act: true, text: "Mail lands here. Open one." },
+      { reply: true, text: "{who} wants an answer. Tap one, or press its number.", phone: "{who} wants an answer. Tap one." },
+      { el: () => diagBox.el, text: "Checks find problems. Each one takes time." },
+      { el: () => stopBox.el, text: "If something runs away, these stop it. Every fix has a side effect." },
+    ]);
   })();
 })();
