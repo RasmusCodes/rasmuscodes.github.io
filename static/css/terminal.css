@@ -184,6 +184,21 @@ body.tm-site :focus-visible { outline: 2px solid var(--t-key); outline-offset: 2
 .tm-suggest li[aria-selected="true"] a span, .tm-suggest li a:hover span { color: #000; }
 .tm-suggest__note { padding: 7px 12px; color: var(--t-grey); font-size: 12.5px; }
 .tm-cmd-wrap { position: relative; justify-self: center; width: 100%; max-width: 560px; }
+/* Before anything is typed: suggestions in groups */
+.tm-suggest { max-height: min(440px, 70vh); overscroll-behavior: contain; }
+.tm-suggest ul { margin: 0; padding: 0; list-style: none; }
+.tm-suggest__head { display: flex; justify-content: space-between; gap: 12px; padding: 5px 12px 6px; border-bottom: 1px solid var(--t-rule); color: var(--t-amber-lo); font-size: 11.5px; letter-spacing: .04em; }
+.tm-suggest__head span:first-child { color: var(--t-amber); font-weight: 600; }
+.tm-suggest__group { padding: 8px 12px 3px; color: var(--t-grey); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; }
+.tm-suggest li a { cursor: pointer; }
+@media (hover: none), (pointer: coarse) {
+  .tm-suggest__keys { display: none; }
+  .tm-suggest li a { padding-block: 11px; }
+}
+@media (max-width: 600px) { /* on a phone a long name takes two lines rather than losing its end */
+  .tm-suggest li a { grid-template-columns: 50px minmax(0, 1fr) auto; gap: 10px; align-items: baseline; }
+  .tm-suggest li a span:nth-child(2) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; white-space: normal; line-height: 1.35; }
+}
 
 /* --------------------------------------------------------------------------
    Terminal screens (home, listings, play)

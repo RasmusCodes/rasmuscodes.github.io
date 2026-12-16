@@ -15,7 +15,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/static/fonts/fonts.css?v=298114e5">
 <link rel="stylesheet" href="/static/css/site.css?v=970e20e4">
-<link rel="stylesheet" href="/static/css/terminal.css?v=0a5b20c0">
+<link rel="stylesheet" href="/static/css/terminal.css?v=e426b203">
 <script>try{var t=localStorage.getItem("theme");document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light")}catch(e){}</script>
 </head>
 <body class="tm-site page-tag is-terminal">
@@ -27,7 +27,7 @@
       <form class="tm-cmd" role="search" action="/archive/" method="get" data-cmd>
         <span class="tm-cmd__prompt" aria-hidden="true">&gt;</span>
         <label class="sr-only" for="tm-cmd-input">Go to a ticker, project, game or section</label>
-        <input id="tm-cmd-input" name="q" type="text" autocomplete="off" spellcheck="false" placeholder="NFLX, FIGG, PLAY or any word" aria-controls="tm-suggest" aria-autocomplete="list">
+        <input id="tm-cmd-input" name="q" type="text" role="combobox" autocomplete="off" spellcheck="false" placeholder="NFLX, FIGG, PLAY or any word" aria-controls="tm-suggest" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false">
         <button class="kc kc--go" type="submit">GO</button>
       </form>
       <ul class="tm-suggest" id="tm-suggest" role="listbox" hidden></ul>
@@ -35,8 +35,7 @@
     <div class="tm-clock" data-clock aria-live="off"><span><b data-clock-time>--:--</b> New York</span><span data-clock-mkt>NYSE</span></div>
   </div>
   <nav class="tm-wrap tm-keys" aria-label="Sections">
-<a class="kc" href="/research/" data-code="RSCH"><i>RSCH</i><b>Research</b></a><a class="kc" href="/projects/" data-code="PROJ"><i>PROJ</i><b>Projects</b></a><a class="kc" href="/play/" data-code="PLAY"><i>PLAY</i><b>Play</b></a><a class="kc" href="/portfolio/" data-code="PORT"><i>PORT</i><b>Portfolio</b></a><a class="kc" href="/essays/" data-code="ESSY"><i>ESSY</i><b>Essays</b></a><a class="kc" href="/archive/" data-code="ARCH"><i>ARCH</i><b>Archive</b></a>      <a class="kc" href="/about/" data-code="ABOUT"><i>ABOUT</i><b>About</b></a>
-      <a class="kc" href="/terminal/" data-code="TERM"><i>TERM</i><b>Terminal</b></a>
+<a class="kc" href="/research/" data-code="RSCH"><i>RSCH</i><b>Research</b></a><a class="kc" href="/projects/" data-code="PROJ"><i>PROJ</i><b>Projects</b></a><a class="kc" href="/about/" data-code="ABOUT"><i>ABOUT</i><b>About</b></a><a class="kc" href="/play/" data-code="PLAY"><i>PLAY</i><b>Play</b></a><a class="kc" href="/portfolio/" data-code="PORT"><i>PORT</i><b>Portfolio</b></a><a class="kc" href="/essays/" data-code="ESSY"><i>ESSY</i><b>Essays</b></a><a class="kc" href="/archive/" data-code="ARCH"><i>ARCH</i><b>Archive</b></a>      <a class="kc" href="/terminal/" data-code="TERM"><i>TERM</i><b>Terminal</b></a>
     <span class="tm-keys__end">
       <a class="kc kc--dark" href="/subscribe/" data-code="SUBS"><i>SUBS</i><b>Subscribe</b></a>
       <button class="kc kc--dark" type="button" data-theme-toggle data-code="PAPR" aria-label="Switch between light paper and night paper"><i>PAPR</i><b data-theme-word>Night</b></button>
@@ -103,6 +102,6 @@
 <p>Nothing on this site is investment advice. I am not a licensed financial adviser, and I may hold positions in securities I write about.</p>  </div>
 </footer>
 <script src="/static/js/site.js?v=760444fd" defer></script>
-<script src="/static/js/terminal.js?v=5e333154" defer></script>
+<script src="/static/js/terminal.js?v=52c66869" defer></script>
 </body>
 </html>

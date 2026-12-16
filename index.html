@@ -15,10 +15,10 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/static/fonts/fonts.css?v=298114e5">
 <link rel="stylesheet" href="/static/css/site.css?v=970e20e4">
-<link rel="stylesheet" href="/static/css/terminal.css?v=0a5b20c0">
+<link rel="stylesheet" href="/static/css/terminal.css?v=e426b203">
 <script>try{var t=localStorage.getItem("theme");document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light")}catch(e){}</script>
 <link rel="stylesheet" href="/static/css/market-hero.css?v=c8438106">
-<script src="/static/js/market-hero.js?v=37b1f1b8" defer></script>
+<link rel="stylesheet" href="/static/css/showcase.css?v=5cb3330e"><script src="/static/js/market-hero.js?v=37b1f1b8" defer></script>
 <script src="/play/term/faces.js" defer></script>
 <script>document.addEventListener("DOMContentLoaded",function(){if(!window.Faces)return;document.querySelectorAll("img[data-face]").forEach(function(i){try{i.src=Faces.url(JSON.parse(i.dataset.face),i.dataset.mood||"neutral",104);i.hidden=false}catch(e){}})});</script></head>
 <body class="tm-site page-home is-terminal">
@@ -30,7 +30,7 @@
       <form class="tm-cmd" role="search" action="/archive/" method="get" data-cmd>
         <span class="tm-cmd__prompt" aria-hidden="true">&gt;</span>
         <label class="sr-only" for="tm-cmd-input">Go to a ticker, project, game or section</label>
-        <input id="tm-cmd-input" name="q" type="text" autocomplete="off" spellcheck="false" placeholder="NFLX, FIGG, PLAY or any word" aria-controls="tm-suggest" aria-autocomplete="list">
+        <input id="tm-cmd-input" name="q" type="text" role="combobox" autocomplete="off" spellcheck="false" placeholder="NFLX, FIGG, PLAY or any word" aria-controls="tm-suggest" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false">
         <button class="kc kc--go" type="submit">GO</button>
       </form>
       <ul class="tm-suggest" id="tm-suggest" role="listbox" hidden></ul>
@@ -38,8 +38,7 @@
     <div class="tm-clock" data-clock aria-live="off"><span><b data-clock-time>--:--</b> New York</span><span data-clock-mkt>NYSE</span></div>
   </div>
   <nav class="tm-wrap tm-keys" aria-label="Sections">
-<a class="kc" href="/research/" data-code="RSCH"><i>RSCH</i><b>Research</b></a><a class="kc" href="/projects/" data-code="PROJ"><i>PROJ</i><b>Projects</b></a><a class="kc" href="/play/" data-code="PLAY"><i>PLAY</i><b>Play</b></a><a class="kc" href="/portfolio/" data-code="PORT"><i>PORT</i><b>Portfolio</b></a><a class="kc" href="/essays/" data-code="ESSY"><i>ESSY</i><b>Essays</b></a><a class="kc" href="/archive/" data-code="ARCH"><i>ARCH</i><b>Archive</b></a>      <a class="kc" href="/about/" data-code="ABOUT"><i>ABOUT</i><b>About</b></a>
-      <a class="kc" href="/terminal/" data-code="TERM"><i>TERM</i><b>Terminal</b></a>
+<a class="kc" href="/research/" data-code="RSCH"><i>RSCH</i><b>Research</b></a><a class="kc" href="/projects/" data-code="PROJ"><i>PROJ</i><b>Projects</b></a><a class="kc" href="/about/" data-code="ABOUT"><i>ABOUT</i><b>About</b></a><a class="kc" href="/play/" data-code="PLAY"><i>PLAY</i><b>Play</b></a><a class="kc" href="/portfolio/" data-code="PORT"><i>PORT</i><b>Portfolio</b></a><a class="kc" href="/essays/" data-code="ESSY"><i>ESSY</i><b>Essays</b></a><a class="kc" href="/archive/" data-code="ARCH"><i>ARCH</i><b>Archive</b></a>      <a class="kc" href="/terminal/" data-code="TERM"><i>TERM</i><b>Terminal</b></a>
     <span class="tm-keys__end">
       <a class="kc kc--dark" href="/subscribe/" data-code="SUBS"><i>SUBS</i><b>Subscribe</b></a>
       <button class="kc kc--dark" type="button" data-theme-toggle data-code="PAPR" aria-label="Switch between light paper and night paper"><i>PAPR</i><b data-theme-word>Night</b></button>
@@ -86,7 +85,7 @@
     <span class="mh-grow"></span>
     <span class="mh-hint" aria-hidden="true">CLICK THE NAME TO MOVE THE MARKET · CLICK THE BOOK TO TRADE</span>
     <span class="mh-grow"></span>
-<a class="mh-more mh-wide" href="#intro">↓ RESEARCH, PROJECTS AND GAMES</a>  </div>
+<a class="mh-more" href="/#work">↓ PROJECTS</a>  </div>
   <div class="mh-tip" data-mh="tip" aria-hidden="true">
     <div class="mh-tip-h"><b data-mh="tip-sym">-</b><span data-mh="tip-sec">-</span></div>
     <div class="mh-tip-r"><span data-mh="tip-chg">-</span><small>SIMULATED &middot; 60s</small></div>
@@ -98,7 +97,9 @@
 <div class="tm-wrap">
 
   <section class="scr-intro" id="intro" aria-label="Introduction">
-    <p class="scr-intro__line">Rasmus Suonio. Wharton student. I write up the companies I research, build quant tools that test ideas against real data, and make games about markets.</p>
+    <div>
+      <p class="scr-intro__line">Rasmus Suonio. Wharton student. I write up the companies I research, build quant tools that test ideas against real data, and make games about markets.</p>
+<p class="scr-intro__more"><a href="/about/">About me and this site <span aria-hidden="true">→</span></a></p>    </div>
     <div>
       <form class="subscribe" action="https://buttondown.com/api/emails/embed-subscribe/rasmuscodes" method="post" target="_blank">
   <label class="sr-only" for="email-intro">Email address</label>
@@ -109,6 +110,162 @@
 <p class="tm-signup-note">New research and essays by email. Unsubscribe in one click.</p>    </div>
   </section>
 
+<section class="shw" id="work" aria-labelledby="work-h" data-shelf>
+  <h2 class="scr__title" id="work-h"><span>What I've built<span class="shw__count">: 6 featured of 47 projects</span></span><a href="/projects/">All 47 projects</a></h2>
+  <div class="shw__tabs" data-shelf-tabs aria-label="Featured projects" style="--n: 6">
+    <a class="shw__tab" href="/projects/figgie-bot/" id="shw-tab-figg" data-shelf-tab="0" aria-controls="shw-figg">
+      <span class="shw__tabcode">FIGG</span>
+      <span class="shw__thumb" aria-hidden="true"><img src="/media/teaching-a-bot-to-trade-figgie/01-climb.png" alt="" width="320" height="200" loading="lazy" decoding="async"></span>
+      <span class="shw__tabname">Figgie trading bot</span>
+    </a>
+    <a class="shw__tab" href="/projects/netflix-earnings-volatility/" id="shw-tab-nfxv" data-shelf-tab="1" aria-controls="shw-nfxv">
+      <span class="shw__tabcode">NFXV</span>
+      <span class="shw__thumb" aria-hidden="true"><img src="/media/netflix-between-earnings/04_variance_decomposition.png" alt="" width="320" height="200" loading="lazy" decoding="async"></span>
+      <span class="shw__tabname">Netflix between earnings</span>
+    </a>
+    <a class="shw__tab" href="/projects/statarb/" id="shw-tab-stat" data-shelf-tab="2" aria-controls="shw-stat">
+      <span class="shw__tabcode">STAT</span>
+      <span class="shw__thumb" aria-hidden="true"><img src="/media/statarb/cover.png" alt="" width="320" height="200" loading="lazy" decoding="async"></span>
+      <span class="shw__tabname">Statistical arbitrage</span>
+    </a>
+    <a class="shw__tab" href="/projects/optimal-execution/" id="shw-tab-opex" data-shelf-tab="3" aria-controls="shw-opex">
+      <span class="shw__tabcode">OPEX</span>
+      <span class="shw__thumb" aria-hidden="true"><img src="/media/optimal-execution/cover.png" alt="" width="320" height="200" loading="lazy" decoding="async"></span>
+      <span class="shw__tabname">Optimal execution lab</span>
+    </a>
+    <a class="shw__tab" href="/projects/earnings-casino/" id="shw-tab-ecas" data-shelf-tab="4" aria-controls="shw-ecas">
+      <span class="shw__tabcode">ECAS</span>
+      <span class="shw__thumb" aria-hidden="true"><img src="/media/earnings-casino/cover.png" alt="" width="320" height="200" loading="lazy" decoding="async"></span>
+      <span class="shw__tabname">Bayesian Earnings Casino</span>
+    </a>
+    <a class="shw__tab" href="/projects/chess-trainer/" id="shw-tab-chss" data-shelf-tab="5" aria-controls="shw-chss">
+      <span class="shw__tabcode">CHSS</span>
+      <span class="shw__thumb" aria-hidden="true"><img src="/media/chess-trainer/cover.png" alt="" width="320" height="200" loading="lazy" decoding="async"></span>
+      <span class="shw__tabname">Chess trainer from my blunders</span>
+    </a>
+  </div>
+  <div class="shw__desk" data-shelf-desk>
+    <article class="shw__sheet" id="shw-figg" data-shelf-panel="0" aria-labelledby="shw-h-figg">
+      <div class="shw__fig">
+        <a class="shw__visual" href="/projects/figgie-bot/" tabindex="-1"><img src="/media/teaching-a-bot-to-trade-figgie/01-climb.png" alt="Dot chart of average live profit per round against figgie.com&#39;s Hard bots for 15 bot versions, rising from −$29 for v1 to +$99 for v13, each with its 95% interval." loading="lazy" decoding="async"></a>
+      </div>
+      <div class="shw__text">
+        <div class="shw__top">
+          <span><b>FIGG</b> · Bots, solvers and games</span>
+          <span class="shw__stamp shw__stamp--live">Live, Since Nov 2026</span>
+        </div>
+        <h3 id="shw-h-figg"><a href="/projects/figgie-bot/">A Figgie bot that counts cards and reads the market</a></h3>
+        <dl class="shw__rows">
+          <div><dt>What it does</dt><dd>A bot for Jane Street’s card-trading game Figgie. It counts the cards exactly, reads every bid, offer and trade for what it says about the other hands, and plays live on figgie.com.</dd></div>
+<div><dt>My part</dt><dd>The trading ideas were mine. I studied the Hard bots’ mistakes across 15 versions, and reselling dead suits and staying unexploitable came out of that. Claude Code wrote most of the code.</dd></div>        </dl>
+        <dl class="shw__figs"><div><dt>Live profit, 142 rounds</dt><dd>+$6,958 (play money)</dd></div><div><dt>Last 41 rounds</dt><dd>+$81 a round (±$18)</dd></div></dl>
+<ul class="shw__stack" aria-label="Made with"><li>Python</li><li>JavaScript</li></ul>        <div class="shw__acts">
+          <a class="shw__go" href="/projects/figgie-bot/">Open the project<span aria-hidden="true"> →</span></a>
+<a class="shw__alt" href="/apps/figgie-bot/">Run the app</a><a class="shw__alt" href="https://github.com/RasmusCodes/figgie-bot" target="_blank" rel="noopener">Code<span aria-hidden="true"> ↗</span></a>        </div>
+      </div>
+    </article>
+    <article class="shw__sheet" id="shw-nfxv" data-shelf-panel="1" aria-labelledby="shw-h-nfxv">
+      <div class="shw__fig">
+        <a class="shw__visual" href="/projects/netflix-earnings-volatility/" tabindex="-1"><img src="/media/netflix-between-earnings/04_variance_decomposition.png" alt="Three panels on Netflix&#39;s variance over 44 earnings cycles. Earnings overnight gaps and first sessions carry 26% of sub-daily variance; reaction days carry 28% of daily variance against 1.6% of trading days; 21 of the 44 largest-moving days are earnings reaction days." loading="lazy" decoding="async"></a>
+      </div>
+      <div class="shw__text">
+        <div class="shw__top">
+          <span><b>NFXV</b> · Risk, credit and volatility</span>
+          <span class="shw__stamp shw__stamp--done">Done, Oct 2026</span>
+        </div>
+        <h3 id="shw-h-nfxv"><a href="/projects/netflix-earnings-volatility/">Netflix earnings-volatility study</a></h3>
+        <dl class="shw__rows">
+          <div><dt>What it does</dt><dd>A test of a common belief about Netflix, that it moves on earnings and drifts flat in between, on 45 releases since 2015, SPY, QQQ, 13 peers and the option prices that could be found.</dd></div>
+        </dl>
+        <dl class="shw__figs"><div><dt>Releases studied</dt><dd>45 (2015–2026)</dd></div><div><dt>Variance on earnings days</dt><dd>28%</dd></div></dl>
+<ul class="shw__stack" aria-label="Made with"><li>Python</li><li>Jupyter</li></ul>        <div class="shw__acts">
+          <a class="shw__go" href="/projects/netflix-earnings-volatility/">Open the project<span aria-hidden="true"> →</span></a>
+<a class="shw__alt" href="/apps/netflix-earnings-volatility/">Run the app</a>        </div>
+      </div>
+    </article>
+    <article class="shw__sheet" id="shw-stat" data-shelf-panel="2" aria-labelledby="shw-h-stat">
+      <div class="shw__fig">
+        <a class="shw__visual" href="/projects/statarb/" tabindex="-1"><img src="/media/statarb/cover.png" alt="Growth of $1 net of costs for four pairs-selection methods in S&amp;P 500 stocks, 1996–2026; correlation pairs end near 1.2 times, distance and cointegration pairs just below 1." loading="lazy" decoding="async"></a>
+      </div>
+      <div class="shw__text">
+        <div class="shw__top">
+          <span><b>STAT</b> · Market simulators and trading research</span>
+          <span class="shw__stamp shw__stamp--done">Done, Nov–Dec 2026</span>
+        </div>
+        <h3 id="shw-h-stat"><a href="/projects/statarb/">Statistical arbitrage on the S&amp;P 500: what survives costs</a></h3>
+        <dl class="shw__rows">
+          <div><dt>What it does</dt><dd>A point-in-time research platform for pairs trading, momentum, quality and value in the S&amp;P 500 as it stood on each date, on free data since 1996 and CRSP data since 1963, with every strategy net of costs.</dd></div>
+        </dl>
+        <dl class="shw__figs"><div><dt>Research notes</dt><dd>22, twenty pre-registered</dd></div><div><dt>Value, quality and momentum after costs</dt><dd>Net Sharpe 0.23, 1993–2024</dd></div></dl>
+<ul class="shw__stack" aria-label="Made with"><li>Python</li><li>pandas</li><li>NumPy</li><li>cvxpy</li><li>JavaScript</li></ul>        <div class="shw__acts">
+          <a class="shw__go" href="/projects/statarb/">Open the project<span aria-hidden="true"> →</span></a>
+<a class="shw__alt" href="/apps/statarb/">Run the app</a>        </div>
+      </div>
+    </article>
+    <article class="shw__sheet" id="shw-opex" data-shelf-panel="3" aria-labelledby="shw-h-opex">
+      <div class="shw__fig">
+        <a class="shw__visual" href="/projects/optimal-execution/" tabindex="-1"><img src="/media/optimal-execution/cover.png" alt="Mean and median implementation shortfall of four execution strategies for $50,000 orders in 27 illiquid US stocks on 124 out-of-sample days; TWAP has the lowest mean of the four in all three groups of stocks, passive pegging the lowest median." loading="lazy" decoding="async"></a>
+      </div>
+      <div class="shw__text">
+        <div class="shw__top">
+          <span><b>OPEX</b> · Market simulators and trading research</span>
+          <span class="shw__stamp shw__stamp--done">Done, Nov–Dec 2026</span>
+        </div>
+        <h3 id="shw-h-opex"><a href="/projects/optimal-execution/">How should you buy $50,000 of an illiquid stock?</a></h3>
+        <dl class="shw__rows">
+          <div><dt>What it does</dt><dd>How should you buy $50,000 of an illiquid stock? An order-book simulator calibrated to TAQ data for 30 illiquid US stocks, execution algorithms from TWAP to learned ones, and a replay on 124 out-of-sample days.</dd></div>
+        </dl>
+        <dl class="shw__figs"><div><dt>Cheapest typical order, 124 test days</dt><dd>Passive pegging (median), all 3 groups</dd></div><div><dt>Penny-jumpers vs a displayed peg</dt><dd>+36 and +61 bps in two simulated markets</dd></div></dl>
+<ul class="shw__stack" aria-label="Made with"><li>Python</li><li>NumPy</li><li>SciPy</li><li>Pyodide</li><li>JavaScript</li></ul>        <div class="shw__acts">
+          <a class="shw__go" href="/projects/optimal-execution/">Open the project<span aria-hidden="true"> →</span></a>
+<a class="shw__alt" href="/apps/optimal-execution/">Run the app</a><a class="shw__alt" href="https://github.com/RasmusCodes/optimal-execution-lab" target="_blank" rel="noopener">Code<span aria-hidden="true"> ↗</span></a>        </div>
+      </div>
+    </article>
+    <article class="shw__sheet" id="shw-ecas" data-shelf-panel="4" aria-labelledby="shw-h-ecas">
+      <div class="shw__fig">
+        <a class="shw__visual" href="/projects/earnings-casino/" tabindex="-1"><img src="/media/earnings-casino/cover.png" alt="Two panels. Left, a reliability diagram in which the Bayesian model&#39;s forecast probabilities of beating the EPS consensus line up with the observed beat rates from 44% to 95%. Right, bars by decile of expected announcement return in which expected returns rise from -0.37% to +0.41% while realised returns stay flat around zero." loading="lazy" decoding="async"></a>
+      </div>
+      <div class="shw__text">
+        <div class="shw__top">
+          <span><b>ECAS</b> · Market simulators and trading research</span>
+          <span class="shw__stamp shw__stamp--done">Done, Nov-Dec 2026</span>
+        </div>
+        <h3 id="shw-h-ecas"><a href="/projects/earnings-casino/">Bayesian Earnings Casino: the odds of a beat, and what they are worth</a></h3>
+        <dl class="shw__rows">
+          <div><dt>What it does</dt><dd>The odds of an earnings beat and what they are worth. Bayesian models of revenue, margins and surprises, tested on 44,005 S&amp;P 500 announcements against a plan written down in advance.</dd></div>
+<div><dt>My part</dt><dd>I built it to learn Bayesian methods properly, so every algorithm in it is derived and built from scratch.</dd></div>        </dl>
+        <dl class="shw__figs"><div><dt>EPS-beat forecasts, 2019-25 out of sample</dt><dd>AUC 0.72, log loss 0.505 vs 0.563 pooled</dd></div><div><dt>Pre-registered hypotheses supported</dt><dd>14 of 18</dd></div></dl>
+<ul class="shw__stack" aria-label="Made with"><li>Python</li><li>NumPy</li><li>SciPy</li><li>JavaScript</li></ul>        <div class="shw__acts">
+          <a class="shw__go" href="/projects/earnings-casino/">Open the project<span aria-hidden="true"> →</span></a>
+<a class="shw__alt" href="/apps/earnings-casino/">Run the app</a><a class="shw__alt" href="https://github.com/RasmusCodes/bayesian-earnings-casino" target="_blank" rel="noopener">Code<span aria-hidden="true"> ↗</span></a>        </div>
+      </div>
+    </article>
+    <article class="shw__sheet" id="shw-chss" data-shelf-panel="5" aria-labelledby="shw-h-chss">
+      <div class="shw__fig">
+        <a class="shw__visual" href="/projects/chess-trainer/" tabindex="-1"><img src="/media/chess-trainer/cover.png" alt="Dot chart of blitz tactics allowed per 100 games over the last 12 months (2,054 games): my moves allowed pins 84% more often than my opponents&#39; moves, skewers 74% and knight forks 39%." loading="lazy" decoding="async"></a>
+      </div>
+      <div class="shw__text">
+        <div class="shw__top">
+          <span><b>CHSS</b> · Bots, solvers and games</span>
+          <span class="shw__stamp shw__stamp--done">Done, Oct 2026</span>
+        </div>
+        <h3 id="shw-h-chss"><a href="/projects/chess-trainer/">A chess trainer built from my blunders in over 12,000 online games</a></h3>
+        <dl class="shw__rows">
+          <div><dt>What it does</dt><dd>Stockfish checked every move of my online games against my opponents’ moves in the same games, then 1,212 of the positions became a browser trainer with spaced repetition.</dd></div>
+<div><dt>My part</dt><dd>The games are mine, 12,217 of them since 2018, and so are the blunders. I allow pins 84% more often than my opponents do.</dd></div>        </dl>
+        <dl class="shw__figs"><div><dt>Games checked by the engine</dt><dd>11,907 (819,411 positions)</dd></div><div><dt>Trainer positions</dt><dd>1,212 from my own games</dd></div></dl>
+<ul class="shw__stack" aria-label="Made with"><li>Python</li><li>Stockfish</li><li>JavaScript</li></ul>        <div class="shw__acts">
+          <a class="shw__go" href="/projects/chess-trainer/">Open the project<span aria-hidden="true"> →</span></a>
+<a class="shw__alt" href="/apps/chess-trainer/">Run the app</a>        </div>
+      </div>
+    </article>
+    <nav class="shw__pager" aria-label="Featured projects, one by one" data-shelf-pager hidden>
+      <button type="button" data-shelf-step="-1"><span aria-hidden="true">←</span> <span data-shelf-label="-1">Previous</span></button>
+      <span class="shw__pos" data-shelf-pos aria-live="polite"></span>
+      <button type="button" data-shelf-step="1"><span data-shelf-label="1">Next</span> <span aria-hidden="true">→</span></button>
+    </nav>
+  </div>
+</section>
   <div class="scr-grid">
     <div>
       <section class="scr" aria-labelledby="lead-h">
@@ -248,7 +405,7 @@
   </div>
 
   <section class="scr" aria-labelledby="board-h">
-    <h2 class="scr__title" id="board-h"><span>Projects: 9 live, 38 done</span><a href="/projects/">All 47</a></h2>
+    <h2 class="scr__title" id="board-h"><span>More projects: 9 live, 38 done</span><a href="/projects/">All 47</a></h2>
     <div class="scr__body scr__body--flush"><table class="qb">
   <thead><tr><th scope="col">Code</th><th scope="col">Project</th><th scope="col" class="hide-sm">Key figure</th><th scope="col">Status</th><th scope="col" class="hide-sm">Updated</th><th scope="col">App</th></tr></thead>
   <tbody><tr data-href="/projects/probability-engine/">
@@ -265,13 +422,6 @@
   <td class="qb__st qb__st--done">Done</td>
   <td class="qb__date hide-sm"><time datetime="2026-12-03">3 Dec</time></td>
   <td class="qb__run"><a href="/apps/market-weather/" aria-label="Open the MWX app">Run</a></td>
-</tr><tr data-href="/projects/optimal-execution/">
-  <td class="qb__code">OPEX</td>
-  <td class="qb__name"><a href="/projects/optimal-execution/">How should you buy $50,000 of an illiquid stock?</a></td>
-  <td class="qb__fig hide-sm">Passive pegging (median), all 3 groups<small>Cheapest typical order, 124 test days</small></td>
-  <td class="qb__st qb__st--done">Done</td>
-  <td class="qb__date hide-sm"><time datetime="2026-12-03">3 Dec</time></td>
-  <td class="qb__run"><a href="/apps/optimal-execution/" aria-label="Open the OPEX app">Run</a></td>
 </tr><tr data-href="/projects/hidden-factor-detector/">
   <td class="qb__code">HFAC</td>
   <td class="qb__name"><a href="/projects/hidden-factor-detector/">Hidden factor detector: what is a portfolio really exposed to?</a></td>
@@ -307,13 +457,6 @@
   <td class="qb__st qb__st--done">Done</td>
   <td class="qb__date hide-sm"><time datetime="2026-12-02">2 Dec</time></td>
   <td class="qb__run"><a href="/apps/market-regime-oracle/" aria-label="Open the MRO app">Run</a></td>
-</tr><tr data-href="/projects/earnings-casino/">
-  <td class="qb__code">ECAS</td>
-  <td class="qb__name"><a href="/projects/earnings-casino/">Bayesian Earnings Casino: the odds of a beat, and what they are worth</a></td>
-  <td class="qb__fig hide-sm">AUC 0.72, log loss 0.505 vs 0.563 pooled<small>EPS-beat forecasts, 2019-25 out of sample</small></td>
-  <td class="qb__st qb__st--done">Done</td>
-  <td class="qb__date hide-sm"><time datetime="2026-12-02">2 Dec</time></td>
-  <td class="qb__run"><a href="/apps/earnings-casino/" aria-label="Open the ECAS app">Run</a></td>
 </tr><tr data-href="/projects/financial-time-machine/">
   <td class="qb__code">FTM</td>
   <td class="qb__name"><a href="/projects/financial-time-machine/">Financial Time Machine: when did the economics change?</a></td>
@@ -335,6 +478,20 @@
   <td class="qb__st qb__st--done">Done</td>
   <td class="qb__date hide-sm"><time datetime="2026-11-29">29 Nov</time></td>
   <td class="qb__run"><a href="/apps/market-particle-filter/" aria-label="Open the MPF app">Run</a></td>
+</tr><tr data-href="/projects/merger-arb/">
+  <td class="qb__code">MARB</td>
+  <td class="qb__name"><a href="/projects/merger-arb/">A merger-arbitrage lab</a></td>
+  <td class="qb__fig hide-sm">Potentially attractive, small size only<small>Verdict (24 Nov close, triple-checked 25 Nov)</small></td>
+  <td class="qb__st qb__st--live">Live</td>
+  <td class="qb__date hide-sm"><time datetime="2026-11-25">25 Nov</time></td>
+  <td class="qb__run"><a href="/apps/merger-arb/" aria-label="Open the MARB app">Run</a></td>
+</tr><tr data-href="/projects/volatility-desk/">
+  <td class="qb__code">VOLD</td>
+  <td class="qb__name"><a href="/projects/volatility-desk/">A cross-asset volatility desk on thirty years of option data</a></td>
+  <td class="qb__fig hide-sm">99.5 million, 1996–2026<small>Option rows analysed</small></td>
+  <td class="qb__st qb__st--done">Done</td>
+  <td class="qb__date hide-sm"><time datetime="2026-11-25">25 Nov</time></td>
+  <td class="qb__run"><a href="/apps/volatility-desk/" aria-label="Open the VOLD app">Run</a></td>
 </tr></tbody>
 </table></div>
   </section>
@@ -374,6 +531,6 @@
 <p>Nothing on this site is investment advice. I am not a licensed financial adviser, and I may hold positions in securities I write about.</p>  </div>
 </footer>
 <script src="/static/js/site.js?v=760444fd" defer></script>
-<script src="/static/js/terminal.js?v=5e333154" defer></script>
+<script src="/static/js/terminal.js?v=52c66869" defer></script>
 </body>
 </html>
