@@ -126,8 +126,8 @@ lab</strong>: run any strategy on any seed, optionally against penny-jumpers or 
 with its exact market impact (the same market with and without your order). <strong>Compare</strong>, <strong>Results</strong> and <strong>Math</strong>
 (the formulas, recomputed as you move the sliders).</p>
 <div id="oel-app"></div>
-<link rel="stylesheet" href="https://rasmuscodes.github.io/apps/optimal-execution/app/oel.css?v=20261215a">
-<script type="module" src="https://rasmuscodes.github.io/apps/optimal-execution/app/oel.js?v=20261215a"></script>
+<link rel="stylesheet" href="https://rasmuscodes.github.io/apps/optimal-execution/app/oel.css?v=20261220a">
+<script type="module" src="https://rasmuscodes.github.io/apps/optimal-execution/app/oel.js?v=20261220a"></script>
 <h2 id="what-i-found">What I found <a class="header-anchor" href="#what-i-found">#</a></h2>
 <p><em>Correction, 15 December 2026: the simulator has been recalibrated. The size error described in the next correction
 had also made the touch depth the simulator was calibrated to 2% to 13% too high. As written down in advance, I
@@ -272,10 +272,11 @@ large, and the code divides them by 100 where the data are loaded. Simulator res
 market and replay results are backtests with modelled impact; this lab never trades.</p>
 <h2 id="how-its-built">How it’s built <a class="header-anchor" href="#how-its-built">#</a></h2>
 <p>A Python package (order book, simulator, execution engine and strategies, theory, MDP and RL, data and
-calibration) with 80 tests, run in CI on Linux and Windows; pre-registered experiments over 133,800 simulated and
+calibration) with 91 tests, run in CI on Linux and Windows; pre-registered experiments over 133,800 simulated and
 120,420 replayed parent orders, and a pre-registered measurement on the test days’ quotes; machine-readable results,
-manifests and run records for the rest of my research platform; and the terminal above in plain JavaScript with
-Plotly, running the same package in Pyodide.</p>
+manifests and run records for the rest of my research platform, with DuckDB views over them; and the terminal above
+in React and TypeScript with Plotly, running the same package in Pyodide (built without Node, with 114 checks of its
+own).</p>
 ]]></content:encoded></item><item><title>Hidden factor detector: what is a portfolio really exposed to?</title><link>https://rasmuscodes.github.io/projects/hidden-factor-detector/</link><guid isPermaLink="true">https://rasmuscodes.github.io/projects/hidden-factor-detector/</guid><pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate><description>Principal components, factor analysis and random-matrix tests written from scratch to find the common drivers behind asset returns, compared with economic factors, and tested on 60 years of stock data with pre-registered questions - plus a terminal below that runs on your own CSV files.</description><category>factor models</category><category>pca</category><category>portfolio risk</category><category>linear algebra</category><category>python</category><category>javascript</category><content:encoded><![CDATA[<p>A portfolio spread over ten sectors can still be one bet. I built a tool to find out what a portfolio is really exposed to beyond its sector labels. The linear algebra is written from scratch and checked against numpy, SciPy, scikit-learn and statsmodels: covariance estimators, Householder QR, a symmetric eigensolver, SVD, principal component analysis, the random-matrix and information criteria that count factors, varimax and promax rotations, robust PCA, maximum-likelihood and Bayesian factor analysis, and Kalman-filter dynamic factor models. On top of it sit exposure analysis, risk decomposition, the search for hidden factors left after the market and the sectors, tracking of exposures over time, portfolio construction and a historical shock simulator.</p>
 <p>The terminal below is a JavaScript port of that engine running in your browser. It opens with the 49 US industry portfolios from Ken French’s data library and a 12-industry portfolio; you can change the weights, or load your own returns and holdings as CSV files, which never leave your machine. The Research tab summarises the pre-registered tests; the Data tab lists every source with the date of its last observation.</p>
 <div class="hfd-wrap"><iframe id="hfd-demo" src="https://rasmuscodes.github.io/apps/hidden-factor-detector/index.html?embed=1&v=d13409cbcb" title="Hidden factor detector terminal" loading="lazy"></iframe></div>
