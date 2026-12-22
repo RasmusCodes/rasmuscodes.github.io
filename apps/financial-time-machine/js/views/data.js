@@ -13,7 +13,7 @@ export function mount(panel, ctx) {
     ["results/monitor/alerts.csv / .json", "flat", "every alert: entity, metric, dates, label, magnitude, title"],
     ["results/experiments/<ID>/result.json", "experiment.schema.json", "settings, seeds, code commit and source hash, verdicts, metrics, table hashes"],
     ["results/experiments/<ID>/*.csv", "per table", "experiment tables"], ["results/calibration/monitor_thresholds.json", "ftm.calibration/1", "alarm thresholds and the ARL0 they achieve on simulated data"],
-    ["project.json, rts.yaml", "–", "project metadata and the quant-terminal manifest"]];
+    ["project.json, quant-terminal.yaml", "–", "project metadata and the quant-terminal manifest"]];
   const rest = [["GET", "/health", "–", "status, versions, whether monitor results exist"], ["GET", "/meta", "–", "project.json"], ["GET", "/series", "–", "monitor index"],
     ["GET", "/series/{entity}/{metric}", "–", "one monitor result"], ["GET", "/alerts", "entity, metric, label", "filtered alerts"], ["GET", "/experiments", "–", "experiment summaries and verdicts"],
     ["POST", "/detect", '{"values": [...], "detector": "bocpd" | "cusum" | "self_starting_cusum" | "page_hinkley" | "pelt", "params": {...}}', "statistic path, alarms, change locations"],

@@ -388,7 +388,7 @@ export function downloads(root, D) {
     panel(12, "Machine-readable outputs",
       h("p", "Every experiment record carries its protocol, data provenance (dataset hashes and licence classes), model version, git commit and timestamps. Schemas: ",
         h("a", { href: "https://github.com/RasmusCodes/hawkes-market-detective/blob/main/docs/SCHEMAS.md", target: "_blank", rel: "noopener" }, "docs/SCHEMAS.md"), "."),
-      h("p", h("a", { href: dataUrl("results/index.json"), download: "" }, "index.json"), " · ", h("a", { href: dataUrl("results/rts_experiments.json"), download: "" }, "rts_experiments.json"),
+      h("p", h("a", { href: dataUrl("results/index.json"), download: "" }, "index.json"), " · ", h("a", { href: dataUrl("results/terminal_experiments.json"), download: "" }, "terminal_experiments.json"),
         " · ", h("a", { href: "https://github.com/RasmusCodes/hawkes-market-detective/blob/main/project.json", target: "_blank", rel: "noopener" }, "project.json")),
       h("p", "Live outputs: ", h("a", { href: dataUrl("results/live/session_snapshot.json"), download: "" }, "session_snapshot.json"),
         " (the recorded session, aggregates only) · ", h("a", { href: dataUrl("results/live/daily_alerts.json"), download: "" }, "daily_alerts.json"),

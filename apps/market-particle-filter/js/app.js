@@ -650,10 +650,10 @@ async function renderData(panel, M) {
     <div class="mpf-grid two" style="margin-top:12px">
       <div class="mpf-card"><h3>Timestamp rules</h3>${table(Object.entries(M?.timestamp_bases || {}).map(([k, v]) => ({ k, v })), [{ label: "basis", key: "k" }, { label: "meaning", key: "v" }])}</div>
       <div class="mpf-card"><h3>Machine-readable integration</h3><ul class="mpf-small">
-        <li><code>project.json</code> and <code>rts.yaml</code>: project metadata for the central platform</li>
+        <li><code>project.json</code> and <code>quant-terminal.yaml</code>: project metadata</li>
         <li><code>results/experiments/&lt;ID&gt;/result.json</code>: schema <code>marketpf.experiment-result/1</code> with run id, model version, config hash, timestamps and data provenance</li>
         <li><code>results/experiments/&lt;ID&gt;/qros-run.json</code>: quant-research-os run manifest</li>
-        <li><code>results/rts_experiments.json</code>: experiment index for the quant terminal</li>
+        <li><code>results/terminal_experiments.json</code>: experiment index for the quant terminal</li>
         <li>REST API (optional): <code>python -m marketpf serve</code> → <code>/experiments</code>, <code>/experiments/{id}</code>, <code>/filter/run</code>, <code>/schemas</code></li></ul>
         <p class="mpf-small mpf-muted">Schemas: ${(M?.schemas || []).map((s) => `<a href="${esc(new URL(s, DATA).href)}">${esc(s.split("/").pop())}</a>`).join(", ")}</p></div></div>`;
 }
