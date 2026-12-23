@@ -67,7 +67,7 @@
 
 <aside class="doc-key" aria-label="Project summary">
   <div class="doc-key__rating"><span>OPTL, Since Nov 2026</span><span class="doc-key__stamp doc-key__stamp--live">Live</span></div>
-<dl><div><dt>SPX surface fit, hybrid vs SVI</dt><dd class="is-text">0.11 vs 0.23 vol points (median)</dd></div><div><dt>Static arbitrage in the hybrid surface</dt><dd class="is-text">None, at 213 maturities checked</dd></div><div><dt>VIX recomputed from archived quotes</dt><dd class="is-text">Within 0.01 of Cboe&#39;s close</dd></div><div><dt>Validation tests</dt><dd class="is-text">212</dd></div></dl><ul class="doc-key__stack"><li>Python</li><li>NumPy</li><li>SciPy</li><li>pandas</li><li>SQLite</li></ul></aside>
+<dl><div><dt>SPX surface fit, hybrid vs SVI</dt><dd class="is-text">0.11 vs 0.23 vol points (median)</dd></div><div><dt>Static arbitrage in the hybrid surface</dt><dd class="is-text">None, at 213 maturities checked</dd></div><div><dt>VIX recomputed from archived quotes</dt><dd class="is-text">Within 0.01 of Cboe&#39;s close</dd></div><div><dt>Validation tests</dt><dd class="is-text">230</dd></div></dl><ul class="doc-key__stack"><li>Python</li><li>NumPy</li><li>SciPy</li><li>pandas</li><li>SQLite</li></ul></aside>
     <section class="doc-demo" aria-labelledby="demo-title">
       <div class="doc-demo__bar">
         <h2 id="demo-title">Option strategy builder</h2>
@@ -80,7 +80,7 @@
 
 
     <div class="prose">
-<p>options-lab is an options pricing and volatility research lab, built in phases with one rule: each phase is checked against independent references before the next one starts. Its main underlying is the S&amp;P 500 index (SPX), on free Cboe data. So far it covers pricing, implied-volatility surfaces, a historical data store and volatility forecasting. Trading strategies come next.</p>
+<p>options-lab is an options pricing and volatility research lab, built in phases with one rule: each phase is checked against independent references before the next one starts. Its main underlying is the S&amp;P 500 index (SPX), on free Cboe data. So far it covers pricing, implied-volatility surfaces, a historical data store, volatility forecasting and a first set of option strategies. Backtesting the option structures over history comes next.</p>
 <h2 id="how-it-works">How it works <a class="header-anchor" href="#how-it-works">#</a></h2>
 <ul>
 <li><strong>Pricing.</strong> Black–Scholes with Greeks to third order, an implied-volatility solver, binomial and trinomial trees, a Crank–Nicolson finite-difference solver and Monte Carlo, with American exercise and discrete dividends.</li>
@@ -128,11 +128,11 @@
 <h2 id="limits">Limits <a class="header-anchor" href="#limits">#</a></h2>
 <ul>
 <li>The surface results rest on two SPX closes, 12 and 13 November 2026.</li>
-<li>The store runs on free data only. A WRDS OptionMetrics adapter is written and tested on sample files but not connected, so option-chain history covers only the weeks since the daily archive began.</li>
-<li>The forecasts are statistical results, not trading results: no strategy has been backtested yet.</li>
+<li>The store runs on free data only. A WRDS OptionMetrics adapter is written and tested on sample files but not connected, so option-chain history covers only six closes, 12 to 19 November 2026.</li>
+<li>The forecasts are statistical results, not trading results. The option structures have not been backtested over history: they are checked on five real close-to-close moves and on simulated paths.</li>
 </ul>
 <h2 id="how-its-built">How it’s built <a class="header-anchor" href="#how-its-built">#</a></h2>
-<p>A Python package with NumPy, SciPy and pandas at its core. QuantLib, vollib, Let’s Be Rational, computer algebra and published examples serve as independent references in 212 validation tests. A scheduled task archives the SPX and SPY chains after each weekday close.</p>
+<p>A Python package with NumPy, SciPy and pandas at its core. QuantLib, vollib, Let’s Be Rational, computer algebra and published examples serve as independent references in 230 validation tests. A scheduled task archives the SPX and SPY chains after each weekday close; it has been paused at the 19 November close since Cboe’s free API began refusing this client.</p>
 
     </div>
 

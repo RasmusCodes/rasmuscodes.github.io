@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Forecasting chipmaker revenue against management’s own guidance · Rasmus Suonio</title>
-<meta name="description" content="A point-in-time engine built from SEC filings alone. Its models predict how far 50 chipmakers beat their guidance, but not whether they will.">
+<meta name="description" content="A point-in-time engine built from SEC filings alone. Its models predict how far chipmakers beat their guidance, but not whether they will.">
 <meta name="author" content="Rasmus Suonio">
 <link rel="canonical" href="https://rasmuscodes.github.io/projects/earnings-engine/"><meta property="og:site_name" content="Rasmus Suonio">
 <meta property="og:title" content="Forecasting chipmaker revenue against management’s own guidance">
-<meta property="og:description" content="A point-in-time engine built from SEC filings alone. Its models predict how far 50 chipmakers beat their guidance, but not whether they will.">
+<meta property="og:description" content="A point-in-time engine built from SEC filings alone. Its models predict how far chipmakers beat their guidance, but not whether they will.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://rasmuscodes.github.io/projects/earnings-engine/"><meta property="og:image" content="https://rasmuscodes.github.io/media/earnings-engine/cover.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000">
@@ -53,7 +53,7 @@
   <article class="doc">
     <header class="doc-head">
       <h1>Forecasting chipmaker revenue against management’s own guidance</h1>
-<p class="doc-sub">A point-in-time engine built from SEC filings alone. Its models predict how far 50 chipmakers beat their guidance, but not whether they will.</p>      <div class="doc-by">
+<p class="doc-sub">A point-in-time engine built from SEC filings alone. Its models predict how far chipmakers beat their guidance, but not whether they will.</p>      <div class="doc-by">
         <a href="/about/">Rasmus Suonio</a>
         <a href="/projects/">Projects</a>
         <div class="share" role="group" aria-label="Share" data-share="https://rasmuscodes.github.io/projects/earnings-engine/" data-title="Forecasting chipmaker revenue against management’s own guidance">
@@ -67,7 +67,7 @@
 
 <aside class="doc-key" aria-label="Project summary">
   <div class="doc-key__rating"><span>EENG, Nov 2026</span><span class="doc-key__stamp doc-key__stamp--done">Done</span></div>
-<dl><div><dt>Revenue error vs guidance, 2021–26 holdout</dt><dd class="is-text">2.30% vs 3.32%</dd></div><div><dt>Quarters beating the guidance midpoint</dt><dd class="is-text">82% of 1,777</dd></div><div><dt>Beat-or-miss calls</dt><dd class="is-text">No skill beyond the base rate</dd></div><div><dt>Companies</dt><dd class="is-text">50, 13 since acquired</dd></div></dl><div class="doc-key__links"><a href="https://github.com/RasmusCodes/earnings-engine" target="_blank" rel="noopener"><span>Code on GitHub</span><small>github.com</small></a></div><ul class="doc-key__stack"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>XGBoost</li><li>SQLite</li></ul></aside>
+<dl><div><dt>Revenue error vs guidance, 2021–26 holdout</dt><dd class="is-text">2.30% vs 3.32%</dd></div><div><dt>Quarters beating the guidance midpoint</dt><dd class="is-text">82% of 1,777</dd></div><div><dt>Beat-or-miss calls</dt><dd class="is-text">No skill beyond the base rate</dd></div><div><dt>Companies</dt><dd class="is-text">49, 14 since acquired</dd></div></dl><div class="doc-key__links"><a href="https://github.com/RasmusCodes/earnings-engine" target="_blank" rel="noopener"><span>Code on GitHub</span><small>github.com</small></a></div><ul class="doc-key__stack"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>XGBoost</li><li>SQLite</li></ul></aside>
     <section class="doc-demo" aria-labelledby="demo-title">
       <div class="doc-demo__bar">
         <h2 id="demo-title">How far, not whether</h2>
@@ -86,7 +86,7 @@
 <li><strong>Point-in-time financials.</strong> Every 10-Q and 10-K is replayed in the order EDGAR accepted it, so each quarterly number carries the timestamp of the filing that first reported it. Restatements become new versions instead of overwriting history, and targets are always the first-reported values.</li>
 <li><strong>Release times.</strong> The time of each earnings release comes from the 8-K filed with it. Each forecast is made at the last market close before that release, when the quarter is over but not yet reported.</li>
 <li><strong>Guidance.</strong> A parser reads management’s revenue and gross-margin outlook from 3,198 earnings press releases, whether it is written as a range, a plus-or-minus figure, a table or a bullet list.</li>
-<li><strong>Universe.</strong> 50 companies, 13 of them since acquired (Xilinx, Mellanox and Maxim among them), so the sample is not just today’s survivors. A company-quarter counts only if the trailing revenue known at the time was at least $500M.</li>
+<li><strong>Universe.</strong> 49 companies, 14 of them since acquired (Xilinx, Mellanox and Maxim among them), so the sample is not just today’s survivors. A company-quarter counts only if the trailing revenue known at the time was at least $500M.</li>
 <li><strong>Validation.</strong> Models are refit each quarter on results that were public before it. Every choice was made on 2013–2020; the 2021–2026 holdout was run once. Significance comes from Diebold-Mariano tests (a standard way to compare two sets of forecast errors) that treat each reporting season as one block of evidence.</li>
 </ul>
 <h2 id="what-the-data-say-before-any-model">What the data say before any model <a class="header-anchor" href="#what-the-data-say-before-any-model">#</a></h2>
