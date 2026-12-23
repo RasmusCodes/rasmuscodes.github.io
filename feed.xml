@@ -126,8 +126,8 @@ lab</strong>: run any strategy on any seed, optionally against penny-jumpers or 
 with its exact market impact (the same market with and without your order). <strong>Compare</strong>, <strong>Results</strong> and <strong>Math</strong>
 (the formulas, recomputed as you move the sliders).</p>
 <div id="oel-app"></div>
-<link rel="stylesheet" href="https://rasmuscodes.github.io/apps/optimal-execution/app/oel.css?v=20261220a">
-<script type="module" src="https://rasmuscodes.github.io/apps/optimal-execution/app/oel.js?v=20261220a"></script>
+<link rel="stylesheet" href="https://rasmuscodes.github.io/apps/optimal-execution/app/oel.css?v=20261222a">
+<script type="module" src="https://rasmuscodes.github.io/apps/optimal-execution/app/oel.js?v=20261222a"></script>
 <h2 id="what-i-found">What I found <a class="header-anchor" href="#what-i-found">#</a></h2>
 <p><em>Correction, 15 December 2026: the simulator has been recalibrated. The size error described in the next correction
 had also made the touch depth the simulator was calibrated to 2% to 13% too high. As written down in advance, I
@@ -272,7 +272,7 @@ large, and the code divides them by 100 where the data are loaded. Simulator res
 market and replay results are backtests with modelled impact; this lab never trades.</p>
 <h2 id="how-its-built">How it’s built <a class="header-anchor" href="#how-its-built">#</a></h2>
 <p>A Python package (order book, simulator, execution engine and strategies, theory, MDP and RL, data and
-calibration) with 91 tests, run in CI on Linux and Windows; pre-registered experiments over 133,800 simulated and
+calibration) with 97 tests, run in CI on Linux and Windows; pre-registered experiments over 133,800 simulated and
 120,420 replayed parent orders, and a pre-registered measurement on the test days’ quotes; machine-readable results,
 manifests and run records for the rest of my research platform, with DuckDB views over them; and the terminal above
 in React and TypeScript with Plotly, running the same package in Pyodide (built without Node, with 114 checks of its
