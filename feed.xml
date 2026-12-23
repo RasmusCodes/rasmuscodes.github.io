@@ -126,8 +126,8 @@ lab</strong>: run any strategy on any seed, optionally against penny-jumpers or 
 with its exact market impact (the same market with and without your order). <strong>Compare</strong>, <strong>Results</strong> and <strong>Math</strong>
 (the formulas, recomputed as you move the sliders).</p>
 <div id="oel-app"></div>
-<link rel="stylesheet" href="https://rasmuscodes.github.io/apps/optimal-execution/app/oel.css?v=20261222a">
-<script type="module" src="https://rasmuscodes.github.io/apps/optimal-execution/app/oel.js?v=20261222a"></script>
+<link rel="stylesheet" href="https://rasmuscodes.github.io/apps/optimal-execution/app/oel.css?v=20261223a">
+<script type="module" src="https://rasmuscodes.github.io/apps/optimal-execution/app/oel.js?v=20261223a"></script>
 <h2 id="what-i-found">What I found <a class="header-anchor" href="#what-i-found">#</a></h2>
 <p><em>Correction, 15 December 2026: the simulator has been recalibrated. The size error described in the next correction
 had also made the touch depth the simulator was calibrated to 2% to 13% too high. As written down in advance, I
