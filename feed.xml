@@ -1,66 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Rasmus Suonio</title><link>https://rasmuscodes.github.io/</link><description>Company research that states the call, the price and the evidence; the trading bots, simulators and data tools I build; a portfolio shown by weight; and essays.</description><language>en</language><atom:link href="https://rasmuscodes.github.io/feed.xml" rel="self" type="application/rss+xml"/><item><title>Prediction-market probability engine: combining evidence without counting it twice</title><link>https://rasmuscodes.github.io/projects/probability-engine/</link><guid isPermaLink="true">https://rasmuscodes.github.io/projects/probability-engine/</guid><pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate><description>A forecasting engine that aggregates correlated sources with Bayes’ rule, compares the result with Kalshi prices after fees, and keeps a tamper-evident record of its own forecasts - every algorithm derived and built from scratch, and tested in five pre-registered studies.</description><category>bayesian statistics</category><category>forecasting</category><category>prediction markets</category><category>calibration</category><category>kalshi</category><category>kelly criterion</category><content:encoded><![CDATA[<p>A forecast is only as good as the way its evidence is combined. Two analysts reading the same yield curve are one piece of evidence, not two; three independent signals deserve more confidence than their average. I built an engine that estimates event probabilities from several sources, combines them with Bayes’ rule while discounting the evidence they share, compares the result with prediction-market prices after spreads and fees, sizes positions under explicit risk limits, and keeps score of its own calibration in a hash-chained ledger that cannot be edited after the fact. I used it to learn the mathematics properly: Bayesian updating, Bayesian networks, Markov chains, Monte Carlo, proper scoring rules, calibration and information theory are derived step by step in a twelve-chapter tutorial, implemented from scratch with NumPy, and checked against SciPy, scikit-learn, statsmodels, pgmpy and quantecon.</p>
-<p>The terminal below runs the engine in your browser. The overview answers the five research questions from the study results; the dashboard lists live forecasts next to the Kalshi quotes they were made against; the updating and evidence-tree tabs show every intermediate calculation, including a small Bayesian network for a merger approval and real news headlines that count once however many sites copied them; the market tab turns a model probability and a quote into expected value after fees and a position size; the simulator runs correlated events and Markov chains.</p>
-<link rel="stylesheet" href="https://rasmuscodes.github.io/apps/probability-engine/terminal.css?v=20261208a">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<div id="pe-terminal" class="pe-terminal" data-base="/apps/probability-engine/"><p class="pe-loading">Loading the terminal...</p></div>
-<script src="https://rasmuscodes.github.io/apps/probability-engine/pmpe.js?v=20261216a"></script>
-<script src="https://rasmuscodes.github.io/apps/probability-engine/data/terminal_data.js?v=20261216a"></script>
-<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script src="https://rasmuscodes.github.io/apps/probability-engine/terminal.js?v=20261217a"></script>
-<h2 id="what-i-found">What I found <a class="header-anchor" href="#what-i-found">#</a></h2>
-<p>I wrote down every question, data split and hypothesis and pushed it to GitHub before loading any outcome data, then scored each test window once.</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Question</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>When does Bayesian aggregation beat simple averaging?</td>
-<td>When the sources know different things and there is enough data to learn how much they overlap. On 41,814 earnings announcements from 2012 to 2026, dependence-adjusted Bayes beat the linear pool by 0.023 nats of log loss per forecast and naive Bayes by 0.002 (both significant after correcting for multiple tests). On US recessions since 1990, with only 14 recession quarters, it did not beat simple averaging, and the professional forecasters’ survey on its own was best.</td>
-</tr>
-<tr>
-<td>How should correlated sources be handled?</td>
-<td>Never by adding their log-likelihood ratios. Naive Bayes was the worst recession forecast of all (log loss 0.497 against 0.356 for the base rate). In simulations where the truth is known, its excess loss climbs to 0.53 as the sources’ correlation rises to 0.9, while weighting each source by how much new information it adds stays within 0.006 of the truth.</td>
-</tr>
-<tr>
-<td>How much information is already in market prices?</td>
-<td>For US macro releases, everything the public nowcasts carry. On 948 Kalshi markets for CPI, GDP, payrolls and unemployment, the price 24 hours before close had a log loss of 0.409 against 0.510 for a model built from the Cleveland Fed and Atlanta Fed nowcasts, and the model added nothing beyond the price. Prices had resolved most of the uncertainty a week before the release. A second venue tells the same story: on 281 matched propositions about the same CPI, unemployment, Fed and payroll numbers, Kalshi and Polymarket prices had a correlation of 0.989, with log loss 0.366 for Kalshi and 0.377 for Polymarket. The pre-registered test did find extra information in Kalshi’s price, but it comes from 10 pairs that the venues settled differently, nine of them releases disrupted by the 2025 government shutdown; without them it disappears. The first run of this comparison read settlement prices by mistake; it is kept, marked invalid, and was run again.</td>
-</tr>
-<tr>
-<td>Can base rates improve calibration?</td>
-<td>Yes. Shrinking a company’s short beat history toward the population helped, and a two-year rolling base rate beat an all-history one, because the share of companies beating consensus drifted from 63% in 2012 to 76% in 2026.</td>
-</tr>
-<tr>
-<td>Does a probability difference pay after costs?</td>
-<td>Not here. Buying whenever the model’s expected value beat the quote by two cents after Kalshi’s fees lost 4.6 cents per contract over 636 trades, against an apparent edge of 16.1 cents. The largest disagreements were mostly where the model was wrong.</td>
-</tr>
-</tbody>
-</table></div>
-<h2 id="the-live-ledger">The live ledger <a class="header-anchor" href="#the-live-ledger">#</a></h2>
-<p>The engine records real forward forecasts, each stored next to the Kalshi quote seen at the same moment. Every record carries the hash of the one before it, so changing an old forecast breaks the chain, and each version of the ledger is dated by its commit to the public repository. So far 90 forecasts have settled over two release days: 33 for the November 2026 payrolls and unemployment-rate markets on 4 December and 57 for the November CPI markets on 10 December. On the 42 with a two-sided quote, the market’s Brier score was 0.189 against 0.219 for the model, and the market scored better on 34 of them, in line with the study. Two release days are a running record, not a test. A scheduled job checks for new markets and settlements every day, and the terminal above loads the current ledger from GitHub and recomputes every hash in your browser. The same job then records Polymarket’s price for each forecast’s proposition at the time of the forecast, where Polymarket lists the same proposition, and the terminal loads that comparison from GitHub as well. The ledger itself never trades.</p>
-<h2 id="news-as-evidence">News as evidence <a class="header-anchor" href="#news-as-evidence">#</a></h2>
-<p>News repeats itself: one report appears on several sites under the same title, and a market price has usually absorbed it already. The engine keeps a headline only if it was published before the forecast, merges copies with nearly identical titles into one story, and discounts a story’s copies, related stories and, when the market price is the starting point, the share of the news the price already reflects. The news panel in the evidence-tree tab shows this on the 57 headlines a news search returned for the CPI forecast of 9 December. Of those, 28 appeared only after the forecast was made, some reporting the result, although the search asked for nothing later. As an illustration, scoring the three copies of one story at a likelihood ratio of 2 moves a naive estimate from the market’s 70.5% to 95.0%; counting the copies once gives 83.4%, and allowing for what the price already reflected leaves 71.3%.</p>
-<h2 id="research-briefs-and-capped-orders">Research briefs and capped orders <a class="header-anchor" href="#research-briefs-and-capped-orders">#</a></h2>
-<p>The studies and the ledger only read prices. A separate layer, off unless switched on, turns research briefs into Kalshi orders under hard limits. A brief is a small JSON file with a probability, its interval, the sources behind it and a record that the market’s settlement rules were checked; a brief older than 24 hours, or one whose rule check failed, is rejected with its reasons. Accepted briefs are combined per market with dependence-adjusted Bayes and recorded in their own hash chain, apart from the public ledger. Each forecast is sized at a quarter of the Kelly stake and passed through a risk guard whose limits a configuration file can tighten but never loosen: a $100 bankroll, $10 per market, $80 open at once, a $15 daily loss limit, at least 4 cents of expected edge per contract after fees, limit orders only, no duplicate or opposing orders, and no new orders while a stop file exists. By default it only records what it would do. It can also print a trade ticket and wait for a yes, or run unattended, and it sends orders to Kalshi’s demo exchange unless a live setting and a confirmation flag are both given. So far it has sent one order, a one-contract test on the demo exchange that filled and matched the exchange’s own records. No strategy in the studies showed an edge after costs, so this is a tested route from an idea to an order, not a source of profit.</p>
-<h2 id="data">Data <a class="header-anchor" href="#data">#</a></h2>
-<p>The recession study uses public data: NBER business-cycle dates, the Philadelphia Fed’s Survey of Professional Forecasters, the New York Fed’s yield-curve file and FRED. The market studies use Kalshi’s public market data, about 16,000 requests covering settled markets in seven forecasting domains, and the venue comparison adds Polymarket’s public market and price-history data for the same macro releases. News headlines come from the GDELT article index; only titles, links and times are kept. The earnings study uses I/B/E/S consensus forecasts and actuals through WRDS. That dataset is licensed, so the repository and this page carry only aggregated results; Kalshi price histories are not redistributed either. Every downloaded file is stored with its URL, retrieval time and SHA-256, and every result records the hashes of its inputs and the code commit that produced it.</p>
-<h2 id="how-it-is-built">How it is built <a class="header-anchor" href="#how-it-is-built">#</a></h2>
-<p>The <code>pmpe</code> Python package has a core of from-scratch mathematics (special functions, conjugate updating and empirical Bayes, Bayesian networks with variable elimination and d-separation, Markov chains, Monte Carlo with variance reduction and Gaussian-copula correlated events, proper scoring rules with the exact Murphy decomposition, calibration maps, information theory and Kelly sizing). Around it sit a market layer with Kalshi’s and Polymarket’s fee schedules and rounding-aware settlement rules, the forecast ledger, a news input, the studies, the capped order layer, a command-line tool and an HTTP API. There are 373 Python tests, continuous integration on GitHub, and the browser engine matches the Python code on 62 reference values. The project describes itself in machine-readable files that my research terminal and experiment registry read.</p>
-<h2 id="limits">Limits <a class="header-anchor" href="#limits">#</a></h2>
-<ul>
-<li>Recession evidence is thin: 14 recession quarters out of sample.</li>
-<li>Market prices are taken from hourly data at one decision time, and executable size beyond the displayed depth is not modelled.</li>
-<li>The earnings study covers S&amp;P 500 companies and uses the last monthly consensus snapshot before each announcement.</li>
-<li>M&amp;A, regulatory, product-launch and political markets are covered by the engine and a descriptive study of how prices sharpen, but not by an outcome-level forecasting test.</li>
-<li>Market prices come from Kalshi and, for the venue comparison, Polymarket; both are midpoints, not executable prices with size. Evidence enters as source probabilities, items typed in by hand, or news headlines published before the forecast. Each headline needs a reader’s likelihood ratio, and nothing here tests whether scored news improves forecasts.</li>
-<li>The order layer has sent one test order, on Kalshi’s demo exchange; it has not traded real money.</li>
-</ul>
-]]></content:encoded></item><item><title>Market weather forecasts: judging models by their uncertainty</title><link>https://rasmuscodes.github.io/projects/market-weather/</link><guid isPermaLink="true">https://rasmuscodes.github.io/projects/market-weather/</guid><pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate><description>Gaussian processes, Bayesian regression, GARCH and conformal prediction built from scratch and tested on a pre-registered holdout across rates, credit, commodities, equities, revenue and earnings, with a research terminal that runs Gaussian processes in your browser.</description><category>forecasting</category><category>gaussian processes</category><category>bayesian statistics</category><category>conformal prediction</category><category>volatility</category><category>python</category><content:encoded><![CDATA[<p>A weather forecast says “70% chance of rain”, not “it will rain”. I built a forecasting laboratory that holds market models to the same standard: every model returns a full predictive distribution, and models are scored on how good and how honest their uncertainty is (CRPS, interval coverage, calibration tests). The mathematics is implemented from scratch in NumPy and checked against scikit-learn, statsmodels, arch and MAPIE: kernels, Gaussian-process regression with marginal-likelihood optimisation, a heteroscedastic GP, Bayesian linear regression, AR and GARCH models, split and adaptive conformal prediction, and risk-neutral densities from option prices.</p>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Rasmus Suonio</title><link>https://rasmuscodes.github.io/</link><description>Company research that states the call, the price and the evidence; the trading bots, simulators and data tools I build; a portfolio shown by weight; and essays.</description><language>en</language><atom:link href="https://rasmuscodes.github.io/feed.xml" rel="self" type="application/rss+xml"/><item><title>Market weather forecasts: judging models by their uncertainty</title><link>https://rasmuscodes.github.io/projects/market-weather/</link><guid isPermaLink="true">https://rasmuscodes.github.io/projects/market-weather/</guid><pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate><description>Gaussian processes, Bayesian regression, GARCH and conformal prediction built from scratch and tested on a pre-registered holdout across rates, credit, commodities, equities, revenue and earnings, with a research terminal that runs Gaussian processes in your browser.</description><category>forecasting</category><category>gaussian processes</category><category>bayesian statistics</category><category>conformal prediction</category><category>volatility</category><category>python</category><content:encoded><![CDATA[<p>A weather forecast says “70% chance of rain”, not “it will rain”. I built a forecasting laboratory that holds market models to the same standard: every model returns a full predictive distribution, and models are scored on how good and how honest their uncertainty is (CRPS, interval coverage, calibration tests). The mathematics is implemented from scratch in NumPy and checked against scikit-learn, statsmodels, arch and MAPIE: kernels, Gaussian-process regression with marginal-likelihood optimisation, a heteroscedastic GP, Bayesian linear regression, AR and GARCH models, split and adaptive conformal prediction, and risk-neutral densities from option prices.</p>
 <p>The tests are walk-forward on real data: US equity returns and realized volatility since 1926, 2- and 10-year Treasury yields, the Baa credit spread, Brent and Henry Hub, S&amp;P 500 implied volatility and option-implied distributions, semiconductor revenue growth against company guidance, and S&amp;P 500 earnings. Kernels and benchmarks were chosen on 2000-2014, and the hypotheses were pre-registered in a public commit before the 2015-2026 and 1936-1999 holdouts were run.</p>
 <p>The terminal below fits Gaussian processes in your browser on real Treasury yields, oil and gas prices and equity volatility: choose a kernel, move the hyperparameters or let the optimiser maximise the marginal likelihood, and watch the bands. Other tabs take the mathematics apart (kernel matrices, the Cholesky factor, the likelihood surface, Bayesian updating, conformal intervals under a volatility break, a risk-neutral density built from a smile) and show every holdout result. A Live tab carries the test forward: forecasts from the frozen models are written to an append-only ledger before the outcome exists and scored when it arrives. The ledger started in December 2026; far too few forecasts have matured to judge.</p>
 <div id="mwf-app"></div>
@@ -1505,4 +1444,94 @@ own).</p>
 </ul>
 <h2 id="how-its-built">How it’s built <a class="header-anchor" href="#how-its-built">#</a></h2>
 <p>A Python package (NumPy, pandas, scikit-learn, LightGBM) with 41 tests, checkpointed experiment runners and a registry of every run. The lab is a JavaScript port of the methods that runs in a Web Worker; 29 checks confirm it reproduces the Python library’s weights and forecasts to about one part in a trillion. The CRSP, Compustat, I/B/E/S and OptionMetrics data are licensed and not published; the lab shows only portfolio-level results.</p>
+]]></content:encoded></item><item><title>A research operating system that catches the mistakes behind good-looking backtests</title><link>https://rasmuscodes.github.io/projects/research-os/</link><guid isPermaLink="true">https://rasmuscodes.github.io/projects/research-os/</guid><pubDate>Sun, 22 Nov 2026 12:00:00 +0000</pubDate><description>An experiment registry, data-provenance layer and statistical validation framework for quant research, shown on a synthetic market where the right answers are known.</description><category>research infrastructure</category><category>reproducibility</category><category>backtesting</category><category>multiple testing</category><category>python</category><content:encoded><![CDATA[<p>Most backtests that look good are wrong for boring reasons: the researcher tried forty variants and reported the best, joined data on a date before it was published, tested on today’s surviving stocks, kept peeking at the holdout, or rewrote the hypothesis after seeing the result. None of that is visible in a Sharpe ratio. I built a research operating system that records every experiment with its hypothesis, data versions, code, parameters and seed, and then checks the record for exactly these failures.</p>
+<p>The demo below is a real registry, exported to the browser. It replays two months of research on a synthetic market in which I planted the effects, so every verdict can be checked against the truth. A profitability effect is real, momentum is real but fades, short-term reversal is real only before trading costs, and futures trend rules have no edge at all. The research script also makes the classic mistakes on purpose. Everything is synthetic and the dates are simulated.</p>
+<div class="qros-wrap"><iframe id="qros-demo" src="https://rasmuscodes.github.io/apps/research-os/index.html?embed=1" title="Research OS demo: an interactive experiment registry on synthetic data"></iframe></div>
+<script>
+(function () {
+  var frame = document.getElementById("qros-demo");
+  if (!frame) return;
+  window.addEventListener("message", function (ev) {
+    if (ev.origin !== window.location.origin || ev.source !== frame.contentWindow) return;
+    var d = ev.data || {};
+    if (d.type === "qros-height" && d.height > 300) frame.style.height = Math.ceil(d.height) + "px";
+    if (d.type === "qros-navigate") {
+      var top = frame.getBoundingClientRect().top;
+      if (top < 0) window.scrollBy({ top: top - 90, behavior: "smooth" });
+    }
+  });
+})();
+</script>
+<style>
+.qros-wrap { width: min(1100px, calc(100vw - 48px)); position: relative; left: 50%; transform: translateX(-50%); margin: 28px 0 36px; border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; background: var(--bg); }
+.qros-wrap iframe { display: block; width: 100%; height: 1500px; border: 0; background: transparent; }
+@media (max-width: 640px) { .qros-wrap { width: calc(100vw - 24px); } }
+</style>
+<h2 id="what-the-demo-shows">What the demo shows <a class="header-anchor" href="#what-the-demo-shows">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Lesson</th>
+<th>Evidence in the registry</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A real effect survives every check</td>
+<td>The pre-registered profitability strategy, deflated for its five trials and confirmed on the sealed 2020-2024 holdout (Sharpe 0.83, p = 0.03 on the first look)</td>
+<td>Robust</td>
+</tr>
+<tr>
+<td>In-sample significance is not robustness</td>
+<td>Momentum: deflated Sharpe ratios near 1 in-sample, but the planted effect fades, and the nine variants’ out-of-sample Sharpe ratios range from -0.61 to 0.65</td>
+<td>Fragile</td>
+</tr>
+<tr>
+<td>The best of many tries looks good by luck</td>
+<td>45 moving-average rules on a contract with nothing to time: the best has a Sharpe of 0.38 but a deflated Sharpe ratio of 0.63, and the probability of backtest overfitting is 0.70</td>
+<td>No edge</td>
+</tr>
+<tr>
+<td>Look-ahead is caught from the rows used</td>
+<td>Fundamentals joined on the quarter end instead of the publication date: an in-sample Sharpe of 2.7, and an audit trail of every row used early</td>
+<td>Invalid</td>
+</tr>
+<tr>
+<td>A hypothesis rewritten after the results proves nothing</td>
+<td>“Continuation” failed, was restated as “reversal” with the prediction flipped, and re-tested on the same data</td>
+<td>Invalid</td>
+</tr>
+<tr>
+<td>A holdout is spent by looking</td>
+<td>Three looks were allowed; looks four to eight, by a researcher checking the best trend rules, are flagged</td>
+<td>Invalid</td>
+</tr>
+<tr>
+<td>Survivors, unadjusted prices and unseeded randomness</td>
+<td>A survivor-only universe, returns computed from raw prices with splits, and a random tie-break that never reproduces</td>
+<td>Invalid</td>
+</tr>
+</tbody>
+</table></div>
+<p>The registry grades 75 experiments: 1 robust, 12 fragile, 52 with no edge and 10 invalid. No experiment without a planted effect was graded robust. Real effects can still be graded fragile or no-edge when the evidence is too weak: reversal, for example, is real before costs but not after them.</p>
+<h2 id="how-it-works">How it works <a class="header-anchor" href="#how-it-works">#</a></h2>
+<ul>
+<li><strong>Experiment registry.</strong> A SQLite database records each experiment’s hypothesis and the version it tested, its family of related trials, parameters, seed, code hash, environment, dataset versions, windows, metrics and artifacts. Finished experiments cannot be edited (database triggers refuse it), and every change appends to a hash-chained audit log. The demo’s Audit log tab re-verifies all 793 events in the browser and shows what one edited event does to the chain.</li>
+<li><strong>Data provenance.</strong> Datasets are stored as content-addressed versions, with the transforms that derived them, the time each version was known, and point-in-time joins that audit the rows a strategy actually used. Corporate-action adjustment and a split detector catch unadjusted prices.</li>
+<li><strong>Validation.</strong> Every strategy gets the same treatment: out-of-sample tests adjusted for every trial evaluated on the same window, the deflated Sharpe ratio, the probability of backtest overfitting, stationary-bootstrap intervals, purged cross-validation, walk-forward selection, parameter-plateau and cost sensitivity, and regime analysis. A transparent scorecard turns these into a verdict anyone can recompute.</li>
+<li><strong>Hygiene rules.</strong> 27 rules flag practices that inflate results, from excessive tuning to a holdout opened without declaring it.</li>
+<li><strong>Reproducibility.</strong> Managed experiments re-run from the record and compare result hashes. In the Reproduce tab, your browser re-runs a recorded experiment with a JavaScript port of the generator and strategy and gets the same SHA-256 as the Python run.</li>
+</ul>
+<h2 id="connecting-my-other-projects">Connecting my other projects <a class="header-anchor" href="#connecting-my-other-projects">#</a></h2>
+<p>Other repositories report runs through a language-agnostic manifest (JSON plus a returns file), a one-file Python writer or a dependency-free Rust crate, so no code bases are merged. <code>qros sync</code> connects whole repositories: a connections file names each one and how its results are stored, and each sync imports new and changed records without modifying the repository, then validates them with the same rules as the demo. Pre-registration dates come from the git commit that first added each hypothesis to a repository’s pre-registration document, and are shown as claimed: a commit date is the repository’s own record, not an independent timestamp. I connected 30 of my repositories this way, and the combined registry holds 4,257 experiments in 241 families. It stays on my machine because several of those projects use licensed data. qros also re-ran one recorded run of my Rust market simulator from its stored command, and the run reproduced its event digest exactly.</p>
+<h2 id="limits">Limits <a class="header-anchor" href="#limits">#</a></h2>
+<ul>
+<li>The demo market is synthetic and its effect sizes were chosen to be detectable; real markets are less kind.</li>
+<li>The thresholds (deflated Sharpe ratio of 0.95, PBO of 0.25, a 5% test after correction) are conventions, recorded with every report, not laws.</li>
+<li>The audit log is tamper-evident, not tamper-proof: anyone with write access to the file could rewrite the whole chain, which would change its published head hash.</li>
+<li>The deflated Sharpe ratio assumes a family’s trials come from one idea; mixing unrelated strategies in a family distorts it.</li>
+</ul>
+<h2 id="how-its-built">How it’s built <a class="header-anchor" href="#how-its-built">#</a></h2>
+<p>A Python package (NumPy, pandas, SQLite) of about 9,100 lines, with a command-line interface and Python API, 134 tests checked against independent references (statsmodels for the multiple-testing corrections and Newey-West statistics, the published deflated-Sharpe example, standard SHA-256 vectors), and continuous integration on Linux and Windows that also runs the browser code under Node and the Rust crate’s tests. The dashboard is plain JavaScript and SVG with no libraries; its colours are checked for colour-blind separation in light and dark mode.</p>
 ]]></content:encoded></item></channel></rss>
