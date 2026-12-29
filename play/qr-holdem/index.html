@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>100 bb hold'em in a QR code, byte by byte</title>
+<meta name="description" content="Heads-up no-limit hold'em, 100 big blinds deep, in one QR code, against a 213-byte bot that works out its odds as it plays. Every byte explained, and how to beat it.">
+<style>
+  :root {
+    color-scheme: light;               /* a QR code reads dark on light, so the page stays light */
+    --paper: #ffffff;
+    --ink: #000000;
+    --ink-2: #55595f;                  /* 7.0:1 on paper */
+    --rule: #d3d6db;
+    --wash: #f0f1f3;
+    --red: #c8102e;                    /* card red, 5.9:1 on paper */
+    --red-wash: #fbe7ea;
+    --sans: Bahnschrift, "DIN Alternate", "DIN Next", "Arial Narrow", system-ui, sans-serif;
+    --mono: "Cascadia Mono", Consolas, "SFMono-Regular", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.5 var(--sans); font-variant-numeric: tabular-nums; }
+  main { max-width: 1140px; margin: 0 auto; padding: 40px 28px 96px; }
+  a { color: inherit; }
+  code, .mono { font-family: var(--mono); font-size: 0.88em; }
+  p { max-width: 68ch; margin: 0 0 12px; }
+  h1, h2, h3 { font-stretch: 87.5%; font-weight: 600; line-height: 1.05; margin: 0; }
+  h1 { font-size: clamp(44px, 7vw, 76px); letter-spacing: -0.015em; margin-bottom: 20px; }
+  h2 { font-size: 32px; margin-bottom: 12px; }
+  h3 { font-size: 21px; margin: 28px 0 8px; }
+  .dim { color: var(--ink-2); }
+  button, input { font: inherit; }
+  :focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+
+  /* The hero is the code itself. */
+  .hero { display: grid; grid-template-columns: minmax(240px, 420px) 1fr; gap: 48px; align-items: start; }
+  .hero figure { margin: 0; }
+  .hero img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+  .hero figcaption { font-size: 14px; color: var(--ink-2); margin-top: 8px; }
+  .lede { font-size: 22px; line-height: 1.4; max-width: 36ch; margin-bottom: 24px; }
+  .facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; margin: 0 0 20px; max-width: 62ch; }
+  .facts dt { color: var(--ink-2); }
+  .facts dd { margin: 0; }
+  .facts strong { font-weight: 600; }
+  .play { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; max-width: 62ch; margin: 0 0 28px; }
+  .play .go { display: inline-block; padding: 9px 30px; border-radius: 4px; background: var(--ink); color: var(--paper); font-size: 20px; font-weight: 600; text-decoration: none; }
+  .play .go:hover { background: #33373d; }
+  .play span { color: var(--ink-2); font-size: 15px; }
+  .back { margin: 0 0 20px; font-size: 15px; }
+
+  section { border-top: 2px solid var(--ink); margin-top: 64px; padding-top: 20px; }
+  .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; flex-wrap: wrap; margin-bottom: 16px; }
+  .section-head h3 { margin: 0; }
+
+  /* Every byte. */
+  .parts { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 12px 0 14px; padding: 0; list-style: none; }
+  .parts button { border: 1px solid var(--rule); background: var(--paper); padding: 4px 10px; cursor: pointer; text-align: left; }
+  .parts button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+  .parts .n { color: var(--ink-2); font-size: 14px; margin-left: 6px; }
+  .parts button[aria-pressed="true"] .n { color: #c9ccd1; }
+  .readout { min-height: 3em; border-left: 3px solid var(--ink); padding: 2px 0 2px 12px; margin-bottom: 12px; max-width: 90ch; }
+  .dump { font: 13px/1.55 var(--mono); overflow-x: auto; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 8px 0; }
+  .dump .row { display: flex; white-space: pre; }
+  .dump .off { width: 5ch; flex: none; color: var(--ink-2); text-align: right; padding-right: 1.5ch; user-select: none; }
+  .dump .c { cursor: default; }
+  .dump .p1, .dump .p3, .dump .p5 { background: var(--wash); }
+  .dump .t { font-weight: 700; cursor: pointer; }
+  .dump .x { color: var(--red); font-weight: 700; cursor: pointer; }
+  .dump .dimmed { color: #b9bcc2; }
+  .dump .lit { background: var(--ink); color: var(--paper); }
+  .dump .lit.x { background: var(--red); color: var(--paper); }
+  .pack { margin: 8px 0 0; padding-left: 24px; max-width: 80ch; }
+  .pack li { margin-bottom: 6px; }
+  .loader { font: 13px/1.5 var(--mono); background: var(--wash); padding: 10px 12px; overflow-x: auto; white-space: pre-wrap; word-break: break-all; max-width: 90ch; margin: 10px 0 0; }
+  .loader .digits { color: var(--ink-2); }
+
+  /* The strategy. */
+  .choices { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 12px 0 16px; padding: 0; list-style: none; }
+  .choices button { border: 1px solid var(--rule); background: var(--paper); padding: 4px 10px; cursor: pointer; }
+  .choices button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+  .choices.sub button { font-size: 15px; padding: 2px 9px; }
+  .pre { display: grid; grid-template-columns: minmax(0, 470px) minmax(0, 1fr); gap: 36px; align-items: start; }
+  .grid { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 2px; max-width: 470px; }
+  .cell { position: relative; aspect-ratio: 1; border: 0; padding: 0; background: var(--wash); color: var(--ink); font: 600 11px/1 var(--sans); cursor: pointer; display: grid; place-items: center; }
+  .cell.raise { background: var(--ink); color: var(--paper); }
+  .cell.call { background: var(--red); color: var(--paper); }
+  .cell.sel { outline: 3px solid var(--red); outline-offset: 1px; z-index: 1; }
+  .cell.raise.sel { outline-color: var(--ink); box-shadow: 0 0 0 2px var(--paper) inset; }
+  .key { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 14px; color: var(--ink-2); margin-top: 14px; }
+  .key span::before { content: ""; display: inline-block; width: 14px; height: 14px; vertical-align: -2px; margin-right: 6px; background: var(--wash); }
+  .key .k-raise::before { background: var(--ink); }
+  .key .k-call::before { background: var(--red); }
+  .rule-text { border-left: 3px solid var(--ink); padding-left: 12px; }
+  .rule-text p { margin-bottom: 10px; }
+  .share { font-size: 34px; font-weight: 600; font-stretch: 87.5%; line-height: 1.1; }
+  .price label { display: block; color: var(--ink-2); font-size: 15px; margin-top: 12px; }
+  .price input { width: min(320px, 70vw); accent-color: var(--red); }
+  .price output { font-weight: 600; }
+  .detail { margin-top: 16px; border-left: 3px solid var(--red); padding-left: 12px; min-height: 3em; max-width: 80ch; }
+
+  table { border-collapse: collapse; font-size: 15px; margin-top: 10px; }
+  th, td { text-align: right; padding: 4px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th:first-child, td:first-child { text-align: left; }
+  thead th { font-weight: 600; border-bottom: 2px solid var(--ink); vertical-align: bottom; }
+  td.words { text-align: left; max-width: 34ch; }
+  td.changed { box-shadow: inset 3px 0 0 var(--red); }
+  td .was { color: var(--ink-2); font-size: 13px; display: block; }
+  .post td { text-align: left; }
+  .post td:first-child { white-space: nowrap; }
+  .note { font-size: 15px; color: var(--ink-2); }
+
+  /* Charts. */
+  .charts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
+  figure.chart { margin: 0; }
+  figure.chart h3 { margin-top: 0; }
+  svg text { font-family: var(--sans); fill: var(--ink); }
+  svg .axis text, svg text.dim { fill: var(--ink-2); font-size: 13px; }
+  svg .grid-line { stroke: var(--rule); stroke-width: 1; }
+  svg .hit { fill: transparent; cursor: pointer; }
+  svg .hit:focus-visible { outline: none; stroke: var(--red); stroke-width: 2; }
+  .tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--paper); padding: 6px 10px; font-size: 14px; max-width: 340px; display: none; z-index: 10; }
+  details { margin-top: 16px; }
+  summary { cursor: pointer; }
+  tr.shipped td { font-weight: 600; }
+
+  /* The example hand. */
+  .hand-head { display: flex; flex-wrap: wrap; gap: 12px 40px; align-items: end; margin: 10px 0 16px; }
+  .seat { font-size: 15px; color: var(--ink-2); }
+  .cards { display: flex; gap: 4px; margin-top: 4px; }
+  .card { width: 40px; height: 54px; border: 1.5px solid var(--ink); border-radius: 4px; display: grid; place-items: center; font: 600 19px/1 var(--sans); background: var(--paper); }
+  .card.red { color: var(--red); border-color: var(--red); }
+  .card.hidden { border-style: dashed; color: var(--ink-2); border-color: var(--rule); }
+  .moves { list-style: none; margin: 0; padding: 0; max-width: 860px; }
+  .moves > li { display: grid; grid-template-columns: 7ch 1fr; gap: 4px 16px; padding: 10px 0; border-top: 1px solid var(--rule); }
+  .moves .street { color: var(--ink-2); font-size: 15px; padding-top: 2px; }
+  .moves .act { font-weight: 600; }
+  .moves .why { font-size: 15px; color: var(--ink-2); margin-top: 2px; }
+  .options { display: grid; grid-template-columns: max-content 1fr max-content; gap: 3px 10px; align-items: center; margin-top: 6px; font-size: 15px; max-width: 520px; }
+  .options .bar-wrap { position: relative; height: 12px; }
+  .options .bar { position: absolute; top: 0; height: 12px; background: var(--ink-2); }
+  .options .bar.neg { background: #9aa0a6; }
+  .options .zero { position: absolute; top: -3px; bottom: -3px; width: 1px; background: var(--ink); }
+  .options .chosen { font-weight: 600; }
+  .options .chosen .bar { background: var(--red); }
+
+  footer { margin-top: 64px; border-top: 1px solid var(--rule); padding-top: 16px; font-size: 15px; color: var(--ink-2); }
+  footer code { color: var(--ink); }
+
+  @media (max-width: 820px) {
+    main { padding: 24px 16px 64px; }
+    .hero, .charts, .pre { grid-template-columns: 1fr; }
+    .hero figure { order: 2; }         /* on a phone the code can't scan itself: the Play button comes first */
+    .lede { font-size: 19px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+<script src="holdem-data.js"></script>
+</head>
+<body>
+<main>
+  <p class="back"><a href="/play/">&larr; All games</a></p>
+  <header class="hero">
+    <figure>
+      <img src="qr-holdem.svg" alt="The QR code. It holds the whole game as one data: URL." width="420" height="420">
+      <figcaption id="qr-caption"></figcaption>
+    </figure>
+    <div>
+      <h1>100 bb hold'em</h1>
+      <p class="lede">This code is a complete game of no-limit hold'em, 100 big blinds deep. Open the text it holds in a browser and you play heads-up against a bot whose whole strategy is 213 characters inside the code.</p>
+      <p class="play"><a class="go" href="game.html">Play</a><span>The button opens the exact page the code holds, which unpacks itself. It grew from <a href="../qr-poker/">the push/fold code</a>.</span></p>
+      <dl class="facts" id="facts"></dl>
+    </div>
+  </header>
+
+  <section aria-labelledby="bytes-h">
+    <div class="section-head">
+      <h2 id="bytes-h">Every byte</h2>
+      <span class="dim" id="bytes-total"></span>
+    </div>
+    <p>This is the program the code unpacks to, wrapped into rows. Point at any character to see what it does. The bold characters are the bot: a rank for each of the 169 starting hands, then 44 rules in red. Click one to find it below.</p>
+    <ul class="parts" id="parts"></ul>
+    <div class="readout" id="readout" aria-live="polite"></div>
+    <div class="dump" id="dump"></div>
+    <h3>How it fits</h3>
+    <p id="fit-lede"></p>
+    <ol class="pack" id="pack"></ol>
+    <div class="loader" id="loader"></div>
+  </section>
+
+  <section aria-labelledby="strategy-h">
+    <div class="section-head">
+      <h2 id="strategy-h">The strategy</h2>
+      <span class="dim">213 numbers from 0 to 85</span>
+    </div>
+    <p>Every hand class has a rank: byte <em>c</em> = <em>q</em> says the class is among the top <em>q</em>/85 of the 1,326 starting hands, ordered by equity against a random hand. Before the flop each decision is one more byte, and a hand plays when its rank is at most that byte. After the flop the bot works out its equity against a model of your range, over every runout, and compares it with the rules for that street.</p>
+    <h3>Before the flop</h3>
+    <ul class="choices" id="choices" role="group" aria-label="Preflop decision"></ul>
+    <ul class="choices sub" id="subchoices" role="group" aria-label="How the betting went"></ul>
+    <div class="pre">
+      <div>
+        <div class="grid" id="grid" role="group" aria-label="Hand classes"></div>
+        <div class="key" id="key"></div>
+      </div>
+      <div class="rule-text">
+        <div class="share" id="share"></div>
+        <div id="rule-words"></div>
+        <div class="price" id="price-box">
+          <label for="price">Price of the call: the share of the pot after calling that the call costs</label>
+          <input id="price" type="range" min="20" max="50" step="1" value="30">
+          <output id="price-out" for="price"></output>
+        </div>
+        <div class="detail" id="detail" aria-live="polite"></div>
+      </div>
+    </div>
+    <h3>After the flop</h3>
+    <p>Its equity is its share of wins (ties count half) against every holding in its model of your range, over every runout of the board: 990 runouts on the flop, 44 on the turn, 1 on the river. The model starts as the range above for how the betting went, and shrinks each time you bet or raise.</p>
+    <div style="overflow-x:auto"><table class="post" id="post-table"></table></div>
+    <p class="note" id="post-note"></p>
+  </section>
+
+  <section aria-labelledby="score-h">
+    <div class="section-head">
+      <h2 id="score-h">How exploitable</h2>
+      <span class="dim" id="score-sub"></span>
+    </div>
+    <p>No one can compute this game's exact best response: it is far too large. The local best response (LBR) is the standard stand-in. It knows all 213 bytes and its own cards, never the bot's. It tracks how likely each holding of the bot is given the moves so far, and at each turn it plays whichever move of a short menu wins the most if the hand were then checked down. It is a real strategy, so what it wins is a lower bound on what a perfect opponent would win.</p>
+    <div class="charts">
+      <figure class="chart">
+        <h3>What LBR wins, in mbb per hand</h3>
+        <svg id="lbr-chart" viewBox="0 0 520 300" role="img" aria-labelledby="lbr-title"><title id="lbr-title">LBR's winnings against each bot with both menus, with 95% confidence intervals</title></svg>
+      </figure>
+      <figure class="chart">
+        <h3 id="search-h">The search</h3>
+        <svg id="search-chart" viewBox="0 0 520 300" role="img" aria-labelledby="search-title"><title id="search-title">LBR's winnings on the training deals as the search changed bytes</title></svg>
+      </figure>
+    </div>
+    <p class="note" id="score-note"></p>
+    <details>
+      <summary>Show the numbers as a table</summary>
+      <div style="overflow-x:auto"><table id="score-table"></table></div>
+    </details>
+  </section>
+
+  <section aria-labelledby="beat-h">
+    <div class="section-head">
+      <h2 id="beat-h">How to beat it</h2>
+      <span class="dim" id="beat-sub"></span>
+    </div>
+    <div id="beat-text"></div>
+    <div style="overflow-x:auto"><table id="lines-table"></table></div>
+    <h3>An example hand</h3>
+    <p id="hand-lede"></p>
+    <div class="hand-head" id="hand-head"></div>
+    <ol class="moves" id="moves"></ol>
+    <p class="note" id="hand-note"></p>
+  </section>
+
+  <section aria-labelledby="duel-h">
+    <div class="section-head">
+      <h2 id="duel-h">Against simple players</h2>
+      <span class="dim" id="duel-sub"></span>
+    </div>
+    <div id="duel-text"></div>
+    <div style="overflow-x:auto"><table id="duel-table"></table></div>
+  </section>
+
+  <footer>
+    <p>Rules <code id="rules"></code>. Both stacks start every hand at 100 big blinds, the blinds are 0.5 and 1 bb, and the seats alternate. Every number here was measured on the code's own bytes by the project's own tools, in Python, Rust and JavaScript, which agree on every recorded hand.</p>
+  </footer>
+</main>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+'use strict';
+const H = window.HOLDEM;
+const $ = (id) => document.getElementById(id);
+const V = H.bot.values, HW = H.hand_written.values;
+const FIELD = Object.fromEntries(H.fields.map((f) => [f.name, f]));
+const B0 = H.bot_offset;
+const int = (v) => Math.round(v).toLocaleString('en-US');
+const num = (v, d = 1) => v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const signed = (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + int(Math.abs(v));
+const pct = (v) => Math.round(100 * v / 85) + '%';
+const bb = (chips) => (chips / 10).toLocaleString('en-US', { maximumFractionDigits: 1 });
+const val = (name) => V[FIELD[name].byte];
+const was = (name) => HW[FIELD[name].byte];
+const SAME = H.bot.name === H.hand_written.name;
+const el = (tag, attrs = {}, text) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text !== undefined) e.textContent = text;
+  return e;
+};
+const svgEl = (tag, attrs = {}, text) => {
+  const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text !== undefined) e.textContent = text;
+  return e;
+};
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const tip = $('tip');
+function showTip(evt, html) {
+  tip.innerHTML = html;
+  tip.style.display = 'block';
+  const r = evt.target.getBoundingClientRect ? evt.target.getBoundingClientRect() : null;
+  const cx = evt.clientX || (r ? r.left + r.width / 2 : 0), cy = evt.clientY || (r ? r.bottom : 0);
+  tip.style.left = Math.min(cx + 14, window.innerWidth - tip.offsetWidth - 8) + 'px';
+  tip.style.top = (cy + 16) + 'px';
+}
+const hideTip = () => { tip.style.display = 'none'; };
+function hover(node, html) {
+  node.addEventListener('mouseenter', (e) => showTip(e, html()));
+  node.addEventListener('focus', (e) => showTip(e, html()));
+  node.addEventListener('mouseleave', hideTip);
+  node.addEventListener('blur', hideTip);
+}
+
+const CLASSES = H.classes;
+const combosOf = (c) => CLASSES[c].length === 2 ? 6 : CLASSES[c].endsWith('s') ? 4 : 12;
+const rank = (c) => V[c];
+const SC = H.scorecards.shipped, HC = H.scorecards.hand_written;
+const LT = SC.lbr.tuning_menu, LH = SC.lbr.held_out_menu;
+
+// ---- Plain words for each rule byte.
+function explain(name, v) {
+  const street = name.split('_')[0];
+  const key = ['flop', 'turn', 'river'].includes(street) ? name.slice(street.length + 1) : name;
+  const raiseTo = (x) => (x <= 0 ? 'calls instead (a limp)' : `raises to ${bb(Math.max(10 + x, 20))} bb`);
+  switch (key) {
+    case 'open': return `the small blind raises the top ${v}/85 (${pct(v)}) of hands first in and folds the rest`;
+    case 'open_to': return `that raise is to 10 + ${v} chips: it ${raiseTo(v)}`;
+    case 'iso': return `after a limp, the big blind raises the top ${v}/85 (${pct(v)}) and checks the rest`;
+    case 'iso_to': return `that raise is to 10 + ${v} chips: it ${raiseTo(v)}`;
+    case 'reraise_1': return `facing the first raise, it reraises the top ${v}/85 (${pct(v)})`;
+    case 'reraise_2': return `facing a reraise, it reraises the top ${v}/85 (${pct(v)})`;
+    case 'reraise_3': return `facing three raises or more, it reraises the top ${v}/85 (${pct(v)})`;
+    case 'call_a_1': case 'call_a_2': case 'call_a_3': return `it calls the top ${v}/85 (${pct(v)}) when the call costs a quarter of the pot after calling`;
+    case 'call_b_1': case 'call_b_2': case 'call_b_3': return `it calls the top ${v}/85 (${pct(v)}) when the call costs half the pot after calling`;
+    case 'reraise_to': return `a reraise is to ${num(1 + v / 10)} times your total`;
+    case 'range_limped': return `when nobody raised, it assumes you hold the top ${v}/85 (${pct(v)})`;
+    case 'range_called': return `when it raised and you called, it assumes the top ${v}/85 (${pct(v)})`;
+    case 'range_raised': return `when you raised and it called, it assumes the top ${v}/85 (${pct(v)})`;
+    case 'range_3bet': return `after two raises, it assumes the top ${v}/85 (${pct(v)})`;
+    case 'range_4bet': return `after three raises or more, it assumes the top ${v}/85 (${pct(v)})`;
+    case 'value': return `bets when its equity is at least ${v}/85 (${pct(v)})`;
+    case 'bluff_below': return `checks with equity from ${v}/85 (${pct(v)}) up to the line for betting; below it, it may bluff`;
+    case 'bluff_draws': return `bluffs ${Math.min(3 * v, 255)} times in 255 (${Math.round(100 * Math.min(3 * v, 255) / 255)}%)`;
+    case 'bet': return `its bet is ${num(v / 20, 2)} of the pot`;
+    case 'margin': return `calls a bet when its equity beats the price by ${v}/85 (${pct(v)} points)`;
+    case 'raise': return `raises a bet when its equity is at least ${v}/85 (${pct(v)})`;
+    case 'raise_size': return `its raise is to ${num(1 + v / 10)} times the bettor's total`;
+    case 'narrow': return `after you bet or raise, it keeps the top ${v}/85 (${pct(v)}) of its model of your range, by made hand`;
+    case 'shove': return `any raise to more than ${v}/85 of the stack (${bb(Math.floor(1000 * v / 85))} bb) becomes all in`;
+  }
+  return '';
+}
+const changedNote = (name) => (!SAME && val(name) !== was(name)) ? ` The hand-written bot had ${was(name)}.` : '';
+
+// ---- Hero facts.
+(() => {
+  const b = H.build, q = b.qr || {};
+  $('qr-caption').textContent = `Version ${q.version}, error correction ${q.error_correction}, ${q.modules} × ${q.modules} modules: ${int(q.data_bits)} of its ${int(q.capacity_bits)} data bits are used.`;
+  const hwT = HC && HC.lbr.tuning_menu;
+  const wins = H.opponents.filter((n) => SC.duels[n].ci95[0] > 0);
+  const losses = H.opponents.filter((n) => SC.duels[n].ci95[1] < 0);
+  const open = H.opponents.filter((n) => SC.duels[n].ci95[0] <= 0 && SC.duels[n].ci95[1] >= 0);
+  const rows = [
+    ['Size', `<strong>${int(b.url_chars)}</strong> characters of <code>data:</code> URL. The page inside unpacks itself into a <strong>${int(b.program_bytes)}</strong>-character program.`],
+    ['The bot', `<strong>${H.bot.data.length} bytes</strong>, named <em>${esc(H.bot.name)}</em>: a rank for each of 169 starting hands, then 44 rules.`],
+    ['Strength', `LBR wins <strong>${int(LT.mbb_per_hand)} ± ${int(1.96 * LT.se)}</strong> mbb per hand from it on ${int(LT.pairs)} pairs of test deals.` +
+      (hwT && !SAME ? ` From the hand-written bot it was tuned from, LBR wins ${int(hwT.mbb_per_hand)}.` : '') +
+      ` Folding every hand loses ${int(H.fold_every_hand)}.`],
+    ['Simple players', `It beats ${wins.length === 6 ? 'all 6' : wins.length + ' of the 6'} simple players below, with 95% intervals above zero` +
+      (losses.length ? `, and loses to ${losses.map((n) => `<em>${n}</em>`).join(' and ')}` : '') +
+      (open.length ? `. Against ${open.map((n) => `<em>${n}</em>`).join(' and ')} the interval includes zero` : '') + '.'],
+  ];
+  for (const [k, v] of rows) {
+    $('facts').append(el('dt', {}, k));
+    const dd = el('dd'); dd.innerHTML = v; $('facts').append(dd);
+  }
+  $('rules').textContent = H.rules;
+})();
+
+// ---- Every byte.
+const PROGRAM = H.program, parts = H.parts;
+const partOf = (i) => parts.findIndex((p) => i >= p.start && i < p.end);
+const botByte = (i) => (i >= B0 && i < B0 + 213 ? i - B0 : -1);
+const cells = [];
+let activePart = -1;
+(() => {
+  $('bytes-total').textContent = `${int(PROGRAM.length)} characters in ${parts.length} parts`;
+  parts.forEach((p, k) => {
+    const b = el('button', { type: 'button', 'aria-pressed': 'false' });
+    b.append(document.createTextNode(p.name));
+    b.append(el('span', { class: 'n' }, `${int(p.bytes)} B`));
+    b.addEventListener('click', () => selectPart(activePart === k ? -1 : k));
+    b.addEventListener('mouseenter', () => readPart(k));
+    const li = el('li'); li.append(b); $('parts').append(li);
+  });
+  const width = 96, dump = $('dump');
+  for (let start = 0; start < PROGRAM.length; start += width) {
+    const row = el('div', { class: 'row' });
+    row.append(el('span', { class: 'off' }, String(start)));
+    for (let i = start; i < Math.min(start + width, PROGRAM.length); i++) {
+      const k = botByte(i);
+      const s = el('span', { class: 'c p' + partOf(i) + (k >= 169 ? ' x' : k >= 0 ? ' t' : ''), 'data-i': i }, PROGRAM[i]);
+      cells.push(s);
+      row.append(s);
+    }
+    dump.append(row);
+  }
+  dump.addEventListener('mouseover', (e) => { const i = e.target.dataset && e.target.dataset.i; if (i !== undefined) readByte(+i); });
+  dump.addEventListener('click', (e) => {
+    const i = e.target.dataset && e.target.dataset.i;
+    if (i === undefined) return;
+    const k = botByte(+i);
+    if (k < 0) return;
+    if (k < 169) { selectClass(k); $('grid').scrollIntoView({ block: 'nearest' }); }
+    else showRule(k);
+  });
+  readPart(parts.findIndex((p) => p.name === 'settings'));
+})();
+function readPart(k) {
+  const p = parts[k];
+  $('readout').innerHTML = `<strong>${p.name}</strong>, characters ${int(p.start)} to ${int(p.end - 1)} (${int(p.bytes)} B). ${p.note}`;
+}
+function describeByte(i) {
+  const ch = PROGRAM[i] === ' ' ? 'a space' : `<code>${esc(PROGRAM[i])}</code>`;
+  const k = botByte(i);
+  if (k >= 0 && k < 169) {
+    const e = H.equity_vs_random[k];
+    return `Character ${int(i)}, ${ch} = ${V[k]}, is bot byte ${k}: <strong>${CLASSES[k]}</strong> ranks in the top ${V[k]}/85 (${pct(V[k])}) of starting hands. All in against a random hand it wins ${num(100 * e)}% (ties count half).`;
+  }
+  if (k >= 169) {
+    const f = H.fields[k - 169];
+    return `Character ${int(i)}, ${ch} = ${V[k]}, is bot byte ${k}, <strong>${f.name}</strong>: ${explain(f.name, V[k])}.${changedNote(f.name)}`;
+  }
+  const p = parts[partOf(i)];
+  return `Character ${int(i)}, ${ch}: in <strong>${p.name}</strong>. ${p.note}`;
+}
+function readByte(i) { $('readout').innerHTML = describeByte(i); }
+function selectPart(k) {
+  activePart = k;
+  document.querySelectorAll('#parts button').forEach((b, j) => b.setAttribute('aria-pressed', String(j === k)));
+  cells.forEach((c, i) => c.classList.toggle('dimmed', k >= 0 && partOf(i) !== k));
+  if (k >= 0) readPart(k);
+}
+function lightBytes(list) {
+  cells.forEach((c) => c.classList.remove('lit'));
+  for (const k of list) cells[B0 + k] && cells[B0 + k].classList.add('lit');
+}
+(() => {
+  const b = H.build;
+  const seg = b.segments || [];
+  const alnum = seg.find((s) => s.mode === 'alphanumeric');
+  $('fit-lede').textContent = `A QR code holds at most 2,953 bytes of plain text, and the program is ${int(b.program_bytes)}. So the code holds a smaller page that rebuilds the program when it opens.`;
+  const steps = [
+    `The program: ${int(b.program_bytes)} characters of HTML and JavaScript, the bot's 213 among them.`,
+    `Raw DEFLATE (zlib ${esc(b.zlib || '')}, level 9) squeezes it to ${int(b.deflated_bytes)} bytes.`,
+    `Those bytes, read as one big number, are written in base 43: ${int(alnum ? alnum.chars - 43 : 0)} digits from the QR code's alphanumeric set, which costs 5.5 bits a character rather than 8.`,
+    `A ${int(b.loader_bytes)}-character loader wraps the digits: it turns them back into bytes with BigInt, inflates them with the browser's DecompressionStream and writes the program into the page. With its <code>data:text/html,</code> prefix the URL is ${int(b.url_chars)} characters.`,
+    `The code stores the loader's ends in byte mode and the digits in alphanumeric mode: ${int(b.bits_at_version_40)} bits, in a version ${b.qr.version} code that holds ${int(b.qr.capacity_bits)}.`,
+  ];
+  for (const s of steps) { const li = el('li'); li.innerHTML = s; $('pack').append(li); }
+  const head = H.packed_head, tail = H.packed_tail;
+  const cut = head.indexOf("'") + 1 + 43;
+  $('loader').innerHTML = `${esc(H.prefix)}${esc(head.slice(0, cut))}<span class="digits">${esc(head.slice(cut))}… ${int(alnum ? alnum.chars - 43 - (head.length - cut) - (tail.indexOf("'")) : 0)} more digits …${esc(tail.slice(0, tail.indexOf("'")))}</span>${esc(tail.slice(tail.indexOf("'")))}`;
+})();
+
+// ---- The strategy: before the flop.
+const DECISIONS = [
+  { id: 'sb', label: 'Small blind, first in', raise: 'open', size: 'open_to', other: 'fold' },
+  { id: 'bb', label: 'Big blind, after a limp', raise: 'iso', size: 'iso_to', other: 'check' },
+  { id: 'r1', label: 'Facing a raise', raise: 'reraise_1', a: 'call_a_1', b: 'call_b_1' },
+  { id: 'r2', label: 'Facing a reraise', raise: 'reraise_2', a: 'call_a_2', b: 'call_b_2' },
+  { id: 'r3', label: 'Facing three raises or more', raise: 'reraise_3', a: 'call_a_3', b: 'call_b_3' },
+  { id: 'range', label: 'Your range at the flop' },
+];
+const RANGES = [
+  ['range_limped', 'Nobody raised'], ['range_called', 'It raised, you called'], ['range_raised', 'You raised, it called'],
+  ['range_3bet', 'Two raises'], ['range_4bet', 'Three or more'],
+];
+let decision = DECISIONS[0], rangeField = 'range_called', selected = null;
+const gridCells = [];
+(() => {
+  DECISIONS.forEach((d) => {
+    const b = el('button', { type: 'button', 'aria-pressed': 'false' }, d.label);
+    b.addEventListener('click', () => setDecision(d));
+    const li = el('li'); li.append(b); $('choices').append(li);
+  });
+  RANGES.forEach(([f, label]) => {
+    const b = el('button', { type: 'button', 'aria-pressed': 'false', 'data-f': f }, label);
+    b.addEventListener('click', () => { rangeField = f; drawPre(); });
+    const li = el('li'); li.append(b); $('subchoices').append(li);
+  });
+  for (let c = 0; c < 169; c++) {
+    const b = el('button', { type: 'button', class: 'cell' }, CLASSES[c]);
+    b.addEventListener('click', () => selectClass(c));
+    hover(b, () => cellTip(c));
+    $('grid').append(b);
+    gridCells.push(b);
+  }
+  $('price').addEventListener('input', drawPre);
+})();
+const price = () => +$('price').value / 100;
+function callLimit(d, p) { const A = val(d.a), B = val(d.b); return A + (B - A) * (4 * p - 1); }
+function actionOf(c, d = decision) {
+  const q = rank(c);
+  if (d.id === 'range') return q <= val(rangeField) ? 'raise' : '';
+  if (q <= val(d.raise)) return 'raise';
+  if (d.a && q <= callLimit(d, price())) return 'call';
+  return '';
+}
+function verb(action, d = decision) {
+  if (d.id === 'range') return action === 'raise' ? 'in the range it assumes' : 'outside it';
+  if (action === 'raise') return d.id === 'sb' || d.id === 'bb' ? 'raises' : 'reraises';
+  if (action === 'call') return 'calls';
+  return d.other ? (d.other === 'fold' ? 'folds' : 'checks') : 'folds';
+}
+function cellTip(c) {
+  return `<strong>${CLASSES[c]}</strong>: rank ${rank(c)}/85. ${decision.id === 'range' ? 'It is ' : 'The bot '}${verb(actionOf(c))}.`;
+}
+function setDecision(d) {
+  decision = d;
+  document.querySelectorAll('#choices button').forEach((b, k) => b.setAttribute('aria-pressed', String(DECISIONS[k] === d)));
+  drawPre();
+}
+function drawPre() {
+  const d = decision;
+  $('subchoices').style.display = d.id === 'range' ? '' : 'none';
+  document.querySelectorAll('#subchoices button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === rangeField)));
+  $('price-box').style.display = d.a ? '' : 'none';
+  $('price-out').textContent = Math.round(100 * price()) + '%';
+  const share = { raise: 0, call: 0 };
+  gridCells.forEach((b, c) => {
+    const a = actionOf(c);
+    b.classList.toggle('raise', a === 'raise');
+    b.classList.toggle('call', a === 'call');
+    b.setAttribute('aria-label', `${CLASSES[c]}: ${verb(a)}`);
+    if (a) share[a] += combosOf(c);
+  });
+  const p = (n) => Math.round(100 * n / 1326) + '%';
+  let words, key;
+  if (d.id === 'range') {
+    const f = rangeField;
+    $('share').textContent = `${p(share.raise)} of hands`;
+    words = `<p>When the flop comes and ${RANGES.find((r) => r[0] === f)[1].toLowerCase()}, ${explain(f, val(f)).replace(/^when [^,]+, /, '')}: byte ${FIELD[f].byte} = ${val(f)}.${changedNote(f)}</p><p>It removes the holdings that share a card with the board, then narrows the model each time you bet or raise.</p>`;
+    key = '<span class="k-raise">in its model of your range</span><span>outside it</span>';
+  } else if (d.a) {
+    const A = val(d.a), Bv = val(d.b), lim = callLimit(d, price());
+    $('share').textContent = `${p(share.raise)} reraise, ${p(share.call)} call`;
+    words = `<p>${explain(d.raise, val(d.raise))[0].toUpperCase() + explain(d.raise, val(d.raise)).slice(1)}: byte ${FIELD[d.raise].byte} = ${val(d.raise)}. ${explain('reraise_to', val('reraise_to'))[0].toUpperCase() + explain('reraise_to', val('reraise_to')).slice(1)} (byte 182).${changedNote(d.raise)}</p>` +
+      `<p>Otherwise it calls a rank up to ${A} when the call costs a quarter of the pot after calling (byte ${FIELD[d.a].byte}) and up to ${Bv} when it costs half (byte ${FIELD[d.b].byte}), on a straight line in between. At ${Math.round(100 * price())}% that is ${num(lim)}.${changedNote(d.a)}${changedNote(d.b)}</p>` +
+      `<p class="note">For scale: calling an open to 2.5 bb from the big blind costs 30% of the pot after calling; calling an all-in costs nearly 50%.</p>`;
+    key = '<span class="k-raise">reraises</span><span class="k-call">calls at this price</span><span>folds</span>';
+  } else {
+    $('share').textContent = `${p(share.raise)} raise`;
+    const e1 = explain(d.raise, val(d.raise)), e2 = explain(d.size, val(d.size));
+    words = `<p>${e1[0].toUpperCase() + e1.slice(1)}: byte ${FIELD[d.raise].byte} = ${val(d.raise)}.${changedNote(d.raise)}</p><p>${e2[0].toUpperCase() + e2.slice(1)} (byte ${FIELD[d.size].byte}).${changedNote(d.size)}</p>`;
+    key = `<span class="k-raise">raises</span><span>${d.other === 'fold' ? 'folds' : 'checks'}</span>`;
+  }
+  $('rule-words').innerHTML = words;
+  $('key').innerHTML = key;
+  if (selected !== null) describeClass(selected);
+  const bytes = d.id === 'range' ? [FIELD[rangeField].byte] : [d.raise, d.size, d.a, d.b].filter(Boolean).map((n) => FIELD[n].byte);
+  lightBytes(selected !== null ? [selected, ...bytes] : bytes);
+}
+function selectClass(c) {
+  selected = c;
+  gridCells.forEach((b, k) => b.classList.toggle('sel', k === c));
+  drawPre();
+}
+const PHRASE = {
+  sb: { raise: 'raises first in from the small blind', '': 'folds first in from the small blind' },
+  bb: { raise: 'raises a limp from the big blind', '': 'checks behind a limp' },
+  r1: { raise: 'reraises a raise', call: 'calls a raise', '': 'folds to a raise' },
+  r2: { raise: 'reraises a reraise', call: 'calls a reraise', '': 'folds to a reraise' },
+  r3: { raise: 'reraises three raises or more', call: 'calls three raises or more', '': 'folds to three raises or more' },
+};
+function describeClass(c) {
+  const q = rank(c);
+  const lines = DECISIONS.filter((d) => d.id !== 'range').map((d) => PHRASE[d.id][actionOf(c, d)]);
+  $('detail').innerHTML = `<strong>${CLASSES[c]}</strong> is byte ${c} of the bot, ${q}: it ranks in the top ${pct(q)} of hands, and wins ${num(100 * H.equity_vs_random[c])}% all in against a random hand. With calls priced at ${Math.round(100 * price())}%, the bot ${lines.slice(0, -1).join(', ')} and ${lines[lines.length - 1]}.`;
+}
+
+// ---- The strategy: after the flop.
+(() => {
+  const keys = ['value', 'bluff_below', 'bluff_draws', 'bet', 'margin', 'raise', 'raise_size', 'narrow'];
+  const label = { value: 'Bet for value', bluff_below: 'Check', bluff_draws: 'Bluff', bet: 'Bet size', margin: 'Call a bet', raise: 'Raise a bet', raise_size: 'Raise size', narrow: 'Narrow your range' };
+  const t = $('post-table');
+  const head = el('tr'); head.append(el('th', {}, 'Rule'));
+  for (const s of ['Flop', 'Turn', 'River']) head.append(el('th', {}, s));
+  const thead = el('thead'); thead.append(head); t.append(thead);
+  const body = el('tbody');
+  let changed = 0;
+  for (const k of keys) {
+    const tr = el('tr', { id: 'rule-' + k });
+    tr.append(el('td', {}, label[k]));
+    for (const s of ['flop', 'turn', 'river']) {
+      const name = `${s}_${k}`;
+      const diff = !SAME && val(name) !== was(name);
+      changed += diff;
+      const td = el('td', { class: 'words' + (diff ? ' changed' : ''), id: 'cell-' + name, title: `byte ${FIELD[name].byte} = ${val(name)}` });
+      td.textContent = explain(name, val(name)).replace(/^(bets|checks|bluffs|calls|raises|its|after)/, (m) => m[0].toUpperCase() + m.slice(1));
+      if (diff) td.append(el('span', { class: 'was' }, `hand-written: ${was(name)}`));
+      tr.append(td);
+    }
+    body.append(tr);
+  }
+  t.append(body);
+  const shove = explain('shove', val('shove'));
+  $('post-note').innerHTML = `On every street, ${shove} (byte 212 = ${val('shove')}).${changedNote('shove')}` +
+    (SAME ? '' : ` A red edge marks the ${changed} postflop ${changed === 1 ? 'byte' : 'bytes'} the search changed from the hand-written bot.`);
+})();
+function showRule(k) {
+  const name = H.fields[k - 169].name;
+  const street = name.split('_')[0];
+  if (['flop', 'turn', 'river'].includes(street)) {
+    const cell = $('cell-' + name);
+    if (cell) { cell.scrollIntoView({ block: 'center' }); cell.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches && cell.animate([{ background: 'var(--red-wash)' }, { background: 'transparent' }], 1600); }
+    lightBytes([k]);
+    return;
+  }
+  const d = DECISIONS.find((x) => [x.raise, x.size, x.a, x.b].includes(name));
+  if (name.startsWith('range_')) { rangeField = name; setDecision(DECISIONS[5]); }
+  else if (d) setDecision(d);
+  $('grid').scrollIntoView({ block: 'nearest' });
+}
+
+// ---- How exploitable.
+const LABEL = { tuning_menu: 'tuning menu', held_out_menu: 'held-out menu' };
+function drawLbr() {
+  const svg = $('lbr-chart');
+  const rows = [];
+  for (const [label, card] of [[H.bot.name, SC], ...(SAME || !HC ? [] : [[H.hand_written.name, HC]])]) {
+    for (const m of ['tuning_menu', 'held_out_menu']) rows.push({ bot: label, menu: m, r: card.lbr[m], shipped: card === SC });
+  }
+  const W = 520, rowH = 40, m = { l: 150, r: 20, t: 26, b: 44 };
+  const Hh = m.t + rows.length * rowH + m.b;
+  svg.setAttribute('viewBox', `0 0 ${W} ${Hh}`);
+  const hi = Math.ceil(Math.max(...rows.map((x) => x.r.ci95[1]), H.fold_every_hand) / 500) * 500;
+  const X = (v) => m.l + (W - m.l - m.r) * v / hi;
+  const ax = svgEl('g', { class: 'axis' });
+  for (let v = 0; v <= hi; v += 500) {
+    ax.append(svgEl('line', { class: 'grid-line', x1: X(v), x2: X(v), y1: m.t - 6, y2: Hh - m.b + 4 }));
+    ax.append(svgEl('text', { x: X(v), y: Hh - m.b + 20, 'text-anchor': 'middle' }, int(v)));
+  }
+  ax.append(svgEl('text', { x: (m.l + W - m.r) / 2, y: Hh - 6, 'text-anchor': 'middle' }, 'mbb per hand LBR wins (lower is better)'));
+  svg.append(ax);
+  svg.append(svgEl('line', { x1: X(H.fold_every_hand), x2: X(H.fold_every_hand), y1: m.t - 14, y2: Hh - m.b + 4, stroke: 'var(--ink)', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }));
+  svg.append(svgEl('text', { x: X(H.fold_every_hand) + 6, y: m.t - 10, 'font-size': 13 }, `folding every hand loses ${H.fold_every_hand}`));
+  rows.forEach((row, k) => {
+    const y = m.t + k * rowH + rowH / 2;
+    const color = row.shipped ? 'var(--red)' : 'var(--ink)';
+    svg.append(svgEl('text', { x: 0, y: y - 2, 'font-size': 14, 'font-weight': row.shipped ? 600 : 400, fill: color }, row.bot));
+    svg.append(svgEl('text', { x: 0, y: y + 13, class: 'dim', 'font-size': 12 }, LABEL[row.menu]));
+    svg.append(svgEl('line', { x1: X(row.r.ci95[0]), x2: X(row.r.ci95[1]), y1: y, y2: y, stroke: color, 'stroke-width': 2 }));
+    for (const v of row.r.ci95) svg.append(svgEl('line', { x1: X(v), x2: X(v), y1: y - 5, y2: y + 5, stroke: color, 'stroke-width': 2 }));
+    svg.append(svgEl('circle', { cx: X(row.r.mbb_per_hand), cy: y, r: 6, fill: row.menu === 'tuning_menu' ? color : 'var(--paper)', stroke: color, 'stroke-width': 2 }));
+    const hit = svgEl('rect', { class: 'hit', x: 0, y: y - rowH / 2, width: W, height: rowH, tabindex: 0, 'aria-label': `${row.bot}, ${LABEL[row.menu]}: ${int(row.r.mbb_per_hand)} mbb per hand, 95% interval ${int(row.r.ci95[0])} to ${int(row.r.ci95[1])}` });
+    hover(hit, () => `<strong>${esc(row.bot)}</strong>, ${LABEL[row.menu]}: LBR wins ${int(row.r.mbb_per_hand)} mbb per hand (95% interval ${int(row.r.ci95[0])} to ${int(row.r.ci95[1])}) on ${int(row.r.pairs)} pairs. As the small blind the bot gives away ${int(row.r.bot_small_blind)}, as the big blind ${int(row.r.bot_big_blind)}.`);
+    svg.append(hit);
+  });
+  $('score-sub').textContent = `${int(LT.pairs)} pairs of test deals, each played from both seats`;
+  const c = H.compare;
+  $('score-note').innerHTML = `The filled dot is the tuning menu (fold, call, half the pot, the pot, all in), which the search optimised against. The open dot is a held-out menu with more sizes (a third, half, one and one and a half pots, the minimum raise), never used for tuning.` +
+    (c ? ` On the same deals, LBR wins ${int(-c.lbr_tuning_menu.mean)} mbb per hand less from the tuned bot than from the hand-written one (95% interval ${int(-c.lbr_tuning_menu.ci95[1])} to ${int(-c.lbr_tuning_menu.ci95[0])} less), and ${int(-c.lbr_held_out_menu.mean)} less with the held-out menu.` : '') +
+    (H.search ? ` The search only ever saw its ${int(H.search.pairs)} training pairs: there LBR's winnings fell from ${int(H.search.start_mbb)} to ${int(H.search.evaluations.filter((e) => e[6]).slice(-1)[0][3])} mbb per hand, more than they fell on the test deals.` : '');
+}
+function drawSearch() {
+  const svg = $('search-chart');
+  const S = H.search;
+  if (!S) {
+    $('search-h').textContent = 'The search';
+    svg.append(svgEl('text', { x: 20, y: 40, class: 'dim' }, 'The shipped bot was not found by a search.'));
+    return;
+  }
+  const W = 520, Hh = 300, m = { l: 56, r: 16, t: 26, b: 44 };
+  const ev = S.evaluations;          // [step, field, value, mbb, diff, diff_se, accepted]
+  let used = 0;
+  const pts = ev.map((e) => { used += S.pairs; return { step: e[0], field: e[1], value: e[2], mbb: e[3], diff: e[4], se: e[5], acc: e[6], pairs: used }; });
+  const ys = pts.map((p) => p.mbb);
+  const lo = Math.floor(Math.min(...ys) / 250) * 250, hi = Math.ceil(Math.max(...ys) / 250) * 250;
+  const X = (v) => m.l + (W - m.l - m.r) * v / used;
+  const Y = (v) => m.t + (Hh - m.t - m.b) * (1 - (v - lo) / (hi - lo));
+  const ax = svgEl('g', { class: 'axis' });
+  const stepY = (hi - lo) > 1500 ? 500 : 250;
+  for (let v = lo; v <= hi; v += stepY) {
+    ax.append(svgEl('line', { class: 'grid-line', x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v) }));
+    ax.append(svgEl('text', { x: m.l - 8, y: Y(v) + 4, 'text-anchor': 'end' }, int(v)));
+  }
+  const tick = used > 200000 ? 100000 : 50000;
+  for (let v = 0; v <= used; v += tick) ax.append(svgEl('text', { x: X(v), y: Hh - m.b + 18, 'text-anchor': 'middle' }, v ? int(v / 1000) + 'k' : '0'));
+  ax.append(svgEl('text', { x: (m.l + W - m.r) / 2, y: Hh - 6, 'text-anchor': 'middle' }, 'training pairs used'));
+  ax.append(svgEl('text', { x: m.l + 6, y: m.t - 4 }, 'mbb per hand LBR wins on the training deals'));
+  svg.append(ax);
+  for (const s of S.sweeps || []) {
+    if (s.skipped || !s.pairs_used) continue;
+    svg.append(svgEl('line', { x1: X(s.pairs_used), x2: X(s.pairs_used), y1: m.t, y2: Hh - m.b, stroke: 'var(--rule)', 'stroke-dasharray': '2 3' }));
+  }
+  for (const p of pts) if (!p.acc) svg.append(svgEl('circle', { cx: X(p.pairs), cy: Y(p.mbb), r: 2.2, fill: '#b9bcc2' }));
+  // The current bot: a step line through the accepted candidates.
+  let d = '', cur = null;
+  const params = HW.slice();
+  const acc = [];
+  for (const p of pts) {
+    if (p.acc) {
+      const from = p.field ? params[FIELD[p.field].byte] : null;
+      if (p.field) params[FIELD[p.field].byte] = p.value;
+      acc.push({ ...p, from });
+      d += cur === null ? `M${X(p.pairs)} ${Y(p.mbb)}` : ` H${X(p.pairs)} V${Y(p.mbb)}`;
+      cur = p;
+    }
+  }
+  d += ` H${X(used)}`;
+  svg.append(svgEl('path', { d, fill: 'none', stroke: 'var(--red)', 'stroke-width': 2 }));
+  for (const p of acc) {
+    svg.append(svgEl('circle', { cx: X(p.pairs), cy: Y(p.mbb), r: 4.5, fill: 'var(--red)', stroke: 'var(--paper)', 'stroke-width': 1.5 }));
+    const hit = svgEl('circle', { class: 'hit', cx: X(p.pairs), cy: Y(p.mbb), r: 11, tabindex: 0, 'aria-label': p.field ? `${p.field} ${p.from} to ${p.value}: ${int(p.mbb)} mbb per hand` : `start: ${int(p.mbb)}` });
+    hover(hit, () => p.field ? `Step ${p.step}: <strong>${p.field}</strong> ${p.from} → ${p.value}. LBR now wins ${int(p.mbb)} mbb per hand on the training deals (paired change ${signed(p.diff)} ± ${int(p.se)}).` : `Start (${esc(S.start)}): ${int(p.mbb)} mbb per hand on the training deals.`);
+    svg.append(hit);
+  }
+  $('search-h').textContent = `The search: ${acc.length - 1} changes in ${int(pts.length)} tries`;
+  return acc;
+}
+function drawScoreTable() {
+  const t = $('score-table');
+  t.innerHTML = '<thead><tr><th>Bot</th><th>Menu</th><th>LBR wins</th><th>95% interval</th><th>As small blind</th><th>As big blind</th><th>Pairs</th></tr></thead>';
+  const body = el('tbody');
+  for (const [name, card] of [[H.bot.name, SC], ...(SAME || !HC ? [] : [[H.hand_written.name, HC]])]) {
+    for (const m of ['tuning_menu', 'held_out_menu']) {
+      const r = card.lbr[m];
+      const tr = el('tr', card === SC ? { class: 'shipped' } : {});
+      for (const v of [name, LABEL[m], int(r.mbb_per_hand), `${int(r.ci95[0])} to ${int(r.ci95[1])}`, int(r.bot_small_blind), int(r.bot_big_blind), int(r.pairs)]) tr.append(el('td', {}, v));
+      body.append(tr);
+    }
+  }
+  t.append(body);
+}
+
+// ---- How to beat it.
+function lineSteps(line) {
+  // "bot SB: b25 y75 | ..." -> [[street, who, words], ...]
+  const [head, moves] = line.split(': ');
+  const botSeat = head.endsWith('SB') ? 0 : 1;
+  const chips = [5, 10];
+  let street = 0, start = 0;
+  const out = [];
+  for (const tok of moves.split(' ')) {
+    if (tok === '|') { street += 1; start = chips[0]; continue; }
+    const who = tok[0] === 'b' ? 'bot' : 'you';
+    const seat = who === 'bot' ? botSeat : 1 - botSeat;
+    const put = tok.slice(1) === 'f' ? -1 : +tok.slice(1);
+    const mine = chips[seat], other = chips[1 - seat];
+    let w;
+    if (put < 0) w = 'folds';
+    else if (put === mine) w = 'checks';
+    else if (put <= other) w = 'calls';
+    else if (put >= 1000) w = 'goes all in';
+    else if (street === 0) w = `raises to ${bb(put)} bb`;
+    else w = `${mine === other ? 'bets' : 'raises to'} ${bb(put - start)} bb`;
+    out.push([street, who, w]);
+    if (put >= 0) chips[seat] = put;
+  }
+  return { botSeat, steps: out };
+}
+const STREETS = ['Before the flop', 'On the flop', 'On the turn', 'On the river'];
+function lineText(line, opponent = 'LBR') {
+  const { botSeat, steps } = lineSteps(line);
+  const groups = [];
+  for (const [s, who, w] of steps) {
+    const text = `${who === 'bot' ? 'the bot' : opponent} ${w}`;
+    if (!groups.length || groups[groups.length - 1][0] !== s) groups.push([s, [text]]);
+    else groups[groups.length - 1][1].push(text);
+  }
+  const body = groups.map(([s, list]) => `${STREETS[s].toLowerCase()} ${list.join(', ')}`).join('; ');
+  return `The bot is the ${botSeat ? 'big' : 'small'} blind: ${body}.`;
+}
+function drawBeat() {
+  const top = LT.top;
+  $('beat-sub').textContent = `${int(LT.distinct_lines)} different lines of moves in ${int(LT.hands)} hands`;
+  const first = top[0];
+  const sumTop = top.slice(0, 3).reduce((a, l) => a + l.adds_mbb_per_hand, 0);
+  $('beat-text').innerHTML = `<p>A line is the exact sequence of moves in a hand. The table lists the lines LBR earns the most from, against the shipped bot with the tuning menu. The first ${top.length >= 3 ? 'three' : top.length} add ${int(sumTop)} of its ${int(LT.mbb_per_hand)} mbb per hand.</p>`;
+  const t = $('lines-table');
+  t.innerHTML = '<thead><tr><th>How the hand goes</th><th>Hands</th><th>LBR wins per hand</th><th>Adds, mbb per hand</th></tr></thead>';
+  const body = el('tbody');
+  for (const l of top.slice(0, 8)) {
+    const tr = el('tr');
+    tr.append(el('td', { class: 'words' }, lineText(l.line)));
+    tr.append(el('td', {}, num(100 * l.share) + '%'));
+    tr.append(el('td', {}, (l.mean_mbb / 1000).toLocaleString('en-US', { maximumFractionDigits: 1 }) + ' bb'));
+    tr.append(el('td', {}, int(l.adds_mbb_per_hand)));
+    body.append(tr);
+  }
+  t.append(body);
+}
+function cardEl(text, hidden = false) {
+  const s = text[1], sym = { s: '♠', h: '♥', d: '♦', c: '♣' }[s];
+  return el('div', { class: 'card' + (s === 'h' || s === 'd' ? ' red' : '') + (hidden ? ' hidden' : ''), 'aria-label': text }, text[0] + sym);
+}
+function optionLabel(target, move, lbrSeat) {
+  const mine = move.before[lbrSeat], other = move.before[1 - lbrSeat];
+  if (target < 0) return 'fold';
+  if (target <= other) return target === mine || other === mine ? 'check' : 'call';
+  if (target >= 1000) return 'all in';
+  return move.street === 0 ? `raise to ${bb(target)} bb` : `${mine === other ? 'bet' : 'raise to'} ${bb(target - move.street_start)} bb`;
+}
+const cap = (t) => t[0].toUpperCase() + t.slice(1);
+function botReason(mv, x, botSeat) {
+  const name = H.fields[mv.byte - 169].name, v = V[mv.byte];
+  const ref = (n) => `byte ${FIELD[n].byte}, <strong>${n}</strong> = ${val(n)}`;
+  const me = mv.before[botSeat], you = mv.before[1 - botSeat];
+  const toCall = you - me, price = toCall / (you + me + toCall);
+  const q = rank(H.classes.indexOf(x.bot_class));
+  if (mv.street === 0) {
+    const head = `${x.bot_class} has rank ${q}/85.`;
+    if (name === 'open' || name === 'iso') {
+      return `${head} ${cap(ref(name))}, lets ranks up to ${v} raise${q <= v ? '' : `, so it ${name === 'open' ? 'folds' : 'checks'}`}.`;
+    }
+    if (name.startsWith('reraise_')) return `${head} ${cap(ref(name))}, lets ranks up to ${v} reraise.`;
+    const level = name.slice(-1), A = v, Bv = val('call_b_' + level);
+    const line = A + (Bv - A) * (4 * price - 1);
+    return `${head} That is above the ${val('reraise_' + level)} that would reraise (${ref('reraise_' + level).replace(/^byte \d+, /, '')}). The call costs ${Math.round(100 * price)}% of the pot after calling, so the line for calling is at ${num(line)}: ${A} at a quarter (${ref(name)}) and ${Bv} at half (${ref('call_b_' + level)}), on a straight line between them. Rank ${q} is ${q <= line ? 'inside it' : 'outside it'}.`;
+  }
+  const street = name.split('_')[0];
+  const eq = 100 * mv.e / (2 * mv.n);
+  const head = `Its equity is ${num(eq)}% against the ${int(mv.range)} holdings in its model of your range.`;
+  switch (name.slice(street.length + 1)) {
+    case 'value': return `${head} Betting needs ${pct(v)} (${ref(name)}).`;
+    case 'bluff_below': return `${head} That is short of the ${pct(val(street + '_value'))} for a bet (${ref(street + '_value')}) but at least ${pct(v)} (${ref(name)}), so it checks.`;
+    case 'bluff_draws': return `${head} That is below ${pct(val(street + '_bluff_below'))} (${ref(street + '_bluff_below')}), so it bluffs when its draw is below ${Math.min(3 * v, 255)} (${ref(name)}). The draw was ${mv.draw}.`;
+    case 'raise': return `${head} Raising needs ${pct(v)} (${ref(name)}).`;
+    case 'margin': {
+      const need = 100 * price + 100 * v / 85;
+      return `${head} It needs ${pct(val(street + '_raise'))} to raise (${ref(street + '_raise')}). The call costs ${num(100 * price)}% of the pot after calling, and ${ref(name)} adds ${pct(v)} points: it calls with ${num(need)}% or more.`;
+    }
+  }
+  return `${head} The deciding byte is ${ref(name)}.`;
+}
+function drawHand() {
+  const x = H.example;
+  const botSeat = x.bot_seat === 'SB' ? 0 : 1, lbrSeat = 1 - botSeat;
+  $('hand-lede').innerHTML = `The first hand of the test deals that went the most profitable way: pair ${int(x.pair)}, hand ${x.hand}. This line comes up in ${num(100 * x.line_share)}% of hands and adds ${int(x.line_adds_mbb_per_hand)} mbb per hand to LBR's total. Replayed move by move, with each of the bot's reasons and the value LBR put on every move it could have made.`;
+  const head = $('hand-head');
+  const block = (label, cards) => { const d = el('div'); d.append(el('div', { class: 'seat' }, label)); const c = el('div', { class: 'cards' }); cards.forEach((k) => c.append(k)); d.append(c); return d; };
+  head.append(block(`The bot, ${botSeat ? 'big' : 'small'} blind (${x.bot_class})`, x.bot_cards.map((c) => cardEl(c))));
+  head.append(block(`LBR, ${lbrSeat ? 'big' : 'small'} blind (${x.lbr_class})`, x.lbr_cards.map((c) => cardEl(c))));
+  head.append(block('Board', x.board.map((c, k) => cardEl(c, k >= x.board_shown))));
+  const list = $('moves');
+  for (const mv of x.moves) {
+    const li = el('li');
+    li.append(el('div', { class: 'street' }, ['Preflop', 'Flop', 'Turn', 'River'][mv.street]));
+    const body = el('div');
+    body.append(el('div', { class: 'act' }, `${mv.who === 'bot' ? 'The bot' : 'LBR'} ${mv.words}`));
+    if (mv.who === 'bot') {
+      const why = el('div', { class: 'why' });
+      why.innerHTML = botReason(mv, x, botSeat);
+      body.append(why);
+    } else {
+      const opts = mv.options;
+      const span = Math.max(...opts.map((o) => Math.abs(o.value_bb)), 0.01);
+      const grid = el('div', { class: 'options', role: 'list', 'aria-label': 'LBR\'s menu and the value of each move, in bb' });
+      for (const o of opts) {
+        const chosen = o.target === mv.ask;
+        const lab = el('div', { class: chosen ? 'chosen' : '', role: 'listitem' }, optionLabel(o.target, mv, lbrSeat));
+        const wrap = el('div', { class: 'bar-wrap' + (chosen ? ' chosen' : '') });
+        const zero = 50;
+        const w = 50 * Math.abs(o.value_bb) / span;
+        const bar = el('div', { class: 'bar' + (o.value_bb < 0 ? ' neg' : '') });
+        bar.style.left = (o.value_bb < 0 ? zero - w : zero) + '%';
+        bar.style.width = w + '%';
+        wrap.append(bar);
+        const z = el('div', { class: 'zero' }); z.style.left = zero + '%'; wrap.append(z);
+        const v = el('div', { class: chosen ? 'chosen' : '' }, (o.value_bb > 0 ? '+' : o.value_bb < 0 ? '−' : '') + Math.abs(o.value_bb).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' bb');
+        grid.append(lab, wrap, v);
+      }
+      body.append(el('div', { class: 'why' }, `It weighs ${int(mv.bot_holdings)} holdings the bot could have, and values each move as if the hand were then checked down.`));
+      body.append(grid);
+    }
+    li.append(body);
+    list.append(li);
+  }
+  $('hand-note').textContent = `LBR ${x.lbr_result_bb >= 0 ? 'wins' : 'loses'} ${num(Math.abs(x.lbr_result_bb))} bb in this hand. A value is LBR's expected result for the whole hand, in big blinds, if it made that move and the hand were then checked down: folding loses what it has already put in.`;
+}
+
+// ---- Against simple players.
+const PLAYERS = {
+  'check-fold': 'checks when it can, folds to any bet',
+  call: 'always checks or calls',
+  pot: 'always raises the pot',
+  allin: 'always goes all in',
+  random: 'picks fold, call, half pot, pot or all in at random',
+  equity: 'raises with a strong equity, calls when the price is right, else folds',
+};
+function drawDuels() {
+  const t = $('duel-table');
+  const showHw = !SAME && HC;
+  t.innerHTML = `<thead><tr><th>Player</th><th style="text-align:left">Plays</th><th>${esc(H.bot.name)}</th><th>95% interval</th><th>As small blind</th><th>As big blind</th>${showHw ? `<th>${esc(H.hand_written.name)}</th>` : ''}</tr></thead>`;
+  const body = el('tbody');
+  for (const name of H.opponents) {
+    const d = SC.duels[name];
+    const tr = el('tr');
+    tr.append(el('td', {}, name));
+    tr.append(el('td', { class: 'words' }, PLAYERS[name] || ''));
+    for (const v of [signed(d.mbb_per_hand), `${signed(d.ci95[0])} to ${signed(d.ci95[1])}`, signed(d.bot_small_blind), signed(d.bot_big_blind)]) tr.append(el('td', {}, v));
+    if (showHw) tr.append(el('td', {}, signed(HC.duels[name].mbb_per_hand)));
+    body.append(tr);
+  }
+  t.append(body);
+  const first = SC.duels[H.opponents[0]];
+  $('duel-sub').textContent = `the bot's result in mbb per hand, ${int(first.pairs)} pairs of duel deals`;
+  const wins = H.opponents.filter((n) => SC.duels[n].ci95[0] > 0);
+  const losses = H.opponents.filter((n) => SC.duels[n].ci95[1] < 0);
+  let text = `<p>These players are fixed rules, not opponents that adapt. Beating them shows the bot isn't broken, not that it's hard to beat: LBR is the measure of that. ${wins.length === H.opponents.length ? 'It beats every one of them.' : `It beats ${wins.length} of the ${H.opponents.length}, with 95% intervals above zero.`}</p>`;
+  for (const n of H.opponents.filter((k) => !wins.includes(k))) {
+    const d = SC.duels[n], worst = d.bottom && d.bottom[d.bottom.length - 1];
+    text += `<p>Against <em>${n}</em> it ${losses.includes(n) ? 'loses' : 'scores'} ${signed(d.mbb_per_hand)} mbb per hand (95% interval ${signed(d.ci95[0])} to ${signed(d.ci95[1])}).` +
+      (worst ? ` That player's most profitable line: ${lineText(worst.line, n)} It comes up in ${num(100 * worst.share)}% of hands and costs the bot ${int(-worst.adds_mbb_per_hand)} mbb per hand.` : '') + '</p>';
+  }
+  $('duel-text').innerHTML = text;
+}
+
+setDecision(DECISIONS[0]);
+selectClass(H.classes.indexOf('A5s'));
+drawLbr();
+drawSearch();
+drawScoreTable();
+drawBeat();
+drawHand();
+drawDuels();
+</script>
+</body>
+</html>
