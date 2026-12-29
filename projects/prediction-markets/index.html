@@ -67,7 +67,7 @@
 
 <aside class="doc-key" aria-label="Project summary">
   <div class="doc-key__rating"><span>PRED, Nov 2026</span><span class="doc-key__stamp doc-key__stamp--done">Done</span></div>
-<dl><div><dt>Resolved markets studied</dt><dd class="is-text">20,000 Kalshi, 9,703 Polymarket</dd></div><div><dt>Spot move priced within the minute</dt><dd class="is-text">96% (Kalshi 15-minute crypto)</dd></div><div><dt>Replayed strategies on real data</dt><dd class="is-text">All lose 5–6¢ a contract</dd></div><div><dt>Simulated market maker</dt><dd class="is-text">+$167 an hour, 27 of 32 seeds</dd></div></dl><div class="doc-key__links"><a href="https://github.com/RasmusCodes/prediction-markets" target="_blank" rel="noopener"><span>Code on GitHub</span><small>github.com</small></a></div><ul class="doc-key__stack"><li>Python</li><li>NumPy</li><li>SciPy</li><li>JavaScript</li></ul></aside>
+<dl><div><dt>Resolved markets studied</dt><dd class="is-text">20,000 Kalshi, 9,703 Polymarket</dd></div><div><dt>Spot move priced within the minute</dt><dd class="is-text">96% (Kalshi 15-minute crypto)</dd></div><div><dt>Replayed strategies (corrected)</dt><dd class="is-text">Lose about 3¢ a contract, not significant</dd></div><div><dt>Simulated market maker</dt><dd class="is-text">+$167 an hour, 27 of 32 seeds</dd></div></dl><div class="doc-key__links"><a href="https://github.com/RasmusCodes/prediction-markets" target="_blank" rel="noopener"><span>Code on GitHub</span><small>github.com</small></a></div><ul class="doc-key__stack"><li>Python</li><li>NumPy</li><li>SciPy</li><li>JavaScript</li></ul></aside>
     <section class="doc-demo" aria-labelledby="demo-title">
       <div class="doc-demo__bar">
         <h2 id="demo-title">Prices against outcomes</h2>
@@ -119,7 +119,8 @@
 </tr>
 </tbody>
 </table></div>
-<p>None of this is tradable. Recalibration rules fitted on the earlier half of markets do not profit on the later half, and three strategies replayed through the live capture’s 15-minute crypto markets all lose 5–6¢ a contract.</p>
+<p>None of this is tradable. Recalibration rules fitted on the earlier half of markets do not profit on the later half, and three strategies replayed through the live capture’s 15-minute crypto markets lose about 3¢ a contract, though over 46 fifteen-minute windows none of the losses is statistically significant.</p>
+<p><strong>Correction, 28 December 2026.</strong> This page first said that the replayed strategies all lose 5–6¢ a contract. That figure came from a replay engine with an order-bookkeeping bug. It never found a strategy’s working order, so cancels and price changes were ignored, every requote added another order, and each order could fill against the whole of a trade. The corrected engine gives about 3¢ a contract, or 3¢ to 5.5¢ for the spot-informed taker, depending on when its orders fill. The paper shows both versions side by side.</p>
 <figure class="figure"><img loading="lazy" decoding="async" src="/media/prediction-markets/flb_returns.png" alt="Mean return to buying YES by price bucket, 24 hours before close, on Kalshi and Polymarket, with 95% intervals" /><figcaption>Mean return to buying YES by price bucket, 24 hours before close, on Kalshi and Polymarket, with 95% intervals</figcaption></figure>
 <p>The simulator suggests why the real markets look this clean. With nobody arbitraging, executable arbitrage exists in 99% of scans; a single linear-programming arbitrageur cuts that to 70% and the pricing error against the truth by 30%. Removing the automated market makers raises pricing error by 55%. In the model, market makers and arbitrageurs keep prices coherent.</p>
 <p><strong>Market-maker design</strong> (32 paired seeds). The default maker earns $167 per simulated hour (95% CI ±$59; profitable in 27 of 32 seeds). Its fair-value model is what earns it: swapping it for the external mid costs $135 an hour. Inventory skew and spread width change risk, not mean profit. A cross-market portfolio skew cost $245 an hour, so it is off by default.</p>
@@ -131,7 +132,7 @@
 <li>The market maker’s default parameters come from an informal sweep that is not part of the reproducible pipeline.</li>
 </ul>
 <h2 id="how-its-built">How it’s built <a class="header-anchor" href="#how-its-built">#</a></h2>
-<p>A Python package with an order book, a discrete-event simulator, pricing, strategy, risk and backtest layers, and a local dashboard. Every simulation run is reproducible from its configuration and seed and writes a manifest with a code hash; the 32-seed suite reproduced the earlier suite’s 16 shared runs exactly. 25 tests cover matching, accounting conservation, pricing and replay. The raw data (about 2.8 GB) is not in the repository: the collectors rebuild the resolved-market datasets, but the live capture was a one-time recording.</p>
+<p>A Python package with an order book, a discrete-event simulator, pricing, strategy, risk and backtest layers, and a local dashboard. Every simulation run is reproducible from its configuration and seed and writes a manifest with a code hash; the 32-seed suite reproduced the earlier suite’s 16 shared runs exactly. 66 tests cover matching, accounting conservation, pricing and replay. The raw data (about 2.8 GB) is not in the repository: the collectors rebuild the resolved-market datasets, but the live capture was a one-time recording.</p>
 
     </div>
 
